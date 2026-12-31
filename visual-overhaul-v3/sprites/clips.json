@@ -1,0 +1,102 @@
+{
+  "hans": {
+    "actions": [
+      "idle",
+      "walk",
+      "run",
+      "attack",
+      "block",
+      "hurt",
+      "death"
+    ],
+    "frames": 8,
+    "rows": 4,
+    "pivot": [
+      64,
+      86
+    ],
+    "cell": 128
+  },
+  "wood": {
+    "actions": [
+      "idle",
+      "chop"
+    ],
+    "frames": 8,
+    "rows": 1,
+    "pivot": [
+      64,
+      86
+    ],
+    "cell": 128
+  },
+  "smith": {
+    "actions": [
+      "idle",
+      "forge"
+    ],
+    "frames": 8,
+    "rows": 1,
+    "pivot": [
+      64,
+      86
+    ],
+    "cell": 128
+  },
+  "elder": {
+    "actions": [
+      "idle",
+      "bless"
+    ],
+    "frames": 8,
+    "rows": 1,
+    "pivot": [
+      64,
+      86
+    ],
+    "cell": 128
+  },
+  "guard": {
+    "actions": [
+      "idle",
+      "watch"
+    ],
+    "frames": 8,
+    "rows": 1,
+    "pivot": [
+      64,
+      86
+    ],
+    "cell": 128
+  },
+  "wolf": {
+    "actions": [
+      "idle",
+      "advance",
+      "strike",
+      "fall"
+    ],
+    "frames": 8,
+    "rows": 1,
+    "pivot": [
+      64,
+      86
+    ],
+    "cell": 128
+  },
+  "leshy": {
+    "actions": [
+      "idle",
+      "advance",
+      "strike",
+      "fall"
+    ],
+    "frames": 8,
+    "rows": 1,
+    "pivot": [
+      64,
+      86
+    ],
+    "cell": 128
+  }
+}
