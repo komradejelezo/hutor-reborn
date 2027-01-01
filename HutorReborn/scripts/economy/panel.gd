@@ -123,6 +123,8 @@ func render() -> void:
         for i in 3:button(["Купить","Продать","Работа"][i],348+i*116,37,108,34,choose.bind(i),tab==i)
         label("Ганс    ·    %d мон." % state.money,650,87,255,15,GOLD,true,2)
         label("Кошель    ·    %d мон." % row.money,49,87,260,15,GOLD,true)
+        var trust:int=state.trust.get(source,0)
+        label("Доверие   %+d" % trust,187,88,119,12,GREEN if trust>0 else (RED if trust<0 else MUTED),false,2)
         listing(0,row.stock.keys().filter(func(k):return row.stock[k]>0),row.stock,42,270)
         listing(1,state.items.keys(),state.items,648,270)
         plate(321,88,318,390,"1b211b","5e5035")
@@ -151,7 +153,9 @@ func finish(x:int,w:int,title:String) -> void:
     button("Подтвердить" if armed else title,x+15,413,w-30,42,confirm,true).disabled=reason!=""
 
 func description(id:String,x:int,y:int,w:int) -> void:
-    var l=label(state.item(id).description,x,y,w,13,IVORY)
+    var text=state.item(id).description
+    if id=="tincture":text=text.replace("30 HP","%d HP" % state.stats().heal)
+    var l=label(text,x,y,w,13,IVORY)
     l.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 
 func offer() -> void:

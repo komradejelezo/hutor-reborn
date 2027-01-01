@@ -116,6 +116,16 @@ func reset() -> void:
 func commit() -> void:
     if journal.panel==self and state.invest(draft):reset()
 
+const OUTDOORS={
+    "strength":"Ускоряет тяжёлую работу и сбор.",
+    "endurance":"Сокращает время труда и работы на верстаке.",
+    "agility":"Ускоряет ремесло.",
+    "perception":"Помогает заметить скрытый тысячелистник.",
+    "intellect":"Открывает рецепт горького сбора.",
+    "lore":"Ускоряет приготовление лекарств у стола травницы.",
+    "survival":"Даёт больше сырья с каждой точки."
+}
+
 func attributes() -> void:
     label("О С Н О В Н Ы Е   Ч Е Р Т Ы",281,103,280,11,GOLD)
     var y:=131
@@ -124,7 +134,7 @@ func attributes() -> void:
         var n:int=state.development.get(key,0)
         var plus:int=draft.get(key,0)
         var row:=button("",280,y,206,47,focus_entry.bind(key),focus_key==key)
-        row.tooltip_text=entry[1]+"  Предел — 8."
+        row.tooltip_text=entry[1]+"  Предел — 8. "+OUTDOORS.get(key,"")
         label(entry[0],292,y+12,132,14,IVORY,true)
         label(str(P.BASE+n)+(" → %d" % (P.BASE+n+plus) if plus else ""),415,y+13,58,13,GREEN if plus else GOLD,false,2)
         button("−",491,y+4,40,39,change.bind(key,-1)).disabled=plus==0
@@ -142,7 +152,7 @@ func skills() -> void:
             var known:bool=state.development.has(key)
             var pending:=draft.has(key)
             var row:=button("",280,y,245,30,focus_entry.bind(key),focus_key==key)
-            row.tooltip_text=data[1]
+            row.tooltip_text=data[1]+" "+OUTDOORS.get(key,"")
             label(data[0],290,y+6,203,13,GREEN if known or pending else IVORY)
             if known:label("✓",489,y+4,28,14,GREEN)
             var add:=button("−" if pending else "+",533,y,43,30,change.bind(key,-1 if pending else 1))

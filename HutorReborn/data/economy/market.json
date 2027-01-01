@@ -19,7 +19,7 @@
   },
   "ask": 1.15,
   "bid": 0.5,
-  "trust_step": 0.08,
+  "trust_step": 0.15,
   "trust_limit": 2,
   "minimum_buy": 2,
   "minimum_sell": 1,

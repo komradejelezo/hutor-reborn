@@ -1,0 +1,45 @@
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+WARNING: Current available space on disk is low (119.8 MiB). MovieWriter will fail during movie recording if the disk runs out of available space.
+E 17:20  @woodcutter greeted (1379.843, 2450.783) stage=0
+SHOT village 71
+SHOT road 115
+SHOT gather 137
+GATHER { "leaf": 4 } 17:37
+E 17:38  >inn  (1630.721, 2260.017) stage=0
+E 17:40 inn @innkeeper inn_work (481.1564, 358.8443) stage=0
+E 17:45 inn take_dishes  (350.6899, 400.0) stage=0
+E 17:50 inn deliver_dishes  (399.4146, 310.5854) stage=0
+E 17:53 inn @innkeeper work_paid (399.4146, 310.5854) stage=0
+E 17:56 inn @innkeeper market:innkeeper (399.4146, 310.5854) stage=0
+SHOT job 566
+JOB 8 18:45
+E 18:46 inn exit  (469.9998, 417.694) stage=0
+E 18:58  >herbalist  (1690.0, 1678.61) stage=0
+SHOT camp 855
+SHOT kitchen 884
+SHOT bench 900
+SHOT craft 920
+CRAFT { "leaf": 2, "tincture": 1 } 19:21
+E 19:21 herbalist @herbalist market:herbalist (493.5393, 383.7596) stage=0
+SHOT sell 1054
+SHOT confirm 1079
+SALE { "tincture": 1 } 10
+E 19:24 herbalist @herbalist_brother market:herbalist_brother (409.7067, 358.9387) stage=0
+SHOT buy 1214
+SHOT equipped 1298
+BOUGHT { "main_hand": "road_knife" } 5 { &"health": 108, "damage": 30, "armor": 4, "initiative": 12, "accuracy": 90 }
+E 19:26 herbalist exit  (459.9768, 386.6164) stage=0
+E 19:38  >inn  (1630.577, 2260.031) stage=0
+E 19:41 inn sleep  (720.301, 419.9995) stage=0
+SHOT morning 1642
+SHOT quest 1670
+END 1704
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+[STREAM]
+width=960
+height=540
+r_frame_rate=12/1
+duration=142.083333
+nb_frames=1705
+[/STREAM]
