@@ -1,0 +1,513 @@
+{
+  "issues": {},
+  "minutes": 4320.10666666274,
+  "phases": {
+    "day": 1,
+    "evening": 1,
+    "morning": 1,
+    "night": 1
+  },
+  "rain": 1049,
+  "residents": {
+    "elder": {
+      "arrived": {
+        "0.0": 1,
+        "1080.0": 1,
+        "1320.0": 1,
+        "360.0": 1,
+        "600.0": 1
+      },
+      "blocks": 5,
+      "clips": {
+        "point_down": 1,
+        "point_right": 1,
+        "work_inspect": 1
+      },
+      "days": [
+        {
+          "elder": 1,
+          "village": 1
+        },
+        {
+          "elder": 1,
+          "village": 1
+        },
+        {
+          "elder": 1,
+          "village": 1
+        }
+      ],
+      "delay": 0,
+      "events": {
+        "activity": 80,
+        "activity_block": 15,
+        "scene_changed": 6,
+        "virtual_activity": 183,
+        "walk_to_gateway": 6
+      },
+      "max_delay": 36,
+      "physical": 1556,
+      "recoveries": 0,
+      "tasks": {
+        "common_store": 1,
+        "inspect_square": 1,
+        "inspect_well": 1,
+        "ponder": 1,
+        "read_documents": 1,
+        "rest_night": 1,
+        "travel": 1,
+        "watch_village": 1,
+        "write_journal": 1
+      },
+      "world_hits": 0
+    },
+    "herbalist": {
+      "arrived": {
+        "0.0": 1,
+        "1320.0": 1,
+        "420.0": 1,
+        "660.0": 1,
+        "840.0": 1,
+        "960.0": 1
+      },
+      "blocks": 6,
+      "clips": {
+        "gather_herbs": 1
+      },
+      "days": [
+        {
+          "herbalist": 1,
+          "village": 1
+        },
+        {
+          "herbalist": 1,
+          "village": 1
+        },
+        {
+          "herbalist": 1,
+          "village": 1
+        }
+      ],
+      "delay": 0,
+      "events": {
+        "activity": 41,
+        "activity_block": 18,
+        "scene_changed": 12,
+        "virtual_activity": 199,
+        "walk_to_gateway": 12
+      },
+      "max_delay": 15,
+      "physical": 763,
+      "recoveries": 0,
+      "tasks": {
+        "brew": 1,
+        "dry_plants": 1,
+        "gather": 1,
+        "inspect_plants": 1,
+        "rest_night": 1,
+        "sort_herbs": 1,
+        "travel": 1
+      },
+      "world_hits": 0
+    },
+    "herbalist_brother": {
+      "arrived": {
+        "0.0": 1,
+        "1080.0": 1,
+        "1320.0": 1,
+        "360.0": 1,
+        "450.0": 1,
+        "480.0": 1
+      },
+      "blocks": 6,
+      "clips": {
+        "chop_wood": 1,
+        "split_logs": 1
+      },
+      "days": [
+        {
+          "herbalist": 1,
+          "logging": 1,
+          "village": 1
+        },
+        {
+          "herbalist": 1,
+          "logging": 1,
+          "village": 1
+        },
+        {
+          "herbalist": 1,
+          "logging": 1,
+          "village": 1
+        }
+      ],
+      "delay": 0,
+      "events": {
+        "activity": 6,
+        "activity_block": 15,
+        "left_for_work": 3,
+        "return_from_work": 3,
+        "scene_changed": 6,
+        "virtual_activity": 128,
+        "virtual_work": 171,
+        "walk_to_gateway": 9
+      },
+      "max_delay": 54,
+      "physical": 135,
+      "recoveries": 0,
+      "tasks": {
+        "carry_wood": 1,
+        "chop": 1,
+        "home_rest": 1,
+        "household": 1,
+        "meet_worker": 1,
+        "prepare_work": 1,
+        "rest_night": 1,
+        "travel": 1,
+        "work_break": 1
+      },
+      "world_hits": 0
+    },
+    "innkeeper": {
+      "arrived": {
+        "0.0": 1,
+        "1080.0": 1,
+        "1320.0": 1,
+        "360.0": 1,
+        "600.0": 1
+      },
+      "blocks": 5,
+      "clips": {
+        "work_cook": 1,
+        "work_mug": 1
+      },
+      "days": [
+        {
+          "inn": 1
+        },
+        {
+          "inn": 1
+        },
+        {
+          "inn": 1
+        }
+      ],
+      "delay": 0,
+      "events": {
+        "activity": 21,
+        "activity_block": 15,
+        "virtual_activity": 329
+      },
+      "max_delay": 0,
+      "physical": 465,
+      "recoveries": 0,
+      "tasks": {
+        "arrange_dishes": 1,
+        "check_hearth": 1,
+        "check_supplies": 1,
+        "pause_counter": 1,
+        "prepare_inn": 1,
+        "rest_night": 1,
+        "visit_tables": 1,
+        "wipe_mug": 1
+      },
+      "world_hits": 0
+    },
+    "innkeeper_wife": {
+      "arrived": {
+        "0.0": 1,
+        "1080.0": 1,
+        "1320.0": 1,
+        "360.0": 1,
+        "600.0": 1
+      },
+      "blocks": 5,
+      "clips": {
+        "carry_down": 1,
+        "carry_idle_left": 1,
+        "carry_idle_right": 1,
+        "carry_left": 1,
+        "work_cook": 1,
+        "work_cut": 1,
+        "work_dishes": 1,
+        "work_pickup": 1,
+        "work_place": 1,
+        "work_rest": 1,
+        "work_wipe": 1
+      },
+      "days": [
+        {
+          "inn": 1
+        },
+        {
+          "inn": 1
+        },
+        {
+          "inn": 1
+        }
+      ],
+      "delay": 0,
+      "events": {
+        "activity": 18,
+        "activity_block": 15,
+        "virtual_activity": 382
+      },
+      "max_delay": 0,
+      "physical": 465,
+      "recoveries": 20,
+      "tasks": {
+        "clean_tables": 1,
+        "cut_food": 1,
+        "kitchen": 1,
+        "pause_kitchen": 1,
+        "polish_dishes": 1,
+        "rest_night": 1,
+        "serve_food": 1,
+        "sweep_floor": 1,
+        "take_tray": 1
+      },
+      "world_hits": 0
+    },
+    "old_man": {
+      "arrived": {
+        "0.0": 1,
+        "1080.0": 1,
+        "1320.0": 1,
+        "360.0": 1
+      },
+      "blocks": 4,
+      "clips": {
+        "lean_on_staff": 1,
+        "sit_down": 1,
+        "sit_idle": 1,
+        "sit_smoke": 1,
+        "smoke_pipe": 1,
+        "stand_up": 1,
+        "think": 1
+      },
+      "days": [
+        {
+          "old_man": 1,
+          "village": 1
+        },
+        {
+          "old_man": 1,
+          "village": 1
+        },
+        {
+          "old_man": 1,
+          "village": 1
+        }
+      ],
+      "delay": 0,
+      "events": {
+        "activity": 103,
+        "activity_block": 12,
+        "scene_changed": 6,
+        "virtual_activity": 136,
+        "walk_to_gateway": 6
+      },
+      "max_delay": 55,
+      "physical": 1675,
+      "recoveries": 0,
+      "tasks": {
+        "ponder": 1,
+        "read_old_papers": 1,
+        "rest_by_hearth": 1,
+        "rest_night": 1,
+        "sit_and_smoke": 1,
+        "slow_walk": 1,
+        "travel": 1,
+        "watch_hans": 1
+      },
+      "world_hits": 0
+    },
+    "woodcutter": {
+      "arrived": {
+        "0.0": 1,
+        "1080.0": 1,
+        "1320.0": 1,
+        "360.0": 1,
+        "450.0": 1,
+        "480.0": 1
+      },
+      "blocks": 6,
+      "clips": {
+        "carry_down": 1,
+        "carry_idle_down": 1,
+        "carry_right": 1,
+        "carry_up": 1,
+        "work_rest": 1
+      },
+      "days": [
+        {
+          "logging": 1,
+          "village": 1,
+          "woodcutter": 1
+        },
+        {
+          "logging": 1,
+          "village": 1,
+          "woodcutter": 1
+        },
+        {
+          "logging": 1,
+          "village": 1,
+          "woodcutter": 1
+        }
+      ],
+      "delay": 0,
+      "events": {
+        "activity": 6,
+        "activity_block": 15,
+        "left_for_work": 3,
+        "return_from_work": 2,
+        "scene_changed": 6,
+        "virtual_activity": 121,
+        "virtual_work": 168,
+        "walk_to_gateway": 10
+      },
+      "max_delay": 46,
+      "physical": 194,
+      "recoveries": 0,
+      "tasks": {
+        "carry_wood": 1,
+        "chop": 1,
+        "family_meal": 1,
+        "meet_worker": 1,
+        "prepare_work": 1,
+        "rest_after_work": 1,
+        "rest_night": 1,
+        "take_tool": 1,
+        "travel": 1,
+        "work_break": 1
+      },
+      "world_hits": 0
+    },
+    "woodcutter_son": {
+      "arrived": {
+        "0.0": 1,
+        "1080.0": 1,
+        "1320.0": 1,
+        "360.0": 1,
+        "480.0": 1,
+        "660.0": 1,
+        "900.0": 1
+      },
+      "blocks": 7,
+      "clips": {
+        "run_down": 1,
+        "run_left": 1,
+        "run_right": 1,
+        "run_up": 1,
+        "work_ball": 1,
+        "work_joy": 1,
+        "work_jump": 1,
+        "work_kneel": 1,
+        "work_kneel_down": 1,
+        "work_rest": 1,
+        "work_stand_up": 1
+      },
+      "days": [
+        {
+          "village": 1,
+          "woodcutter": 1
+        },
+        {
+          "village": 1,
+          "woodcutter": 1
+        },
+        {
+          "village": 1,
+          "woodcutter": 1
+        }
+      ],
+      "delay": 0,
+      "events": {
+        "activity": 198,
+        "activity_block": 21,
+        "scene_changed": 6,
+        "virtual_activity": 213,
+        "walk_to_gateway": 6
+      },
+      "max_delay": 16,
+      "physical": 1683,
+      "recoveries": 13,
+      "tasks": {
+        "family_meal": 1,
+        "home_play": 1,
+        "inspect_well": 1,
+        "kneel_toy": 1,
+        "look_at_hans": 1,
+        "near_mother": 1,
+        "play_stick": 1,
+        "rest_night": 1,
+        "return_yard": 1,
+        "run_path": 1,
+        "run_to_tree": 1,
+        "run_yard": 1,
+        "travel": 1,
+        "visit_mother": 1
+      },
+      "world_hits": 0
+    },
+    "woodcutter_wife": {
+      "arrived": {
+        "0.0": 1,
+        "1080.0": 1,
+        "1320.0": 1,
+        "360.0": 1,
+        "600.0": 1,
+        "720.0": 1,
+        "900.0": 1
+      },
+      "blocks": 7,
+      "clips": {
+        "work_cook": 1,
+        "work_kneel_down": 1,
+        "work_laundry": 1,
+        "work_rake": 1,
+        "work_sort": 1,
+        "work_sweep": 1
+      },
+      "days": [
+        {
+          "village": 1,
+          "woodcutter": 1
+        },
+        {
+          "village": 1,
+          "woodcutter": 1
+        },
+        {
+          "village": 1,
+          "woodcutter": 1
+        }
+      ],
+      "delay": 0,
+      "events": {
+        "activity": 78,
+        "activity_block": 21,
+        "scene_changed": 12,
+        "virtual_activity": 218,
+        "walk_to_gateway": 12
+      },
+      "max_delay": 7,
+      "physical": 941,
+      "recoveries": 1,
+      "tasks": {
+        "clean": 1,
+        "cook": 1,
+        "family_meal": 1,
+        "garden_work": 1,
+        "household": 1,
+        "rest_night": 1,
+        "serve": 1,
+        "sweep_yard": 1,
+        "travel": 1,
+        "watch_child": 1
+      },
+      "world_hits": 0
+    }
+  }
+}

@@ -1,0 +1,32 @@
+PASS isolated manual
+PASS import manual
+PASS repeat manual
+PASS verified backup
+PASS load migrated manual
+PASS save current
+PASS untouched manual
+PASS reload current
+PASS reject version before session reset
+PASS reject position before session reset
+PASS reject people before session reset
+PASS reject snapshot before session reset
+PASS reject inventory before session reset
+PASS reject clock before session reset
+PASS original still intact
+PASS isolated checkpoint
+PASS import checkpoint
+PASS repeat checkpoint
+PASS verified backup
+PASS load migrated checkpoint
+PASS save current
+PASS untouched checkpoint
+PASS reload current
+PASS reject version before session reset
+PASS reject position before session reset
+PASS reject people before session reset
+PASS reject snapshot before session reset
+PASS reject inventory before session reset
+PASS reject clock before session reset
+PASS original still intact
+PASS reject invalid slot
+SAVE 31 failed 0

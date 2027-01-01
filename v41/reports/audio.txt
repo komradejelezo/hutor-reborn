@@ -1,0 +1,13 @@
+AUDIO active logging_camp true
+AUDIO off during battle true
+AUDIO restarted on return true
+AUDIO silent in cache logging_camp true
+AUDIO active abandoned true
+AUDIO silent in cache abandoned true
+AUDIO active logging_camp true
+AUDIO off during battle true
+AUDIO restarted on return true
+AUDIO silent in cache logging_camp true
+AUDIO active abandoned true
+AUDIO silent in cache abandoned true
+AUDIO checks 12 failed 0

@@ -1,0 +1,47 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+LEGACY manual and checkpoint true
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+BASE SAVE 4 (1287.0, 1410.0)
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+COLOUR 735 (0.97, 1.01, 1.05, 1.0)
+COLOUR 1119 (0.9366, 0.7776, 0.733, 1.0)
+COLOUR 1380 (0.48, 0.61, 0.83, 1.0)
+COMPAT 86 passed 0 failed
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS isolated manual
+PASS import manual
+PASS repeat manual
+PASS verified backup
+PASS load migrated manual
+PASS save current
+PASS untouched manual
+PASS reload current
+PASS reject version before session reset
+PASS reject position before session reset
+PASS reject people before session reset
+PASS reject snapshot before session reset
+PASS reject inventory before session reset
+PASS reject clock before session reset
+PASS original still intact
+PASS isolated checkpoint
+PASS import checkpoint
+PASS repeat checkpoint
+PASS verified backup
+PASS load migrated checkpoint
+PASS save current
+PASS untouched checkpoint
+PASS reload current
+PASS reject version before session reset
+PASS reject position before session reset
+PASS reject people before session reset
+PASS reject snapshot before session reset
+PASS reject inventory before session reset
+PASS reject clock before session reset
+PASS original still intact
+PASS reject invalid slot
+SAVE 31 failed 0
+SAVE 31 failed 0

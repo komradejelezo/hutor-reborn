@@ -15,7 +15,14 @@ func _ready() -> void:
     camera.reset_smoothing()
     var audio:AudioStreamPlayer=get_node_or_null("RoomTone")
     if audio:
-        var stream:AudioStreamOggVorbis=audio.stream.duplicate();stream.loop=true;audio.stream=stream;audio.play()
+        # Both chapter locations are cached off-tree during travel and combat.
+        # Retire each Vorbis playback before it can be suspended in the cache.
+        var stream:AudioStreamOggVorbis=audio.stream.duplicate()
+        stream.loop=true
+        audio.stream=stream
+        audio.tree_exiting.connect(audio.stop)
+        audio.tree_entered.connect(audio.play)
+        audio.play()
 func local_definition(_id:StringName) -> HutorNpcDefinition:return null
 func _process(_delta:float) -> void:
     if building_id==&"logging_camp":
