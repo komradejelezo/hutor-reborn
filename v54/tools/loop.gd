@@ -46,4 +46,3 @@ func business():
     await tap(KEY_ESCAPE)
     await act("exit")
     await act(">inn")
-

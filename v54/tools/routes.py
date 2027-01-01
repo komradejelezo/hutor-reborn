@@ -32,6 +32,8 @@ alt = alt[:alt.index('    await tap(KEY_C)')] + allocate + alt[alt.index('    aw
 alt = alt.replace('h.damage!=30 or h.armor!=5','h.damage!=33 or h.armor!=7 or h.max_hp!=115')
 alt = alt.replace('equipment missing in encounter','progression missing in encounter').replace('c.state.equipment.size()!=2','c.state.equipment.get("main_hand")!="road_knife"')
 normal = 'func run():' + normal.replace('    await act("north"', allocate+'    await act("north"')
+pack=os.getenv('HUTOR_PCK')
+launch=['--main-pack',pack] if pack else ['--path','HutorReborn']
 for mode in sys.argv[1:] or ['main','alternative']:
     expected = '{"lodging":"work","axe":"keep","wolves":"bypass","approach":"herbalist"}' if mode=='main' else '{"lodging":"pay","axe":"elder","wolves":"fight","approach":"alone"}'
     code=prefix+Path("v54/tools/loop.gd").read_text()+(normal if mode=='main' else alt)
@@ -45,11 +47,11 @@ for mode in sys.argv[1:] or ['main','alternative']:
     home=Path(tempfile.mkdtemp(dir=work))
     script=home/'route.gd'
     script.write_text(code)
-    log=Path('v54/reports/'+mode+'.txt')
+    log=Path('v54/reports/'+('packed-' if pack else '')+mode+'.txt')
     env=dict(os.environ,HOME=str(home))
     env.pop('XDG_DATA_HOME',None)
     with log.open('w') as out:
-        result=subprocess.run(['godot','--headless','--fixed-fps','60','--path','HutorReborn','--script',script],env=env,stdout=out,stderr=subprocess.STDOUT,timeout=540)
+        result=subprocess.run(['godot','--headless','--fixed-fps','60',*launch,'--script',script],env=env,stdout=out,stderr=subprocess.STDOUT,timeout=540)
     data=log.read_text()
     print(mode, data[-400:],flush=True)
     if result.returncode or 'ERROR:' in data or 'END stage=6 ending=true' not in data or 'test=false' not in data:
