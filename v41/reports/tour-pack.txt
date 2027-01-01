@@ -1,0 +1,70 @@
+TAKE 5.58 ["up", (1378.0, 2420.834)]
+TAKE 8.83 talk-greeted
+TAKE 13.58 ["up", (1378.0, 2326.835)]
+TAKE 17.17 ["right", (1690.88, 2325.421)]
+TAKE 17.92 ["up", (1688.0, 2302.5)]
+TAKE 18.42 ["room", &"inn"]
+TAKE 18.92 innkeeper_wife-work_rest
+TAKE 19.75 innkeeper-work_serve
+TAKE 20.42 ["up", (477.9188, 325.1024)]
+TAKE 21.5 ["left", (399.5847, 325.1024)]
+TAKE 24.5 inn-room
+TAKE 30.75 talk-inn_work
+TAKE 35.25 journal
+TAKE 38.42 ["down", (399.5847, 411.2698)]
+TAKE 39.67 ["left", (305.8015, 410.3683)]
+TAKE 43.17 talk-take_dishes
+TAKE 46.17 innkeeper_wife-work_cut
+TAKE 47.5 innkeeper_wife-work_pickup
+TAKE 48.08 ["right", (409.6677, 408.0)]
+TAKE 49.58 ["up", (409.6677, 290.4989)]
+TAKE 53.08 talk-deliver_dishes
+TAKE 59.83 talk-work_paid
+TAKE 62.58 innkeeper_wife-work_wipe
+TAKE 66.83 talk-sleep
+TAKE 74.33 innkeeper_wife-work_cook
+TAKE 75.33 ["night", 1, "07:01"]
+TAKE 77.42 ["left", (577.6685, 403.0)]
+TAKE 77.42 ["save", true]
+TAKE 83.33 ["reload", true]
+TAKE 86.08 ["room", &""]
+TAKE 89.83 ["left", (1433.576, 2290.0)]
+TAKE 91.42 elder-work_inspect
+TAKE 94.17 ["up", (1290.0, 1589.67)]
+TAKE 96.0 ["right", (1438.832, 1589.67)]
+TAKE 99.67 ["up", (1286.0, 1214.261)]
+TAKE 103.08 ["down", (1286.0, 1402.259)]
+TAKE 103.42 woodcutter_son-work_kneel_down
+TAKE 103.92 woodcutter_son-work_kneel
+TAKE 104.17 ["up", (1723.0, 1642.167)]
+TAKE 104.17 rain
+TAKE 105.67 woodcutter_son-work_stand_up
+TAKE 106.25 ["quality", 0]
+TAKE 108.33 ["quality", 1]
+TAKE 110.42 ["quality", 2]
+TAKE 110.92 ["room", &"herbalist"]
+TAKE 112.67 ["up", (464.0, 334.076)]
+TAKE 115.75 herbs-room
+TAKE 119.67 ["room", &""]
+TAKE 121.25 ["up", (946.0, 756.0005)]
+TAKE 121.75 ["room", &"elder"]
+TAKE 123.42 ["up", (480.0, 323.666)]
+TAKE 126.42 elder-room
+TAKE 130.08 ["room", &""]
+TAKE 132.33 ["down", (936.0, 910.1653)]
+TAKE 134.67 ["up", (1295.0, 1237.668)]
+TAKE 136.67 ["down", (1295.0, 1402.167)]
+TAKE 141.42 ["up", (1384.0, 65.83336)]
+TAKE 144.67 talk-go_camp
+TAKE 151.67 ["up", (590.0, 820.6689)]
+TAKE 151.92 forest
+TAKE 155.17 talk-fight
+TAKE 159.75 duel
+TAKE 161.33 contact
+TAKE 178.92 ["combat", "defeat", 5]
+TAKE 183.25 inventory
+TAKE 186.25 ["room", &""]
+TAKE 189.25 ["up", (1285.0, 1249.835)]
+TAKE 190.92 ["down", (1285.0, 1383.0)]
+TAKE 192.67 ["right", (1693.499, 2340.0)]
+TAKE 198.0 ["END", ["innkeeper_wife-work_rest", "innkeeper-work_serve", "innkeeper_wife-work_cut", "innkeeper_wife-work_pickup", "innkeeper_wife-work_wipe", "innkeeper_wife-work_cook", "elder-work_inspect", "woodcutter_son-work_kneel_down", "woodcutter_son-work_kneel", "woodcutter_son-work_stand_up"]]

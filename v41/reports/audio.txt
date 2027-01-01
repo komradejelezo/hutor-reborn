@@ -11,3 +11,13 @@ AUDIO silent in cache logging_camp true
 AUDIO active abandoned true
 AUDIO silent in cache abandoned true
 AUDIO checks 12 failed 0
+Done recording movie at path: ./v4/build/audio41/check.avi
+104 frames at 12 FPS (movie length: 00:00:08:08), recorded in 00:01:23 (9% of real-time speed).
+CPU render time: 17.38 seconds (average: 167.08 ms/frame)
+GPU render time: 18.09 seconds (average: 173.91 ms/frame)
+Encoding time: 3.71 seconds (average: 35.63 ms/frame)
+--------------------------------------------------------------------------------
+XR: Clearing primary interface
+XR: Removed interface "Native mobile"
+XR: Removed interface "OpenXR"
+Accessibility: window 0 adapter destroyed.

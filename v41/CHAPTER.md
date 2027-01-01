@@ -25,7 +25,12 @@ Godot 4.6.3, headless, фиксированный шаг 60 кадров/с. З�
 
 ```sh
 mkdir -p v4/build
+unset XDG_DATA_HOME XDG_CONFIG_HOME XDG_CACHE_HOME
 HOME="$(mktemp -d "$PWD/v4/build/walk.XXXXXX")" godot --headless --fixed-fps 60 --path HutorReborn --script "$PWD/v41/tools/path.gd"
 ```
 
 В [видео](media/gameplay.mp4) записана отдельная демонстрация с паузами, перестановкой наблюдателя между эпизодами и встроенной тестовой точкой боя. Доказательство непрерывного прохождения — журнал и скрипт выше.
+
+## Контроль поставки
+
+[Повтор на экспортированном HUTOR.pck](reports/chapter-pack.txt) через Godot 4.6.3 с параметрами `--headless --fixed-fps 60 --main-pack` подтвердил тот же исход. Получены 48 взаимодействий, 24 808 px, `stage=6`, `ending=true`, `test=false`. Для этого запуска использовался общий пакет данных обеих платформ. Запуск Windows-приложения этим способом не проверяется.

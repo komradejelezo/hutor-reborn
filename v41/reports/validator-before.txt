@@ -1,0 +1,6 @@
+ERROR: test save loads a fresh session
+ERROR: all flags, inventory, decisions, time and exact location restored
+ERROR: completed chapter can be saved and loaded
+ERROR: checkpoint before finale loads
+ERROR: checkpoint can replay finale without losing diary
+RESULT: 249 chapter integration checks passed, 5 failed
