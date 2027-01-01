@@ -108,6 +108,6 @@ static func apply(s:RefCounted,a:String) -> Dictionary:
                 if s.reward("diary_found","diary"):s.clue("diary","«Мы думали, что оно живёт в лесу. Но лес лишь держит его снаружи».")
             "tincture":
                 if s.health>=s.max_health or not s.take("tincture"):return {"ok":false}
-                s.health=mini(s.max_health,s.health+30)
+                s.health=mini(s.max_health,s.health+s.stats().heal)
             _:s.mark(a)
     s._reconcile();s.changed.emit();return result

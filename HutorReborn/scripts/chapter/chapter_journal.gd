@@ -110,7 +110,9 @@ func inspect(id:String) -> void:
     if id=="axe" and not c.state.decisions.has("axe"):options.append(["axe_keep","Сохранить находку у себя.","Топор останется у Ганса. Его можно описать травнице, даже не показывая старосте."])
     if id=="tincture" and c.state.health<c.state.max_health:options.append(["tincture","Выпить настойку.","Горечь обжигает язык. Сил становится больше."])
     if id=="poison":options.append(["discard_poison","Выбросить опасное растение.","Нужные кусты всё ещё на опушке."])
-    c.talk(item[0],item[2],options)
+    var detail:String=item[2]
+    if id=="tincture":detail=detail.replace("30 HP","%d HP" % c.state.stats().heal)
+    c.talk(item[0],detail,options)
 func footer(box:VBoxContainer) -> void:
     var row:=HBoxContainer.new();box.add_child(row)
     button(row,"Сохранить · F5",func():close();c.save_game())

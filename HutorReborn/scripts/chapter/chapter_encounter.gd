@@ -6,6 +6,8 @@ func _ready() -> void:
     # Local catalog only. Apply before constructing units and rolling initiative.
     var stats:Dictionary=get_node("/root/ChapterI").state.stats().total
     catalog.data.units.hans.merge(stats,true)
+    catalog.data.potion_heal=get_node("/root/ChapterI").state.stats().heal
+    actions.item.tooltip_text="Восстановить до %d здоровья настойкой." % catalog.data.potion_heal
     _start_scenario("ambush")
     STYLE.label(self,"Ганс    Урон  %d     Броня  %d     Точность  %d%%" % [stats.damage,stats.armor,stats.accuracy],Vector2(605,19),Vector2(350,26),13)
     var c:Node=get_node("/root/ChapterI");battle.units.hans.hp=c.state.health;battle.potions=c.state.count("tincture")

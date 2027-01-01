@@ -10,7 +10,11 @@ var clues:Dictionary={}
 var trust:Dictionary={}
 var decisions:Dictionary={}
 var money:=6
-var max_health:int = STATS.base().health
+const PROGRESS = preload("res://scripts/rpg/progression.gd")
+var development:Dictionary = {}
+signal gained(amount:int, level_up:bool)
+var max_health:int:
+    get:return stats().total.health
 var health:int = max_health
 var journal:Array=[]
 const QUESTS=[
@@ -29,9 +33,14 @@ func has(key:String) -> bool:return bool(flags.get(key,false))
 func count(id:String) -> int:return int(items.get(id,0))
 func mark(key:String,text:String="") -> bool:
     if has(key):return false
+    var before:=experience()
     flags[key]=true
     if text!="":journal.append(text)
-    _reconcile();changed.emit();return true
+    _reconcile()
+    var after:=experience()
+    if after>before:gained.emit(after-before,PROGRESS.level(after)>PROGRESS.level(before))
+    changed.emit()
+    return true
 func clue(id:String,text:String) -> void:
     if clues.has(id):return
     clues[id]=text;journal.append(text);changed.emit()
@@ -51,8 +60,31 @@ func unequip(slot:String) -> bool:
     changed.emit()
     return true
 
+func experience() -> int:return PROGRESS.xp(flags)
+func level() -> int:return PROGRESS.level(experience())
+func points() -> int:return PROGRESS.available(flags,development)
+
+# Draft contains positive increments only. Preview and commit validate the same budget.
+func planned(draft:Dictionary) -> Dictionary:
+    var build:=development.duplicate()
+    for key in draft:
+        if not key is String or not draft[key] is int or draft[key]<1 or draft[key]>PROGRESS.LIMIT:return {}
+        build[key]=build.get(key,0)+draft[key]
+    if not PROGRESS.valid(flags,build):return {}
+    return STATS.calculate(equipment,{},build)
+
+func invest(draft:Dictionary) -> bool:
+    if draft.is_empty():return false
+    var next:=planned(draft)
+    if next.is_empty():return false
+    var extra:int=next.total.health-max_health
+    for key in draft:development[key]=development.get(key,0)+draft[key]
+    health+=extra
+    changed.emit()
+    return true
+
 func stats() -> Dictionary:
-    return STATS.calculate(equipment)
+    return STATS.calculate(equipment,{},development)
 
 func preview(id:String) -> Dictionary:
     if count(id)<1 or not CATALOG.GEAR.has(id):return {}
@@ -60,7 +92,7 @@ func preview(id:String) -> Dictionary:
     var slot:String = CATALOG.GEAR[id].slot
     if next.get(slot)==id:next.erase(slot)
     else:next[slot]=id
-    return STATS.calculate(next)
+    return STATS.calculate(next,{},development)
 
 func give(id:String,n:int=1) -> void:
     if n<=0 or CATALOG.describe(id,n).is_empty():return
@@ -89,16 +121,20 @@ func reward(key:String,id:String="",n:int=1,npc:String="") -> bool:
     if npc!="":relate(npc,1)
     return true
 func pack() -> Dictionary:
-    return {"equipment":equipment.duplicate(),"flags":flags.duplicate(true),"items":items.duplicate(true),"clues":clues.duplicate(true),"trust":trust.duplicate(true),"decisions":decisions.duplicate(true),"money":money,"health":health,"journal":journal.duplicate()}
+    return {"development":development.duplicate(),"equipment":equipment.duplicate(),"flags":flags.duplicate(true),"items":items.duplicate(true),"clues":clues.duplicate(true),"trust":trust.duplicate(true),"decisions":decisions.duplicate(true),"money":money,"health":health,"journal":journal.duplicate()}
 func unpack(value:Dictionary) -> bool:
     if not value.has_all(["flags","items","clues","trust","decisions","money","health","journal"]):return false
     for k in ["flags","items","clues","trust","decisions"]:
         if not value[k] is Dictionary:return false
-    if not value.journal is Array or int(value.money)<0 or int(value.health)<1 or int(value.health)>max_health:return false
+    var build:Variant=value.get("development",{})
+    if not PROGRESS.valid(value.flags,build):return false
+    var cap:int=STATS.calculate({}, {}, build).total.health
+    if not value.journal is Array or int(value.money)<0 or int(value.health)<1 or int(value.health)>cap:return false
     for id in value.items:
         if not value.items[id] is int or value.items[id]<1:return false
     var worn:Variant=value.get("equipment",{})
     if not worn is Dictionary or not CATALOG.valid_loadout(value.items,worn):return false
+    development=build.duplicate()
     equipment=worn.duplicate()
     flags=value.flags.duplicate(true);items=value.items.duplicate(true);clues=value.clues.duplicate(true)
     trust=value.trust.duplicate(true);decisions=value.decisions.duplicate(true)

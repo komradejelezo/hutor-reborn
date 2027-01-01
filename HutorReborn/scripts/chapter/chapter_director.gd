@@ -66,6 +66,7 @@ func reset_session() -> void:
 func start_new(test:bool=false,index:int=0) -> void:
     if busy:return
     busy=true;reset_session();active=true;test_mode=test;state=STATE.new()
+    state.gained.connect(_gained)
     if test:state.prepare(index if index<6 else 5)
     state.journal.append("Поздний осенний вечер. Нужно найти работу и ночлег. J — журнал, I — сумка.")
     get_tree().paused=false
@@ -81,6 +82,11 @@ func start_new(test:bool=false,index:int=0) -> void:
         state.choose("approach","alone");state.mark("house_open");state.mark("diary_found");state.give("diary")
         life.clock.seek(22*60+30);travel.active_world.player.position=Vector2(560,952)
     busy=false;ui.notice("Глава I — Тени Кривой Сосны"+(" · тестовый прогресс" if test else ""))
+func _gained(amount:int,level_up:bool) -> void:
+    var note:="Опыт +%d" % amount
+    if level_up:note+="   ·   Уровень %d   ·   Развитие [C]" % state.level()
+    ui.notice(note)
+
 func available(a:String) -> bool:
     if not active:return false
     match a:
@@ -223,6 +229,9 @@ func apply(a:String) -> void:
             var day:float=floor(life.clock.absolute_minutes/1440)*1440
             if life.clock.minute_of_day()>=target:day+=1440
             life.clock.seek(day+target)
+            if travel.active_id==&"inn" and state.stats().rest>0:
+                state.health=mini(state.max_health,state.health+state.stats().rest)
+                state.changed.emit()
         "go_camp":
             if state.has("ban_known"):_go(&"logging_camp")
         "go_house":

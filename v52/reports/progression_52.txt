@@ -1,0 +1,97 @@
+PASS: fresh baseline
+PASS: no free point
+PASS: night
+PASS: repeat night
+PASS: axe_decided
+PASS: repeat axe_decided
+PASS: investigation
+PASS: repeat investigation
+PASS: herbs_done
+PASS: repeat herbs_done
+PASS: ban_known
+PASS: repeat ban_known
+PASS: wolves_clear
+PASS: repeat wolves_clear
+PASS: camp_done
+PASS: repeat camp_done
+PASS: diary_found
+PASS: repeat diary_found
+PASS: finale
+PASS: repeat finale
+PASS: toy_done
+PASS: wood_done
+PASS: mug_done
+PASS: dry_done
+PASS: cap retains surplus
+PASS: restore strength
+PASS: atomic preview strength
+PASS: strength damage
+PASS: restore agility
+PASS: atomic preview agility
+PASS: agility initiative
+PASS: restore endurance
+PASS: atomic preview endurance
+PASS: endurance health
+PASS: restore perception
+PASS: atomic preview perception
+PASS: perception accuracy
+PASS: restore intellect
+PASS: atomic preview intellect
+PASS: intellect accuracy
+PASS: intellect heal
+PASS: restore will
+PASS: atomic preview will
+PASS: will armor
+PASS: restore edge
+PASS: atomic preview edge
+PASS: edge damage
+PASS: no duplicate edge
+PASS: restore guard
+PASS: atomic preview guard
+PASS: guard armor
+PASS: no duplicate guard
+PASS: restore vigor
+PASS: atomic preview vigor
+PASS: vigor health
+PASS: no duplicate vigor
+PASS: restore eye
+PASS: atomic preview eye
+PASS: eye accuracy
+PASS: no duplicate eye
+PASS: restore step
+PASS: atomic preview step
+PASS: step initiative
+PASS: no duplicate step
+PASS: restore survival
+PASS: atomic preview survival
+PASS: survival health
+PASS: survival heal
+PASS: no duplicate survival
+PASS: restore resolve
+PASS: atomic preview resolve
+PASS: resolve health
+PASS: resolve accuracy
+PASS: no duplicate resolve
+PASS: restore lore
+PASS: atomic preview lore
+PASS: lore heal
+PASS: no duplicate lore
+PASS: restore hearth
+PASS: atomic preview hearth
+PASS: hearth rest
+PASS: no duplicate hearth
+PASS: reject { "bad": 1 }
+PASS: reject { "strength": -1 }
+PASS: reject { "edge": 2 }
+PASS: reject { "will": 4 }
+PASS: reject { "will": 1.5 }
+PASS: reject { "will": 3, "strength": 3, "agility": 3 }
+PASS: mixed build
+PASS: missing HP conserved
+PASS: mixed totals
+PASS: 42 point tincture
+PASS: earned once after load
+PASS: equal XP fight
+PASS: equal XP bait
+PASS: equal XP bypass
+RESULT: 96 progression checks passed, 0 failed
