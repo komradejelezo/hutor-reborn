@@ -19,7 +19,7 @@ func _ready() -> void:
     var checkpoint:=STYLE.button(self,"Контрольное сохранение",Vector2(480,340),Vector2(330,48),func():chapter.load_game(false,"checkpoint"))
     checkpoint.disabled=not chapter.SAVE.exists(false,"checkpoint")
     STYLE.button(self,"Тест главы I",Vector2(480,400),Vector2(330,40),func():chapter.ui.test_menu(),"Отдельный тестовый прогресс: шесть заданий и финал")
-    STYLE.label(self,"Глава I · Тени Кривой Сосны    /    V5.4",Vector2(84,484),Vector2(700,24),12)
+    STYLE.label(self,"Глава I · Тени Кривой Сосны    /    V6.0",Vector2(84,484),Vector2(700,24),12)
     error_label=STYLE.label(self,"",Vector2(84,450),Vector2(780,30),13)
     var ambient:Node=get_node("/root/AmbientDirector")
     var quality_button:=STYLE.button(self,"",Vector2(480,218),Vector2(330,40),ambient.cycle_quality)
@@ -30,8 +30,8 @@ func _ready() -> void:
         for slot in chapter.SAVE.SLOTS:
             var target:String=chapter.SAVE.PREFIX[version]+slot
             if FileAccess.file_exists(chapter.SAVE.legacy_path(false,slot,version)) or chapter.SAVE.exists(false,target):
-                var label:String=["","Reborn","V4.1","V5.1","V5.2"][version]+" · "+("вручную" if slot=="manual" else "точка")
-                STYLE.button(self,label,Vector2(480 if slot=="manual" else 652,8+version*41),Vector2(158,40),_import.bind(slot,version,target),"Импортировать копию. Для записи в V5.4 нажмите F5.")
+                var label:String=["","Reborn","V4.1","V5.1","V5.2","V5.4"][version]+" · "+("вручную" if slot=="manual" else "точка")
+                STYLE.button(self,label,Vector2(480 if slot=="manual" else 652,-35+version*42),Vector2(158,40),_import.bind(slot,version,target),"Импортировать копию. Для записи в V6.0 нажмите F5.")
     get_tree().paused=false
 
 func _import(slot:String,version:int,target:String) -> void:

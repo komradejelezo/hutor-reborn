@@ -50,11 +50,17 @@ func journal(category:String="Основные") -> void:
         if s.clues.is_empty():text(list,"Пока нет записанных улик.")
         for clue in s.clues.values():text(list,"• "+clue)
     elif category=="Жители":
+        var score=s.COMMUNITY.reputation(s.living)
+        var standing="добрая слава" if score>0 else ("дурная молва" if score<0 else "пока присматриваются")
+        text(list,"Молва · %s (%+d)" % [standing,score])
+        for line in s.living.log.slice(-5):text(list,line)
         var places:Dictionary={"village":"во дворах хутора","inn":"в трактире","elder":"у старосты","herbalist":"в доме травницы","woodcutter":"в доме семьи дровосека","old_man":"в доме старика","storehouse":"на складе","logging":"на лесных работах за северной границей"}
         for r in c.life.states.values():
             var place:String=places.get(String(r.scene),"в пути")
             if c._reserved.has(String(r.id)):place={"herbalist":"рядом с Гансом","woodcutter":"у южной дороги","old_man":"у Кривой Сосны","elder":"в трактире по делам"}.get(String(r.id),place)
-            text(list,r.original.display_name+" — "+place+".")
+            var attitude=s.COMMUNITY.attitude(s,String(r.id))
+            var mood="доверяет" if attitude>0 else ("сторонится" if attitude<0 else "присматривается")
+            text(list,r.original.display_name+" — "+place+" · "+mood+" (%+d)" % attitude)
         text(list,"Товары и работа доступны у бодрствующих жителей. Брат травницы привозит изделия кузнеца, дровосек меняет припасы на одежду. Травница берёт растения, трактирщик — продукты.")
         text(list,"Для ремесла нажмите K. В пути хватит сумки. Для сложных изделий подойдите к печи трактира, столу травницы или верстаку общего склада.")
         text(list,"Лесные работники возвращаются после 18:00. Дождаться вечера или ночи можно у печи в трактире.")

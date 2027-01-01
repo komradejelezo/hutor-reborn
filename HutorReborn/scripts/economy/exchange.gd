@@ -40,7 +40,7 @@ func ledger(id:String) -> Dictionary:
 func price(id:String,key:String,buy:bool) -> int:
     var cfg=DB.market
     var value:int=s.item(key).value
-    var favor:float=clampf(s.trust.get(id,0),-cfg.trust_limit,cfg.trust_limit)*cfg.trust_step
+    var favor:float=clampf(s.COMMUNITY.attitude(s,id),-cfg.trust_limit,cfg.trust_limit)*cfg.trust_step
     var ask:=maxi(cfg.minimum_buy,ceili(value*(cfg.ask-favor)))
     return ask if buy else mini(ask-1,maxi(cfg.minimum_sell,floori(value*(cfg.bid+favor))))
 

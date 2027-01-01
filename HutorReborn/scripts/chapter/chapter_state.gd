@@ -11,6 +11,8 @@ var trust:Dictionary={}
 var decisions:Dictionary={}
 const ECON = preload("res://scripts/economy/data.gd")
 var money:=int(ECON.market.start)
+const COMMUNITY=preload("res://scripts/living/community.gd")
+var living:=COMMUNITY.fresh()
 var economy:=ECON.fresh()
 func effects() -> Dictionary:
     return ECON.goods.get(economy.effect,{}).get("buff",{})
@@ -125,7 +127,7 @@ func reward(key:String,id:String="",n:int=1,npc:String="") -> bool:
     if npc!="":relate(npc,1)
     return true
 func pack() -> Dictionary:
-    return {"economy":economy.duplicate(true),"development":development.duplicate(),"equipment":equipment.duplicate(),"flags":flags.duplicate(true),"items":items.duplicate(true),"clues":clues.duplicate(true),"trust":trust.duplicate(true),"decisions":decisions.duplicate(true),"money":money,"health":health,"journal":journal.duplicate()}
+    return {"living":living.duplicate(true),"economy":economy.duplicate(true),"development":development.duplicate(),"equipment":equipment.duplicate(),"flags":flags.duplicate(true),"items":items.duplicate(true),"clues":clues.duplicate(true),"trust":trust.duplicate(true),"decisions":decisions.duplicate(true),"money":money,"health":health,"journal":journal.duplicate()}
 func unpack(value:Dictionary) -> bool:
     if not value.has_all(["flags","items","clues","trust","decisions","money","health","journal"]):return false
     for k in ["flags","items","clues","trust","decisions"]:
@@ -140,6 +142,9 @@ func unpack(value:Dictionary) -> bool:
     if not worn is Dictionary or not CATALOG.valid_loadout(value.items,worn):return false
     var local = value.get("economy",ECON.fresh())
     if not ECON.valid(local):return false
+    var memories=value.get("living",COMMUNITY.fresh())
+    if not COMMUNITY.valid(memories):return false
+    living=memories.duplicate(true)
     economy=local.duplicate(true)
     development=build.duplicate()
     equipment=worn.duplicate()

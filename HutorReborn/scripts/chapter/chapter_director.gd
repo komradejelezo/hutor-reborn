@@ -84,6 +84,7 @@ func start_new(test:bool=false,index:int=0) -> void:
     if test and index==6:
         state.choose("approach","alone");state.mark("house_open");state.mark("diary_found");state.give("diary")
         life.clock.seek(22*60+30);travel.active_world.player.position=Vector2(560,952)
+    state.COMMUNITY.observe(state,int(life.clock.absolute_minutes))
     busy=false;ui.notice("Глава I — Тени Кривой Сосны"+(" · тестовый прогресс" if test else ""))
 func _gained(amount:int,level_up:bool) -> void:
     var note:="Опыт +%d" % amount
@@ -178,11 +179,10 @@ func speak(id:String) -> void:
     if EXCHANGE.new(self).open(id):
         options.append(["market:"+id,"Товары и работа","Посмотрим, что есть на обмен. И для умелых рук дело найдётся."])
     options.append(["legacy:"+id,"Поговорить о повседневном.","Есть вещи, о которых здесь всё ещё можно говорить спокойно."])
-    var greeting:="Что ты хотел узнать, путник?"
-    if state.has("finale"):greeting="После ночных ударов хутор кажется другим. Но людям всё ещё нужно топить печи."
-    if id=="elder" and state.decisions.get("axe")=="keep":greeting="Говорят, ты нашёл кое-что в лесу и оставил себе. Любопытство бывает дорогим."
-    if id=="herbalist_brother" and state.decisions.get("axe")=="elder":greeting="Староста забрал топор? Тогда запомни всё, что видел на железе. Вещи у него умеют пропадать."
-    if id=="elder" and state.has("herbalist_involved"):greeting="Ты привёл туда травницу. Теперь отвечать придётся и ей. Я предупреждал, что дом должен стоять запертым."
+    state.COMMUNITY.observe(state,int(life.clock.absolute_minutes))
+    if r.activity!=&"rest_night":
+        options.append_array(state.COMMUNITY.offer(state,id,int(life.clock.absolute_minutes)))
+    var greeting=state.COMMUNITY.greeting(state,id)
     talk(r.actor.definition.display_name,greeting,options,id)
 func talk(speaker:String,text:String,options:Array,id:String="") -> void:
     var portraits:Dictionary={};var portrait:=""
@@ -215,6 +215,10 @@ func _finished(id:String,_reason:String) -> void:
     if a!="":apply.call_deferred(a)
 func apply(a:String) -> void:
     if not active:return
+    if a.get_slice(":",0) in ["tell","news","aid","deed"]:
+        if state.COMMUNITY.resolve(state,a,int(life.clock.absolute_minutes)):
+            state.changed.emit()
+        return
     if a.begins_with("market:"):
         if EXCHANGE.new(self).open(a.substr(7)):ui.exchange("market",a.substr(7))
         else:ui.notice("Торговец уже ушёл.")
@@ -270,6 +274,7 @@ func apply(a:String) -> void:
                 if a=="greeted":release("woodcutter")
                 ui.notice("Журнал и сумка обновлены · J / I")
             else:ui.notice("Сейчас это действие недоступно.")
+    state.COMMUNITY.observe(state,int(life.clock.absolute_minutes))
     state.changed.emit()
 func _legacy_done(_id:String,_reason:String) -> void:
     if is_instance_valid(_speaker):_speaker.end_conversation()
@@ -340,6 +345,7 @@ func finish_encounter(result:String,hp:int,potions:int) -> void:
     if potions>0:state.give("tincture",potions)
     if result=="defeat":state.health=state.max_health >> 1;state.money=maxi(0,state.money-int(state.ECON.market.defeat));ui.notice("Ганс очнулся у края тропы: потеряны две монеты. Есть обход на западе.")
     _battle_world.player.position=Vector2(590,970) if result!="victory" else Vector2(600,580)
+    state.COMMUNITY.observe(state,int(life.clock.absolute_minutes))
     _battle_world.player.controls_locked=false;_battle_world.player.get_node("Camera2D").reset_smoothing();busy=false;state.changed.emit()
 func _input(event:InputEvent) -> void:
     if not active or not event is InputEventKey or not event.pressed or event.echo:return
