@@ -168,12 +168,15 @@ PASS requires station
 PASS requires materials
 PASS renewable versus finite
 PASS physical seller
+PASS contact on guest side of counter
+PASS reject same room at distance
 PASS quest item protected
 PASS equipped copy protected
 PASS specialty
 PASS out of stock
 PASS insufficient coins
 PASS negative amount
+PASS quantity and preview only
 PASS buy conservation
 PASS limited purse
 PASS sell conservation
@@ -208,10 +211,11 @@ PASS recipe road_knife
 PASS recipe leggings
 PASS recipe boots
 PASS recipe hood
+PASS field medicine
 PASS no craft XP
 PASS camp sensor scrap430
 PASS camp sensor hide830
 PASS camp sensor bone535
 PASS food applied to encounter
 PASS food expires
-ECONOMY 214 checks 0 failed
+ECONOMY 218 checks 0 failed

@@ -1,0 +1,19 @@
+PASS menu imports V5.1
+PASS retroactive progression
+PASS equipment imported, test set absent
+PASS C opens growth
+PASS mouse preview
+PASS reset plan
+PASS shared draft
+PASS apply both bonuses once
+PASS cannot learn twice
+PASS gear tab
+PASS unequip keeps growth
+PASS resume
+PASS native manual slot
+PASS different build before reload
+PASS gear and clue restored
+PASS F9 restores progression
+PASS V5.1 untouched
+PACK 17 checks 0 failed
+XR: Clearing primary interface

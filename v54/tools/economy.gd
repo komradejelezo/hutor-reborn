@@ -96,7 +96,6 @@ func run():
     check(ex.perform("gather","timber950").quantity==2 and s.count("hatchet")==1,"tool retained")
     check(ex.visible_spot("yarrow735"),"perception discovers")
     var duration=ex.plan("gather","timber950").minutes
-    var ordinary=ex.plan("craft","dressing").minutes
     check(s.invest({"survival":1,"agility":1,"strength":1,"endurance":1}),"skills")
     check(ex.plan("gather","leaf1500").quantity==5 and ex.plan("gather","timber950").minutes<duration,"survival and labour")
     check(ex.plan("craft","tincture").minutes<20,"herbalism")
@@ -110,6 +109,13 @@ func run():
     var vendor="innkeeper"
     here(c.life.states[&"innkeeper"].actor.position)
     check(ex.open(vendor),"physical seller")
+    var actor=c.life.states[&"innkeeper"].actor
+    var contact=actor.get_node("Interaction")
+    here(contact.global_position+Vector2(0,45))
+    check(ex.open(vendor),"contact on guest side of counter")
+    here(actor.position+Vector2(230,0))
+    check(not ex.open(vendor),"reject same room at distance")
+    here(actor.position)
     var row=ex.ledger(vendor)
     check(ex.trade(vendor,"axe",false,1,true)!="" and s.count("axe")==1,"quest item protected")
     check(ex.trade(vendor,"road_knife",false,1,true).contains("Снимите"),"equipped copy protected")
@@ -117,7 +123,15 @@ func run():
     check(ex.trade(vendor,"grain",true,4,true)!="","out of stock")
     check(ex.trade(vendor,"bread",true,4,true)!="","insufficient coins")
     check(ex.trade(vendor,"bread",true,-1,true)!="","negative amount")
-    check(ex.trade(vendor,"bread",true,2,true)=="" and s.money==0 and row.money==17 and row.stock.bread==2,"buy conservation")
+    c.ui.exchange("market",vendor)
+    await frames()
+    await click("+")
+    # Distinguish the footer action from the tab with the same caption.
+    c.ui.panel.command(KEY_ENTER)
+    check(s.money==6 and s.count("bread")==0 and c.ui.panel.armed,"quantity and preview only")
+    await click("Подтвердить")
+    check(s.money==0 and row.money==17 and row.stock.bread==2 and s.count("bread")==2,"buy conservation")
+    await click("Закрыть  ·  Esc")
     row.money=0
     check(ex.trade(vendor,"bread",false,2,true)!="" and s.count("bread")==2,"limited purse")
     row.money=17
@@ -165,6 +179,9 @@ func run():
             var correct=s.count(id)==start.get(id,0)+1 and time.absolute_minutes>clock
             for key in recipe.needs:correct=correct and start[key]-s.count(key)==recipe.needs[key]
             check(correct and not result.is_empty(),"recipe "+id)
+    s.health=1
+    var bandages=s.count("dressing")
+    check(ex.consume("dressing") and s.health==11 and s.count("dressing")==bandages-1,"field medicine")
     check(xp==s.experience(),"no craft XP")
     await room("logging_camp")
     for id in cfg.spots:
