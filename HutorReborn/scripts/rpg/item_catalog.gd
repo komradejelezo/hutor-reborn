@@ -10,7 +10,7 @@ const GEAR = {
         "slot":"main_hand", "bonus":{"damage":2}, "value":3, "region":Rect2(1153,565,62,103)},
     "awl": {
         "name":"Сапожное шило", "description":"Тонкое остриё на костяной рукояти. В тесной схватке легче найти щель в защите.",
-        "slot":"main_hand", "bonus":{"accuracy":3}, "value":1, "region":Rect2(1215,567,54,101)},
+        "slot":"main_hand", "bonus":{"accuracy":3}, "value":1, "region":Rect2(1215,567,54,90)},
     "quilted_coat": {
         "name":"Стёганая куртка", "description":"Под вытертой кожей несколько слоёв льна. Плотная подкладка смягчает удар.",
         "slot":"body", "bonus":{"armor":1}, "value":5, "region":Rect2(1173,118,117,160)},

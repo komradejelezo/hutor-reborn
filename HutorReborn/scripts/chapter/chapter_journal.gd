@@ -1,6 +1,7 @@
 extends CanvasLayer
 const STYLE=preload("res://scripts/combat/ui/style.gd")
 const CONTENT=preload("res://scripts/chapter/chapter_content.gd")
+const CHARACTER = preload("res://scripts/rpg/character_panel.gd")
 var panel:Control
 var toast:Label
 var hotkeys:Label
@@ -12,7 +13,7 @@ func _ready() -> void:
     layer=30;process_mode=Node.PROCESS_MODE_ALWAYS;c=get_parent()
     toast=Label.new();toast.position=Vector2(220,116);toast.size=Vector2(660,30)
     toast.add_theme_font_override("font",STYLE.SANS);toast.add_theme_font_size_override("font_size",12);toast.add_theme_color_override("font_color",Color("dfc794"));add_child(toast);toast.hide()
-    hotkeys=Label.new();hotkeys.position=Vector2(30,487);hotkeys.text="J — журнал   I — сумка   F5 — сохранить   F9 — загрузить"
+    hotkeys=Label.new();hotkeys.position=Vector2(30,487);hotkeys.text="J — журнал   I — сумка   C — Ганс   F5 — сохранить   F9 — загрузить"
     hotkeys.add_theme_font_override("font",STYLE.SANS);hotkeys.add_theme_font_size_override("font_size",11);hotkeys.add_theme_color_override("font_color",Color("cabd97"));add_child(hotkeys)
 func _process(delta:float) -> void:
     if toast_left>0:toast_left-=delta;toast.visible=toast_left>0
@@ -80,17 +81,31 @@ func journal(category:String="Основные") -> void:
                 if s.has(q[3]):text(list,"✓ "+q[1]+"\n"+q[2])
     text(list,"Последние записи:\n"+"\n".join(s.journal.slice(maxi(0,s.journal.size()-5))))
     footer(box)
+func character(id:String="") -> void:
+    close()
+    _was_paused=get_tree().paused
+    get_tree().paused=true
+    panel=CHARACTER.new()
+    add_child(panel)
+    panel.open(self,id)
+
 func inventory() -> void:
     var box:=shell("Дорожная сумка · "+str(c.state.money)+" монет · "+str(c.state.health)+" / "+str(c.state.max_health)+" HP")
+    button(box,"Ганс · Снаряжение  [C]",character)
     var list:=scroll(box)
     if c.state.items.is_empty():text(list,"В сумке пока нет находок. Улики остаются также в журнале.")
     for id in c.state.items:
-        if not CONTENT.ITEMS.has(id):continue
-        var item:Array=CONTENT.ITEMS[id];var row:=HBoxContainer.new();list.add_child(row)
-        var icon:=TextureRect.new();icon.texture=load(item[3]);icon.expand_mode=TextureRect.EXPAND_IGNORE_SIZE;icon.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED;icon.custom_minimum_size=Vector2(44,44);icon.texture_filter=CanvasItem.TEXTURE_FILTER_NEAREST;row.add_child(icon)
-        var b:=button(row,item[0]+" ×"+str(c.state.count(id))+" · "+item[1],inspect.bind(String(id)));b.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+        var item:Dictionary=c.state.item(id)
+        if item.is_empty():continue
+        var row:=HBoxContainer.new();list.add_child(row)
+        var icon:=TextureRect.new();icon.texture=CHARACTER.fragment(item.region) if item.equippable else load(item.icon);icon.expand_mode=TextureRect.EXPAND_IGNORE_SIZE;icon.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED;icon.custom_minimum_size=Vector2(44,44);icon.texture_filter=CanvasItem.TEXTURE_FILTER_NEAREST;row.add_child(icon)
+        var b:=button(row,item.name+" ×"+str(item.quantity)+" · "+item.category+(" · Надето" if id in c.state.equipment.values() else ""),inspect.bind(String(id)));b.size_flags_horizontal=Control.SIZE_EXPAND_FILL
     footer(box)
 func inspect(id:String) -> void:
+    if c.state.count(id)<1:return
+    if c.state.CATALOG.GEAR.has(id):
+        character(id)
+        return
     close();var item:Array=CONTENT.ITEMS[id];var options:Array=[]
     if id=="axe" and not c.state.decisions.has("axe"):options.append(["axe_keep","Сохранить находку у себя.","Топор останется у Ганса. Его можно описать травнице, даже не показывая старосте."])
     if id=="tincture" and c.state.health<c.state.max_health:options.append(["tincture","Выпить настойку.","Горечь обжигает язык. Сил становится больше."])

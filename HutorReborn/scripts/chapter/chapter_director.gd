@@ -131,7 +131,9 @@ func interact(a:String) -> void:
         "house_exit":message="Дверь ведёт во двор.";options=[["exit_location","Выйти.","Ночной воздух кажется теплее, чем воздух в доме."]]
         "wolves":
             message="Два волка держатся поперёк старой колеи. Западнее есть обход вдоль оврага: держись левой кромки, затем поверни к навесу. Можно вернуться позже."
-            options=[["fight","Вступить в бой.","Ганс крепче берёт дорожный нож."],["exit_location","Отступить в деревню.","Лучше вернуться подготовленным."]]
+            var grip:="Ганс крепче берёт дорожный нож."
+            if state.equipment.get("main_hand")=="awl":grip="Ганс перехватывает шило остриём вперёд."
+            options=[["fight","Вступить в бой.",grip],["exit_location","Отступить в деревню.","Лучше вернуться подготовленным."]]
             if state.count("bait")>0:options.insert(1,["bait","Бросить мясо в боковую ложбину.","Волки уходят на запах. Можно пройти к навесу."])
         "abandoned":
             if not state.has("camp_done"):message="Ставни заколочены. Под щелью двери пахнет сырой золой. Без причины ломать чужой дом Ганс не станет."
@@ -312,13 +314,19 @@ func _input(event:InputEvent) -> void:
     if not active or not event is InputEventKey or not event.pressed or event.echo:return
     var key:int=event.physical_keycode if event.physical_keycode else event.keycode
     if ui.is_open():
-        if not busy and not ui.blocking and key in [KEY_ESCAPE,KEY_J,KEY_I]:ui.close()
+        if not busy and not ui.blocking:
+            var character:bool=ui.panel.has_method("command")
+            if key==KEY_C and not character:ui.character()
+            elif key==KEY_I and character:ui.inventory()
+            elif key in [KEY_ESCAPE,KEY_J,KEY_I,KEY_C]:ui.close()
+            elif character:ui.panel.command(key)
         get_viewport().set_input_as_handled();return
     if busy:return
     if dialogue.is_active() or travel.busy or get_tree().paused:return
     match key:
         KEY_J:ui.journal()
         KEY_I:ui.inventory()
+        KEY_C:ui.character()
         KEY_F5:save_game()
         KEY_F9:load_game(test_mode)
         _:return
