@@ -14,6 +14,7 @@ func _ready() -> void:
     polish.name="VisualPolish532"
     add_child(polish)
     polish.apply(self)
+    preload("res://scripts/visuals/roots.gd").attach(self)
     preload("res://scripts/input_setup.gd").ensure_actions()
     player.interaction_requested.connect(_show_description)
     player.sensor.focus_changed.connect(hud.set_focus)
