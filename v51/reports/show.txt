@@ -1,0 +1,15 @@
+SHOT bag {  } { &"health": 108, "damage": 28, "armor": 4, "initiative": 12, "accuracy": 90 }
+SHOT character {  } { &"health": 108, "damage": 28, "armor": 4, "initiative": 12, "accuracy": 90 }
+SHOT compare { "main_hand": "road_knife" } { &"health": 108, "damage": 30, "armor": 4, "initiative": 12, "accuracy": 90 }
+SHOT armor { "main_hand": "road_knife" } { &"health": 108, "damage": 30, "armor": 4, "initiative": 12, "accuracy": 90 }
+SHOT equipped { "main_hand": "road_knife", "body": "quilted_coat" } { &"health": 108, "damage": 30, "armor": 5, "initiative": 12, "accuracy": 90 }
+BATTLE 30 5 90 12
+SHOT battle { "main_hand": "road_knife", "body": "quilted_coat" } { &"health": 108, "damage": 30, "armor": 5, "initiative": 12, "accuracy": 90 }
+ATTACKS 2
+[STREAM]
+width=960
+height=540
+r_frame_rate=12/1
+duration=27.416667
+nb_frames=329
+[/STREAM]
