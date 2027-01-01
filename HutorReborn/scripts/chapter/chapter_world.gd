@@ -64,6 +64,7 @@ func _ready() -> void:
         point("house_symbol","Осмотреть три зарубки",Vector2(650,400))
         point("floor_cache","Приподнять половицу",Vector2(450,365))
         point("cabinet","Открыть запертый шкаф",Vector2(730,290))
+    chapter.HOUSE.install(self)
     for id in chapter.state.ECON.spots:
         var spot=chapter.state.ECON.spots[id]
         if spot.area!=scene_id:continue
@@ -73,7 +74,7 @@ func _ready() -> void:
     chapter.state.changed.connect(refresh);refresh()
 
 func _minute(_time:float) -> void:
-    if is_inside_tree() and chapter.active and not chapter.state.economy.depleted.is_empty():refresh()
+    if is_inside_tree() and chapter.active:refresh()
 
 func anchored(action:String,title:String,prop:String,icon:String="") -> void:
     var target:Node2D=world.get_node_or_null("Actors/Props/"+prop)
@@ -130,6 +131,11 @@ func _process(_delta:float) -> void:
         if hero.position.y<2450:exit_prompted=false
         if hero.position.y>2480 and hero.position.x>1250 and hero.position.x<1470 and not exit_prompted and not chapter.dialogue.is_active() and not chapter.ui.is_open() and not chapter.busy:
             exit_prompted=true;chapter.interact("leave")
+    if scene_id=="logging_camp":
+        var camp=markers.home_campfire
+        var burning=chapter.state.living.objects.get("campfire",0)>chapter.life.clock.absolute_minutes
+        camp.get_node("Flame").visible=burning
+        camp.title="Костёр ещё горит" if burning else "Развести костёр из хвороста"
     if light:light.visible=chapter.state.has("night") and chapter.life.clock.phase_name()==&"night"
     if scene_id=="logging_camp" and not chapter.state.has("wolves_clear") and world.player.position.y<620:
         # Physical western path around the guard, never a dialogue-only bypass.

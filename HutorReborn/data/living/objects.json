@@ -1,0 +1,15 @@
+{
+ "water":["","VillageWell","Набрать колодезной воды"],
+ "seat":["","S42_Inn_bench_5","Передохнуть на лавке"],
+ "yard":["","S42_Woodcutter_short_bench_5","Отдохнуть у поленницы"],
+ "barrel":["","S42_Storehouse_barrel_1","Ополоснуть руки дождевой водой"],
+ "purse":["inn","BarrelB","Поднять обронённый кошель"],
+ "supper":["inn","TableC","Разложить припасы"],
+ "fire":["inn","Fireplace","Готовить у печи"],
+ "stove":["woodcutter","Stove","Подбросить хворост"],
+ "warming":["herbalist","Stove","Просушить одежду"],
+ "herbs":["herbalist","Table","Готовить лекарство"],
+ "bench":["storehouse","WorkTable","Работать у верстака"],
+ "rack":["storehouse","Tools","Взять молоток под залог"],
+ "crate":["storehouse","CrateA","Забрать обрезки железа"]
+}

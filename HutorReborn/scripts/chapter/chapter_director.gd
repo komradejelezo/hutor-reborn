@@ -1,5 +1,6 @@
 extends Node
 ## One chapter session. Reuses DialogueManager, InteriorTravel and VillageLife.
+const HOUSE=preload("res://scripts/living/household.gd")
 const EXCHANGE=preload("res://scripts/economy/exchange.gd")
 const STATE=preload("res://scripts/chapter/chapter_state.gd")
 const CONTENT=preload("res://scripts/chapter/chapter_content.gd")
@@ -99,6 +100,7 @@ func _gained(amount:int,level_up:bool) -> void:
 
 func available(a:String) -> bool:
     if not active:return false
+    if a.begins_with("home_"):return HOUSE.active(self,a.substr(5))
     if a.begins_with("gather_"):return EXCHANGE.new(self).visible_spot(a.substr(7))
     match a:
         "take_dishes":return state.has("inn_work") and not state.has("dishes_taken")
@@ -124,6 +126,9 @@ func available(a:String) -> bool:
     return true
 func interact(a:String) -> void:
     if busy or not available(a) or dialogue.is_active():return
+    if a.begins_with("home_"):
+        HOUSE.interact(self,a.substr(5))
+        return
     if a.begins_with("gather_"):
         ui.exchange("gather",a.substr(7))
         return
@@ -221,7 +226,10 @@ func _finished(id:String,_reason:String) -> void:
     if a!="":apply.call_deferred(a)
 func apply(a:String) -> void:
     if not active:return
-    if a.get_slice(":",0) in ["tell","news","aid","deed"]:
+    if a.begins_with("home:"):
+        HOUSE.apply(self,a.substr(5))
+        return
+    if a.get_slice(":",0) in ["tell","news","aid","deed","repair_order"]:
         if state.COMMUNITY.resolve(state,a,int(life.clock.absolute_minutes)):
             state.changed.emit()
         return

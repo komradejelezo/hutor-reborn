@@ -94,6 +94,8 @@ static func offer(s:RefCounted,id:String,t:int) -> Array:
         if w.facts.has(key) and not known.has(key):
             choices.append(["tell:"+id+":"+key,"Рассказать о случившемся.","Вот как… "+news[key][1]+" Надо будет сказать своим."])
             break
+    if id=="herbalist_brother" and attitude(s,id)>0 and w.requests.get("repair",0)>t and w.objects.get("mended",-1)<w.events.get("break",0) and s.count("scrap")>0:
+        choices.append(["repair_order:"+id,"Отдать лом на скобу за три монеты.","С таким железом до зимы хватит."])
     if id=="innkeeper_wife":
         if w.objects.has("purse") and not w.facts.has("returned") and not w.facts.has("lied"):
             choices.append(["deed:returned","Отдать найденный кошель.","Вот он, с синей ниткой! Возьми за честность краюху."])
@@ -115,6 +117,11 @@ static func resolve(s:RefCounted,action:String,t:int) -> bool:
     if not offer(s,id,t).any(func(row):return row[0]==action):return false
     match args[0]:
         "tell":return hear(s.living,id,args[2],t)
+        "repair_order":
+            if not s.take("scrap"):return false
+            s.living.objects.mended=t
+            s.money+=3
+            s.changed.emit()
         "aid":
             s.living.objects["aid_"+id]=t
             s.give({"herbalist":"dressing","woodcutter":"twigs","innkeeper":"bread","herbalist_brother":"scrap"}[id])

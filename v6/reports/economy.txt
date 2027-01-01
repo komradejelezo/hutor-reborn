@@ -1,0 +1,221 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS import V5.2 manual
+PASS backup manual
+PASS import V5.2 checkpoint
+PASS backup checkpoint
+PASS restore V5.2 manual
+PASS no reset of V5.2 equipment or points
+PASS complete catalogue
+PASS data copy
+PASS data dishes
+PASS data axe
+PASS data root
+PASS data cloth
+PASS data handle
+PASS data diary
+PASS data tincture
+PASS data valerian
+PASS data thyme
+PASS data poison
+PASS data toy
+PASS data wheel
+PASS data fixed_toy
+PASS data logs
+PASS data mug
+PASS data dry
+PASS data bait
+PASS data key
+PASS data road_knife
+PASS data awl
+PASS data quilted_coat
+PASS data traveller_cloak
+PASS data lantern
+PASS data hood
+PASS data leggings
+PASS data boots
+PASS data charm
+PASS data twigs
+PASS data timber
+PASS data stone
+PASS data leaf
+PASS data berry
+PASS data caps
+PASS data flax
+PASS data hide
+PASS data bone
+PASS data scrap
+PASS data yarrow
+PASS data rope
+PASS data iron
+PASS data coal
+PASS data shaft
+PASS data hatchet
+PASS data hammer
+PASS data torch
+PASS data linen
+PASS data dressing
+PASS data balm
+PASS data tea
+PASS data grain
+PASS data fat
+PASS data bread
+PASS data brew
+PASS data stew
+PASS data porridge
+PASS data ration
+PASS spread innkeeper berry
+PASS spread innkeeper caps
+PASS spread innkeeper grain
+PASS spread innkeeper ration
+PASS spread innkeeper bread
+PASS spread innkeeper stew
+PASS spread innkeeper brew
+PASS spread innkeeper porridge
+PASS spread innkeeper torch
+PASS spread innkeeper twigs
+PASS spread innkeeper timber
+PASS spread innkeeper bread
+PASS spread innkeeper grain
+PASS spread innkeeper fat
+PASS spread innkeeper brew
+PASS spread innkeeper stew
+PASS spread innkeeper bait
+PASS spread innkeeper ration
+PASS spread innkeeper torch
+PASS spread herbalist leaf
+PASS spread herbalist berry
+PASS spread herbalist caps
+PASS spread herbalist flax
+PASS spread herbalist yarrow
+PASS spread herbalist tea
+PASS spread herbalist balm
+PASS spread herbalist tincture
+PASS spread herbalist dressing
+PASS spread herbalist bone
+PASS spread herbalist tincture
+PASS spread herbalist balm
+PASS spread herbalist leaf
+PASS spread herbalist linen
+PASS spread herbalist fat
+PASS spread herbalist dressing
+PASS spread herbalist charm
+PASS spread herbalist_brother iron
+PASS spread herbalist_brother stone
+PASS spread herbalist_brother scrap
+PASS spread herbalist_brother coal
+PASS spread herbalist_brother timber
+PASS spread herbalist_brother shaft
+PASS spread herbalist_brother road_knife
+PASS spread herbalist_brother awl
+PASS spread herbalist_brother hammer
+PASS spread herbalist_brother hatchet
+PASS spread herbalist_brother leggings
+PASS spread herbalist_brother lantern
+PASS spread herbalist_brother road_knife
+PASS spread herbalist_brother awl
+PASS spread herbalist_brother hammer
+PASS spread herbalist_brother hatchet
+PASS spread herbalist_brother iron
+PASS spread herbalist_brother leggings
+PASS spread herbalist_brother lantern
+PASS spread herbalist_brother scrap
+PASS spread woodcutter twigs
+PASS spread woodcutter timber
+PASS spread woodcutter hide
+PASS spread woodcutter rope
+PASS spread woodcutter torch
+PASS spread woodcutter linen
+PASS spread woodcutter boots
+PASS spread woodcutter hood
+PASS spread woodcutter quilted_coat
+PASS spread woodcutter traveller_cloak
+PASS spread woodcutter timber
+PASS spread woodcutter twigs
+PASS spread woodcutter hide
+PASS spread woodcutter rope
+PASS spread woodcutter boots
+PASS spread woodcutter hood
+PASS spread woodcutter quilted_coat
+PASS spread woodcutter traveller_cloak
+PASS no remote shopping
+PASS sensor leaf1500
+PASS sensor twigs1250
+PASS sensor flax1130
+PASS sensor berry940
+PASS sensor leaf860
+PASS sensor caps505
+PASS sensor timber950
+PASS sensor stone1300
+PASS sensor bone1510
+PASS sensor yarrow735
+PASS sensor scrap1640
+PASS sensor flax1670
+PASS sensor twigs1170
+PASS mouse cancel no changes
+PASS mouse gather
+PASS no repeated harvest
+PASS finite find
+PASS required tool
+PASS tool retained
+PASS perception discovers
+PASS skills
+PASS survival and labour
+PASS herbalism
+PASS knowledge gate
+PASS dexterity
+PASS requires station
+PASS requires materials
+PASS renewable versus finite
+PASS physical seller
+PASS contact on guest side of counter
+PASS reject same room at distance
+PASS quest item protected
+PASS equipped copy protected
+PASS specialty
+PASS out of stock
+PASS insufficient coins
+PASS negative amount
+PASS quantity and preview only
+PASS buy conservation
+PASS limited purse
+PASS sell conservation
+PASS trust discount
+PASS paid work
+PASS once per day
+PASS meal no stacking
+PASS save load stock, jobs, cash, gear, nodes and effect
+PASS reject negative cash atomically
+PASS night closed
+PASS cash and stock restored
+PASS knowledge
+PASS recipe rope
+PASS recipe linen
+PASS recipe dressing
+PASS recipe torch
+PASS recipe ration
+PASS recipe charm
+PASS recipe shaft
+PASS recipe tincture
+PASS recipe balm
+PASS recipe tea
+PASS recipe brew
+PASS recipe stew
+PASS recipe porridge
+PASS recipe bread
+PASS recipe coal
+PASS recipe iron
+PASS recipe awl
+PASS recipe hatchet
+PASS recipe road_knife
+PASS recipe leggings
+PASS recipe boots
+PASS recipe hood
+PASS field medicine
+PASS no craft XP
+PASS camp sensor scrap430
+PASS camp sensor hide830
+PASS camp sensor bone535
+PASS food applied to encounter
+PASS food expires
+ECONOMY 218 checks 0 failed
