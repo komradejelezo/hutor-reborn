@@ -22,7 +22,10 @@ func open(id:String) -> bool:
     var block=r.schedule.blocks[c.life._block_index(r.schedule)]
     if String(r.scene)!=scene or String(block.scene)!=scene or r.activity==&"rest_night":return false
     if block.activities[0].id=="rest_night":return false
-    return r.actor.global_position.distance_to(c.travel.active_world.player.global_position)<=110
+    # Points of contact can be on the customer side of a counter.
+    var contact=r.actor.get_node("Interaction")
+    var player=c.travel.active_world.player.global_position
+    return contact.global_position.distance_to(player)<=contact.reach or r.actor.global_position.distance_to(player)<=contact.reach
 
 func ledger(id:String) -> Dictionary:
     var template=DB.market.shops[id]

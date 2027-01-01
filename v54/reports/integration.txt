@@ -1,0 +1,79 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS: no starter gear
+PASS: normal manual
+PASS: import 1 manual
+PASS: repeat 1 manual
+PASS: SHA 1 manual
+PASS: load 1 manual
+PASS: old items 1 manual
+PASS: credit once 1 manual
+PASS: preserve slots 1 manual
+PASS: no freebies 1 manual
+PASS: import 1 checkpoint
+PASS: repeat 1 checkpoint
+PASS: SHA 1 checkpoint
+PASS: load 1 checkpoint
+PASS: old items 1 checkpoint
+PASS: credit once 1 checkpoint
+PASS: preserve slots 1 checkpoint
+PASS: no freebies 1 checkpoint
+PASS: import 2 manual
+PASS: repeat 2 manual
+PASS: SHA 2 manual
+PASS: load 2 manual
+PASS: old items 2 manual
+PASS: credit once 2 manual
+PASS: preserve slots 2 manual
+PASS: no freebies 2 manual
+PASS: import 2 checkpoint
+PASS: repeat 2 checkpoint
+PASS: SHA 2 checkpoint
+PASS: load 2 checkpoint
+PASS: old items 2 checkpoint
+PASS: credit once 2 checkpoint
+PASS: preserve slots 2 checkpoint
+PASS: no freebies 2 checkpoint
+PASS: import 3 manual
+PASS: repeat 3 manual
+PASS: SHA 3 manual
+PASS: load 3 manual
+PASS: old items 3 manual
+PASS: credit once 3 manual
+PASS: preserve slots 3 manual
+PASS: no freebies 3 manual
+PASS: import 3 checkpoint
+PASS: repeat 3 checkpoint
+PASS: SHA 3 checkpoint
+PASS: load 3 checkpoint
+PASS: old items 3 checkpoint
+PASS: credit once 3 checkpoint
+PASS: preserve slots 3 checkpoint
+PASS: no freebies 3 checkpoint
+PASS: native unchanged
+PASS: removed gear stays gone
+PASS: reserved road_knife
+PASS: reserved lantern
+PASS: reserved hood
+PASS: reserved quilted_coat
+PASS: reserved leggings
+PASS: reserved boots
+PASS: reserved charm
+PASS: combined gear
+PASS: hybrid
+PASS: seven slots on disk
+PASS: reject unknown
+PASS: reject overspend
+PASS: reject negative
+PASS: reject duplicate
+PASS: reject missing
+PASS: reject type
+PASS: reject wrong-slot
+PASS: reject quest
+PASS: reject health
+PASS: reject absent
+PASS: warmth at inn
+PASS: live growth and equipment
+PASS: healing in battle
+PASS: no retreat farming
+RESULT: 76 integration checks passed, 0 failed
