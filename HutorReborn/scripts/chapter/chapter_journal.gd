@@ -13,7 +13,7 @@ func _ready() -> void:
     layer=30;process_mode=Node.PROCESS_MODE_ALWAYS;c=get_parent()
     toast=Label.new();toast.position=Vector2(220,116);toast.size=Vector2(660,30)
     toast.add_theme_font_override("font",STYLE.SANS);toast.add_theme_font_size_override("font_size",12);toast.add_theme_color_override("font_color",Color("dfc794"));add_child(toast);toast.hide()
-    hotkeys=Label.new();hotkeys.position=Vector2(30,487);hotkeys.text="J — журнал   I — сумка   C — Ганс   F5 — сохранить   F9 — загрузить"
+    hotkeys=Label.new();hotkeys.position=Vector2(30,487);hotkeys.text="J — журнал   I — сумка   C — Ганс   K — ремесло   F5 — сохранить   F9 — загрузить"
     hotkeys.add_theme_font_override("font",STYLE.SANS);hotkeys.add_theme_font_size_override("font_size",11);hotkeys.add_theme_color_override("font_color",Color("cabd97"));add_child(hotkeys)
 func _process(delta:float) -> void:
     if toast_left>0:toast_left-=delta;toast.visible=toast_left>0
@@ -89,6 +89,14 @@ func character(id:String="") -> void:
     add_child(panel)
     panel.open(self,id)
 
+func exchange(mode:String,id:String="") -> void:
+    close()
+    _was_paused=get_tree().paused
+    get_tree().paused=true
+    panel=preload("res://scripts/economy/panel.gd").new()
+    add_child(panel)
+    panel.start(self,mode,id)
+
 func inventory() -> void:
     var box:=shell("Дорожная сумка · "+str(c.state.money)+" монет · "+str(c.state.health)+" / "+str(c.state.max_health)+" HP")
     button(box,"Ганс · Снаряжение  [C]",character)
@@ -105,6 +113,14 @@ func inspect(id:String) -> void:
     if c.state.count(id)<1:return
     if c.state.CATALOG.GEAR.has(id):
         character(id)
+        return
+    if c.state.ECON.goods.has(id):
+        close()
+        var goods=c.state.item(id)
+        var actions=[]
+        if goods.usable:actions.append(["use:"+id,"Использовать","Ганс достаёт из сумки припасы."])
+        var hint=" Действует до конца боя, заменяя другой боевой эффект." if not goods.buff.is_empty() else ""
+        c.talk(goods.name,goods.description+hint,actions)
         return
     close();var item:Array=CONTENT.ITEMS[id];var options:Array=[]
     if id=="axe" and not c.state.decisions.has("axe"):options.append(["axe_keep","Сохранить находку у себя.","Топор останется у Ганса. Его можно описать травнице, даже не показывая старосте."])

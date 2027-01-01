@@ -64,7 +64,17 @@ func _ready() -> void:
         point("house_symbol","Осмотреть три зарубки",Vector2(650,400))
         point("floor_cache","Приподнять половицу",Vector2(450,365))
         point("cabinet","Открыть запертый шкаф",Vector2(730,290))
+    for id in chapter.state.ECON.spots:
+        var spot=chapter.state.ECON.spots[id]
+        if spot.area!=scene_id:continue
+        var item=chapter.state.item(spot.item)
+        point("gather_"+id,"Собрать · "+item.name,Vector2(spot.x,spot.y),item.icon)
+    chapter.life.clock.minute_changed.connect(_minute)
     chapter.state.changed.connect(refresh);refresh()
+
+func _minute(_time:float) -> void:
+    if is_inside_tree() and chapter.active and not chapter.state.economy.depleted.is_empty():refresh()
+
 func anchored(action:String,title:String,prop:String,icon:String="") -> void:
     var target:Node2D=world.get_node_or_null("Actors/Props/"+prop)
     if not target:

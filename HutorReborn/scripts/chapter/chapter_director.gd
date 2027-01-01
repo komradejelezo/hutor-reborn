@@ -1,5 +1,6 @@
 extends Node
 ## One chapter session. Reuses DialogueManager, InteriorTravel and VillageLife.
+const EXCHANGE=preload("res://scripts/economy/exchange.gd")
 const STATE=preload("res://scripts/chapter/chapter_state.gd")
 const CONTENT=preload("res://scripts/chapter/chapter_content.gd")
 const ACTIONS=preload("res://scripts/chapter/chapter_actions.gd")
@@ -91,6 +92,7 @@ func _gained(amount:int,level_up:bool) -> void:
 
 func available(a:String) -> bool:
     if not active:return false
+    if a.begins_with("gather_"):return EXCHANGE.new(self).visible_spot(a.substr(7))
     match a:
         "take_dishes":return state.has("inn_work") and not state.has("dishes_taken")
         "deliver_dishes":return state.has("dishes_taken") and not state.has("dishes_delivered")
@@ -115,6 +117,9 @@ func available(a:String) -> bool:
     return true
 func interact(a:String) -> void:
     if busy or not available(a) or dialogue.is_active():return
+    if a.begins_with("gather_"):
+        ui.exchange("gather",a.substr(7))
+        return
     var message:="";var options:Array=[]
     match a:
         "sign":message="Кривая Сосна — 1 верста. Ниже, на коре: «Не ходи за деревьями после заката». Надпись свежая, а последняя буква дрожит.";options=[["sign","Запомнить предупреждение.","Трактир должен быть рядом. Надо спросить дорогу."]]
@@ -170,6 +175,8 @@ func speak(id:String) -> void:
     if not r or not r.actor.is_inside_tree():return
     _speaker=r.actor;_speaker.begin_conversation()
     var options:Array=CONTENT.options(state,id,life.clock.phase_name()==&"evening")
+    if EXCHANGE.new(self).open(id):
+        options.append(["market:"+id,"Товары и работа","Посмотрим, что есть на обмен. И для умелых рук дело найдётся."])
     options.append(["legacy:"+id,"Поговорить о повседневном.","Есть вещи, о которых здесь всё ещё можно говорить спокойно."])
     var greeting:="Что ты хотел узнать, путник?"
     if state.has("finale"):greeting="После ночных ударов хутор кажется другим. Но людям всё ещё нужно топить печи."
@@ -208,6 +215,13 @@ func _finished(id:String,_reason:String) -> void:
     if a!="":apply.call_deferred(a)
 func apply(a:String) -> void:
     if not active:return
+    if a.begins_with("market:"):
+        if EXCHANGE.new(self).open(a.substr(7)):ui.exchange("market",a.substr(7))
+        else:ui.notice("Торговец уже ушёл.")
+        return
+    if a.begins_with("use:"):
+        ui.notice("Использовано · "+state.item(a.substr(4)).name if EXCHANGE.new(self).consume(a.substr(4)) else "Сейчас это не поможет.")
+        return
     if a.begins_with("legacy:"):
         var id:=a.trim_prefix("legacy:");var r:RefCounted=life.states.get(StringName(id))
         if r and r.actor.is_inside_tree():
@@ -341,6 +355,7 @@ func _input(event:InputEvent) -> void:
     if busy:return
     if dialogue.is_active() or travel.busy or get_tree().paused:return
     match key:
+        KEY_K:ui.exchange("craft")
         KEY_J:ui.journal()
         KEY_I:ui.inventory()
         KEY_C:ui.character()
