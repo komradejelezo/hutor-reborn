@@ -1,0 +1,18 @@
+SHOT character frame=10 XP=280 points=6 stats={ &"health": 108, "damage": 28, "armor": 4, "initiative": 12, "accuracy": 90 }
+SHOT preview frame=47 XP=280 points=6 stats={ &"health": 108, "damage": 28, "armor": 4, "initiative": 12, "accuracy": 90 }
+SHOT skills frame=127 XP=280 points=6 stats={ &"health": 108, "damage": 28, "armor": 4, "initiative": 12, "accuracy": 90 }
+SHOT learned frame=154 XP=280 points=0 stats={ &"health": 116, "damage": 31, "armor": 5, "initiative": 12, "accuracy": 90 }
+SHOT slots frame=169 XP=280 points=0 stats={ &"health": 116, "damage": 31, "armor": 5, "initiative": 12, "accuracy": 90 }
+SHOT equipped frame=258 XP=280 points=0 stats={ &"health": 116, "damage": 34, "armor": 7, "initiative": 13, "accuracy": 92 }
+FOCUS (590.0, 828.5022) true
+BATTLE 34 7 116
+SHOT battle frame=358 XP=280 points=0 stats={ &"health": 116, "damage": 34, "armor": 7, "initiative": 13, "accuracy": 92 }
+FIGHT victory turns=5 frame=470
+SHOT after frame=488 XP=340 points=0 stats={ &"health": 116, "damage": 34, "armor": 7, "initiative": 13, "accuracy": 92 }
+[STREAM]
+width=960
+height=540
+r_frame_rate=12/1
+duration=43.833333
+nb_frames=526
+[/STREAM]
