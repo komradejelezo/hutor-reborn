@@ -9,7 +9,11 @@ var equipment:Dictionary = {}
 var clues:Dictionary={}
 var trust:Dictionary={}
 var decisions:Dictionary={}
-var money:=6
+const ECON = preload("res://scripts/economy/data.gd")
+var money:=int(ECON.market.start)
+var economy:=ECON.fresh()
+func effects() -> Dictionary:
+    return ECON.goods.get(economy.effect,{}).get("buff",{})
 const PROGRESS = preload("res://scripts/rpg/progression.gd")
 var development:Dictionary = {}
 signal gained(amount:int, level_up:bool)
@@ -71,7 +75,7 @@ func planned(draft:Dictionary) -> Dictionary:
         if not key is String or not draft[key] is int or draft[key]<1 or draft[key]>PROGRESS.LIMIT:return {}
         build[key]=build.get(key,0)+draft[key]
     if not PROGRESS.valid(flags,build):return {}
-    return STATS.calculate(equipment,{},build)
+    return STATS.calculate(equipment,effects(),build)
 
 func invest(draft:Dictionary) -> bool:
     if draft.is_empty():return false
@@ -84,7 +88,7 @@ func invest(draft:Dictionary) -> bool:
     return true
 
 func stats() -> Dictionary:
-    return STATS.calculate(equipment,{},development)
+    return STATS.calculate(equipment,effects(),development)
 
 func preview(id:String) -> Dictionary:
     if count(id)<1 or not CATALOG.GEAR.has(id):return {}
@@ -92,7 +96,7 @@ func preview(id:String) -> Dictionary:
     var slot:String = CATALOG.GEAR[id].slot
     if next.get(slot)==id:next.erase(slot)
     else:next[slot]=id
-    return STATS.calculate(next,{},development)
+    return STATS.calculate(next,effects(),development)
 
 func give(id:String,n:int=1) -> void:
     if n<=0 or CATALOG.describe(id,n).is_empty():return
@@ -121,7 +125,7 @@ func reward(key:String,id:String="",n:int=1,npc:String="") -> bool:
     if npc!="":relate(npc,1)
     return true
 func pack() -> Dictionary:
-    return {"development":development.duplicate(),"equipment":equipment.duplicate(),"flags":flags.duplicate(true),"items":items.duplicate(true),"clues":clues.duplicate(true),"trust":trust.duplicate(true),"decisions":decisions.duplicate(true),"money":money,"health":health,"journal":journal.duplicate()}
+    return {"economy":economy.duplicate(true),"development":development.duplicate(),"equipment":equipment.duplicate(),"flags":flags.duplicate(true),"items":items.duplicate(true),"clues":clues.duplicate(true),"trust":trust.duplicate(true),"decisions":decisions.duplicate(true),"money":money,"health":health,"journal":journal.duplicate()}
 func unpack(value:Dictionary) -> bool:
     if not value.has_all(["flags","items","clues","trust","decisions","money","health","journal"]):return false
     for k in ["flags","items","clues","trust","decisions"]:
@@ -134,6 +138,9 @@ func unpack(value:Dictionary) -> bool:
         if not value.items[id] is int or value.items[id]<1:return false
     var worn:Variant=value.get("equipment",{})
     if not worn is Dictionary or not CATALOG.valid_loadout(value.items,worn):return false
+    var local = value.get("economy",ECON.fresh())
+    if not ECON.valid(local):return false
+    economy=local.duplicate(true)
     development=build.duplicate()
     equipment=worn.duplicate()
     flags=value.flags.duplicate(true);items=value.items.duplicate(true);clues=value.clues.duplicate(true)

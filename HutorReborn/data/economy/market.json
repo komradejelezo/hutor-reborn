@@ -1,0 +1,165 @@
+{
+  "start": 6,
+  "lodging": 3,
+  "defeat": 2,
+  "wood_done": 2,
+  "mug_done": 2,
+  "prices": {
+    "road_knife": 4,
+    "awl": 2,
+    "quilted_coat": 6,
+    "traveller_cloak": 4,
+    "lantern": 3,
+    "hood": 3,
+    "leggings": 5,
+    "boots": 4,
+    "charm": 3,
+    "tincture": 5,
+    "bait": 4
+  },
+  "ask": 1.15,
+  "bid": 0.5,
+  "trust_step": 0.08,
+  "trust_limit": 2,
+  "minimum_buy": 2,
+  "minimum_sell": 1,
+  "refresh_minutes": 1440,
+  "shops": {
+    "innkeeper": {
+      "title": "Трактир",
+      "money": 11,
+      "stock": {
+        "bread": 4,
+        "grain": 3,
+        "fat": 3,
+        "brew": 2,
+        "stew": 1,
+        "bait": 1,
+        "ration": 2,
+        "torch": 2
+      },
+      "accept": [
+        "berry",
+        "caps",
+        "grain",
+        "ration",
+        "bread",
+        "stew",
+        "brew",
+        "porridge",
+        "torch",
+        "twigs",
+        "timber"
+      ],
+      "job": {
+        "title": "Сложить дрова под навесом",
+        "minutes": 45,
+        "wage": 2,
+        "needs": {}
+      }
+    },
+    "herbalist": {
+      "title": "Лавка травницы",
+      "money": 9,
+      "stock": {
+        "tincture": 2,
+        "balm": 2,
+        "leaf": 3,
+        "linen": 3,
+        "fat": 1,
+        "dressing": 2,
+        "charm": 1
+      },
+      "accept": [
+        "leaf",
+        "berry",
+        "caps",
+        "flax",
+        "yarrow",
+        "tea",
+        "balm",
+        "tincture",
+        "dressing",
+        "bone"
+      ],
+      "job": {
+        "title": "Перебрать зверобой",
+        "minutes": 20,
+        "wage": 3,
+        "needs": {
+          "leaf": 2
+        }
+      }
+    },
+    "herbalist_brother": {
+      "title": "Товары кузнеца",
+      "money": 12,
+      "stock": {
+        "road_knife": 1,
+        "awl": 1,
+        "hammer": 1,
+        "hatchet": 1,
+        "iron": 2,
+        "leggings": 1,
+        "lantern": 1,
+        "scrap": 2
+      },
+      "accept": [
+        "iron",
+        "stone",
+        "scrap",
+        "coal",
+        "timber",
+        "shaft",
+        "road_knife",
+        "awl",
+        "hammer",
+        "hatchet",
+        "leggings",
+        "lantern"
+      ],
+      "job": {
+        "title": "Править железо для кузнеца",
+        "minutes": 50,
+        "wage": 3,
+        "needs": {
+          "scrap": 1
+        }
+      }
+    },
+    "woodcutter": {
+      "title": "Дом дровосека",
+      "money": 7,
+      "stock": {
+        "timber": 3,
+        "twigs": 3,
+        "hide": 2,
+        "rope": 3,
+        "boots": 1,
+        "hood": 1,
+        "quilted_coat": 1,
+        "traveller_cloak": 1
+      },
+      "accept": [
+        "twigs",
+        "timber",
+        "hide",
+        "rope",
+        "torch",
+        "linen",
+        "boots",
+        "hood",
+        "quilted_coat",
+        "traveller_cloak"
+      ],
+      "job": {
+        "title": "Связать вязанки",
+        "minutes": 30,
+        "wage": 2,
+        "needs": {
+          "twigs": 2
+        }
+      }
+    }
+  }
+}

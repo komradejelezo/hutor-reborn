@@ -1,0 +1,244 @@
+{
+  "stations": {
+    "camp": [
+      "В пути",
+      "",
+      ""
+    ],
+    "herbs": [
+      "Стол травницы",
+      "herbalist",
+      "Table"
+    ],
+    "fire": [
+      "Печь трактира",
+      "inn",
+      "Fireplace"
+    ],
+    "bench": [
+      "Верстак склада",
+      "storehouse",
+      "WorkTable"
+    ]
+  },
+  "reach": 134,
+  "recipes": {
+    "rope": {
+      "station": "camp",
+      "minutes": 6,
+      "needs": {
+        "flax": 2
+      },
+      "tool": "",
+      "intellect": 0
+    },
+    "linen": {
+      "station": "camp",
+      "minutes": 10,
+      "needs": {
+        "flax": 3
+      },
+      "tool": "",
+      "intellect": 0
+    },
+    "dressing": {
+      "station": "camp",
+      "minutes": 7,
+      "needs": {
+        "linen": 1
+      },
+      "tool": "",
+      "intellect": 0
+    },
+    "torch": {
+      "station": "camp",
+      "minutes": 9,
+      "needs": {
+        "twigs": 2,
+        "fat": 1
+      },
+      "tool": "",
+      "intellect": 0
+    },
+    "ration": {
+      "station": "camp",
+      "minutes": 5,
+      "needs": {
+        "bread": 1,
+        "berry": 1
+      },
+      "tool": "",
+      "intellect": 0
+    },
+    "charm": {
+      "station": "camp",
+      "minutes": 12,
+      "needs": {
+        "bone": 1,
+        "rope": 1
+      },
+      "tool": "",
+      "intellect": 0
+    },
+    "shaft": {
+      "station": "camp",
+      "minutes": 9,
+      "needs": {
+        "timber": 1
+      },
+      "tool": "road_knife",
+      "intellect": 0
+    },
+    "tincture": {
+      "station": "herbs",
+      "minutes": 20,
+      "needs": {
+        "leaf": 2
+      },
+      "tool": "",
+      "intellect": 0
+    },
+    "balm": {
+      "station": "herbs",
+      "minutes": 15,
+      "needs": {
+        "leaf": 1,
+        "fat": 1
+      },
+      "tool": "",
+      "intellect": 0
+    },
+    "tea": {
+      "station": "herbs",
+      "minutes": 18,
+      "needs": {
+        "yarrow": 1,
+        "leaf": 1
+      },
+      "tool": "",
+      "intellect": 1
+    },
+    "brew": {
+      "station": "fire",
+      "minutes": 12,
+      "needs": {
+        "berry": 2
+      },
+      "tool": "",
+      "intellect": 0
+    },
+    "stew": {
+      "station": "fire",
+      "minutes": 20,
+      "needs": {
+        "caps": 2,
+        "grain": 1
+      },
+      "tool": "",
+      "intellect": 0
+    },
+    "porridge": {
+      "station": "fire",
+      "minutes": 14,
+      "needs": {
+        "grain": 1,
+        "fat": 1
+      },
+      "tool": "",
+      "intellect": 0
+    },
+    "bread": {
+      "station": "fire",
+      "minutes": 22,
+      "needs": {
+        "grain": 2
+      },
+      "tool": "",
+      "intellect": 0
+    },
+    "coal": {
+      "station": "fire",
+      "minutes": 30,
+      "needs": {
+        "twigs": 3
+      },
+      "tool": "",
+      "intellect": 0
+    },
+    "iron": {
+      "station": "bench",
+      "minutes": 20,
+      "needs": {
+        "scrap": 2,
+        "coal": 1
+      },
+      "tool": "hammer",
+      "intellect": 0
+    },
+    "awl": {
+      "station": "bench",
+      "minutes": 14,
+      "needs": {
+        "bone": 1,
+        "scrap": 1
+      },
+      "tool": "hammer",
+      "intellect": 0
+    },
+    "hatchet": {
+      "station": "bench",
+      "minutes": 26,
+      "needs": {
+        "iron": 1,
+        "shaft": 1,
+        "rope": 1
+      },
+      "tool": "hammer",
+      "intellect": 0
+    },
+    "road_knife": {
+      "station": "bench",
+      "minutes": 28,
+      "needs": {
+        "iron": 1,
+        "stone": 1,
+        "timber": 1
+      },
+      "tool": "hammer",
+      "intellect": 0
+    },
+    "leggings": {
+      "station": "bench",
+      "minutes": 22,
+      "needs": {
+        "hide": 1,
+        "rope": 1
+      },
+      "tool": "awl",
+      "intellect": 0
+    },
+    "boots": {
+      "station": "bench",
+      "minutes": 28,
+      "needs": {
+        "hide": 1,
+        "linen": 1
+      },
+      "tool": "awl",
+      "intellect": 0
+    },
+    "hood": {
+      "station": "bench",
+      "minutes": 18,
+      "needs": {
+        "linen": 2
+      },
+      "tool": "awl",
+      "intellect": 0
+    }
+  },
+  "physical_percent": 7,
+  "agility_percent": 6,
+  "lore_percent": 30,
+  "survival_extra": 1
+}

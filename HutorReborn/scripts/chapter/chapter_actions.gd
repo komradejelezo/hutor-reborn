@@ -18,8 +18,8 @@ static func apply(s:RefCounted,a:String) -> Dictionary:
     else:
         match a:
             "pay":
-                if s.has("lodging") or s.money<3:return {"ok":false}
-                s.money-=3;s.choose("lodging","pay");s.mark("lodging");s.relate("innkeeper",1)
+                if s.has("lodging") or s.money<s.ECON.market.lodging:return {"ok":false}
+                s.money-=int(s.ECON.market.lodging);s.choose("lodging","pay");s.mark("lodging");s.relate("innkeeper",1)
             "work_paid":
                 if not s.has("dishes_delivered") or s.has("lodging"):return {"ok":false}
                 s.choose("lodging","work");s.mark("lodging");s.relate("innkeeper",1)
@@ -79,7 +79,7 @@ static func apply(s:RefCounted,a:String) -> Dictionary:
                 s.take("logs",2);s.mark("wood_delivered","Обе связки сложены у печи. Нужно сообщить жене дровосека.")
             "wood_done":
                 if not s.has("wood_delivered") or not s.reward(a,"",1,"woodcutter_wife"):return {"ok":false}
-                s.money+=2;s.clue("husband","Дровосек по ночам ждёт кого-то у северной тропы.")
+                s.money+=int(s.ECON.market.wood_done);s.clue("husband","Дровосек по ночам ждёт кого-то у северной тропы.")
             "take_mug":
                 if s.has("mug_started") and s.reward("mug_taken","mug"):s.journal.append("На забытой кружке вырезана буква М. Показать её брату травницы.")
             "mug_owner":
@@ -87,7 +87,7 @@ static func apply(s:RefCounted,a:String) -> Dictionary:
                 s.mark(a);s.clue(a,"Кружка принадлежала Мирону: он не собирался уезжать.")
             "mug_done":
                 if not s.has("mug_owner") or not s.reward(a,"bait",1,"innkeeper"):return {"ok":false}
-                s.take("mug");s.money+=2
+                s.take("mug");s.money+=int(s.ECON.market.mug_done)
             "dry_take":
                 if s.has("dry_started"):s.reward("dry_taken","dry")
             "dry_sort":

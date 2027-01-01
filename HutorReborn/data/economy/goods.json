@@ -1,0 +1,300 @@
+{
+  "twigs": {
+    "name": "Хворост",
+    "category": "Сырьё",
+    "value": 1,
+    "icon": "res://assets/interiors/stage44/broken_boards.png",
+    "description": "Сухие ветки для угля и факелов.",
+    "heal": 0,
+    "buff": {},
+    "usable": false
+  },
+  "timber": {
+    "name": "Полено",
+    "category": "Сырьё",
+    "value": 2,
+    "icon": "res://assets/environment/krivaya_sosna/objects/logs.png",
+    "description": "Из полена выйдет крепкая рукоять.",
+    "heal": 0,
+    "buff": {},
+    "usable": false
+  },
+  "stone": {
+    "name": "Кремень",
+    "category": "Сырьё",
+    "value": 1,
+    "icon": "res://assets/environment/krivaya_sosna/objects/rock.png",
+    "description": "Сколом правят кромку лезвия.",
+    "heal": 0,
+    "buff": {},
+    "usable": false
+  },
+  "leaf": {
+    "name": "Зверобой",
+    "category": "Сырьё",
+    "value": 2,
+    "icon": "res://assets/interiors/stage44/herbs.png",
+    "description": "Жёлтые соцветия для настоек и мазей.",
+    "heal": 0,
+    "buff": {},
+    "usable": false
+  },
+  "berry": {
+    "name": "Рябина",
+    "category": "Сырьё",
+    "value": 2,
+    "icon": "res://assets/environment/krivaya_sosna/objects/shrub.png",
+    "description": "Терпкие плоды для взвара и дорожных запасов.",
+    "heal": 0,
+    "buff": {},
+    "usable": false
+  },
+  "caps": {
+    "name": "Опята",
+    "category": "Сырьё",
+    "value": 2,
+    "icon": "res://assets/environment/mushrooms.png",
+    "description": "Осенние грибы. В пищу только после варки.",
+    "heal": 0,
+    "buff": {},
+    "usable": false
+  },
+  "flax": {
+    "name": "Кудель",
+    "category": "Сырьё",
+    "value": 1,
+    "icon": "res://assets/interiors/stage44/herb_line.png",
+    "description": "Волокна крапивы для плетения.",
+    "heal": 0,
+    "buff": {},
+    "usable": false
+  },
+  "hide": {
+    "name": "Шкура",
+    "category": "Сырьё",
+    "value": 3,
+    "icon": "res://assets/interiors/stage44/wall_hanging.png",
+    "description": "Выделанная шкура для поножей и сапог.",
+    "heal": 0,
+    "buff": {},
+    "usable": false
+  },
+  "bone": {
+    "name": "Клык",
+    "category": "Сырьё",
+    "value": 2,
+    "icon": "res://assets/interiors/stage45/pipe.png",
+    "description": "Оберег или рукоять шила.",
+    "heal": 0,
+    "buff": {},
+    "usable": false
+  },
+  "scrap": {
+    "name": "Лом железа",
+    "category": "Сырьё",
+    "value": 2,
+    "icon": "res://assets/interiors/stage45/tool_rack.png",
+    "description": "Обрезки годятся для холодной ковки.",
+    "heal": 0,
+    "buff": {},
+    "usable": false
+  },
+  "yarrow": {
+    "name": "Тысячелистник",
+    "category": "Сырьё",
+    "value": 4,
+    "icon": "res://assets/environment/krivaya_sosna/objects/flowers.png",
+    "description": "Редкий цветок для заживляющего сбора.",
+    "heal": 0,
+    "buff": {},
+    "usable": false
+  },
+  "rope": {
+    "name": "Бечева",
+    "category": "Компоненты",
+    "value": 2,
+    "icon": "res://assets/interiors/stage45/rope_block.png",
+    "description": "Прочная скрутка для креплений и оберегов.",
+    "heal": 0,
+    "buff": {},
+    "usable": false
+  },
+  "iron": {
+    "name": "Полоса железа",
+    "category": "Компоненты",
+    "value": 4,
+    "icon": "res://assets/interiors/stage45/shovel.png",
+    "description": "Выправленный металл для клинков и инструмента.",
+    "heal": 0,
+    "buff": {},
+    "usable": false
+  },
+  "coal": {
+    "name": "Уголь",
+    "category": "Компоненты",
+    "value": 2,
+    "icon": "res://assets/environment/krivaya_sosna/objects/rock.png",
+    "description": "Жар для обработки железа.",
+    "heal": 0,
+    "buff": {},
+    "usable": false
+  },
+  "shaft": {
+    "name": "Черёнок",
+    "category": "Компоненты",
+    "value": 2,
+    "icon": "res://assets/interiors/stage44/broken_boards.png",
+    "description": "Обтёсанное дерево для ножа или топорика.",
+    "heal": 0,
+    "buff": {},
+    "usable": false
+  },
+  "hatchet": {
+    "name": "Топорик",
+    "category": "Инструменты",
+    "value": 6,
+    "icon": "res://assets/interiors/stage45/axe.png",
+    "description": "Нужен для рубки валежника. Не связан с Мироном.",
+    "heal": 0,
+    "buff": {},
+    "usable": false
+  },
+  "hammer": {
+    "name": "Молоток",
+    "category": "Инструменты",
+    "value": 4,
+    "icon": "res://assets/interiors/stage45/tool_rack.png",
+    "description": "Для работы с металлом на общем складе.",
+    "heal": 0,
+    "buff": {},
+    "usable": false
+  },
+  "torch": {
+    "name": "Смоляной факел",
+    "category": "Утварь",
+    "value": 2,
+    "icon": "res://assets/interiors/stage44/lantern.png",
+    "description": "Освещает цель до конца следующего боя.",
+    "heal": 0,
+    "buff": {
+      "accuracy": 2
+    },
+    "usable": true
+  },
+  "linen": {
+    "name": "Полотно",
+    "category": "Компоненты",
+    "value": 2,
+    "icon": "res://assets/interiors/stage45/linen_line.png",
+    "description": "Чистый лён для перевязки и шитья.",
+    "heal": 0,
+    "buff": {},
+    "usable": false
+  },
+  "dressing": {
+    "name": "Перевязь",
+    "category": "Лекарства",
+    "value": 2,
+    "icon": "res://assets/npc/innkeeper546/game/cloth.png",
+    "description": "В пути восстанавливает 10 здоровья.",
+    "heal": 10,
+    "buff": {},
+    "usable": true
+  },
+  "balm": {
+    "name": "Мазь",
+    "category": "Лекарства",
+    "value": 4,
+    "icon": "res://assets/npc/innkeeper546/game/crock.png",
+    "description": "Смягчает ожоги. Лечит на 22 в пути.",
+    "heal": 22,
+    "buff": {},
+    "usable": true
+  },
+  "tea": {
+    "name": "Горький сбор",
+    "category": "Лекарства",
+    "value": 5,
+    "icon": "res://assets/interiors/stage44/herb_line.png",
+    "description": "Восстанавливает 35 здоровья в пути.",
+    "heal": 35,
+    "buff": {},
+    "usable": true
+  },
+  "grain": {
+    "name": "Крупа",
+    "category": "Сырьё",
+    "value": 2,
+    "icon": "res://assets/interiors/stage45/grain_sack.png",
+    "description": "Горсть крупы для похлёбки или каши.",
+    "heal": 0,
+    "buff": {},
+    "usable": false
+  },
+  "fat": {
+    "name": "Топлёный жир",
+    "category": "Компоненты",
+    "value": 2,
+    "icon": "res://assets/interiors/stage44/pot.png",
+    "description": "Основа мазей, пропитка для факела.",
+    "heal": 0,
+    "buff": {},
+    "usable": false
+  },
+  "bread": {
+    "name": "Краюха",
+    "category": "Еда",
+    "value": 2,
+    "icon": "res://assets/interiors/stage44/basket.png",
+    "description": "Тёмный хлеб. Возвращает 6 здоровья.",
+    "heal": 6,
+    "buff": {},
+    "usable": true
+  },
+  "brew": {
+    "name": "Взвар",
+    "category": "Еда",
+    "value": 3,
+    "icon": "res://assets/npc/innkeeper546/game/pitcher.png",
+    "description": "Горячий ягодный отвар. Инициатива +1 на бой.",
+    "heal": 0,
+    "buff": {
+      "initiative": 1
+    },
+    "usable": true
+  },
+  "stew": {
+    "name": "Грибная похлёбка",
+    "category": "Еда",
+    "value": 4,
+    "icon": "res://assets/interiors/stage44/cauldron.png",
+    "description": "Сытная похлёбка. Броня +1 на бой.",
+    "heal": 0,
+    "buff": {
+      "armor": 1
+    },
+    "usable": true
+  },
+  "porridge": {
+    "name": "Каша с жиром",
+    "category": "Еда",
+    "value": 4,
+    "icon": "res://assets/npc/innkeeper546/game/crock.png",
+    "description": "Придаёт сил. Урон +1 на бой.",
+    "heal": 0,
+    "buff": {
+      "damage": 1
+    },
+    "usable": true
+  },
+  "ration": {
+    "name": "Дорожный паёк",
+    "category": "Еда",
+    "value": 4,
+    "icon": "res://assets/interiors/stage44/sacks.png",
+    "description": "Хлеб с вяленой рябиной. Лечит на 18 в пути.",
+    "heal": 18,
+    "buff": {},
+    "usable": true
+  }
+}

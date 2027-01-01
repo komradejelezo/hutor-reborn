@@ -317,13 +317,14 @@ func start_encounter() -> void:
     _battle_world.player.controls_locked=true;get_tree().root.remove_child(_battle_world)
     var arena:Control=load("res://scenes/chapter/ForestEncounter.tscn").instantiate();get_tree().root.add_child(arena);get_tree().current_scene=arena
 func finish_encounter(result:String,hp:int,potions:int) -> void:
+    state.economy.effect=""
     var arena:Node=get_tree().current_scene;get_tree().root.remove_child(arena);arena.queue_free()
     get_tree().root.add_child(_battle_world);get_tree().current_scene=_battle_world;travel.active_world=_battle_world
     life.clock.running=_battle_clock;life.after_scene_change(&"logging_camp")
     if result=="victory":state.mark("wolves_clear","Волки прогнаны в бою.");state.choose("wolves","fight")
     state.health=maxi(1,hp);state.items.erase("tincture")
     if potions>0:state.give("tincture",potions)
-    if result=="defeat":state.health=state.max_health >> 1;state.money=maxi(0,state.money-2);ui.notice("Ганс очнулся у края тропы: потеряны две монеты. Есть обход на западе.")
+    if result=="defeat":state.health=state.max_health >> 1;state.money=maxi(0,state.money-int(state.ECON.market.defeat));ui.notice("Ганс очнулся у края тропы: потеряны две монеты. Есть обход на западе.")
     _battle_world.player.position=Vector2(590,970) if result!="victory" else Vector2(600,580)
     _battle_world.player.controls_locked=false;_battle_world.player.get_node("Camera2D").reset_smoothing();busy=false;state.changed.emit()
 func _input(event:InputEvent) -> void:

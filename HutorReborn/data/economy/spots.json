@@ -1,0 +1,178 @@
+{
+  "leaf1500": {
+    "item": "leaf",
+    "x": 1500,
+    "y": 2320,
+    "quantity": 4,
+    "minutes": 7,
+    "renew": 1440,
+    "tool": "",
+    "hidden": false,
+    "area": ""
+  },
+  "twigs1250": {
+    "item": "twigs",
+    "x": 1250,
+    "y": 2190,
+    "quantity": 3,
+    "minutes": 7,
+    "renew": 1440,
+    "tool": "",
+    "hidden": false,
+    "area": ""
+  },
+  "flax1130": {
+    "item": "flax",
+    "x": 1130,
+    "y": 1880,
+    "quantity": 5,
+    "minutes": 7,
+    "renew": 1440,
+    "tool": "",
+    "hidden": false,
+    "area": ""
+  },
+  "berry940": {
+    "item": "berry",
+    "x": 940,
+    "y": 1480,
+    "quantity": 3,
+    "minutes": 7,
+    "renew": 1440,
+    "tool": "",
+    "hidden": false,
+    "area": ""
+  },
+  "leaf860": {
+    "item": "leaf",
+    "x": 860,
+    "y": 1040,
+    "quantity": 3,
+    "minutes": 7,
+    "renew": 1440,
+    "tool": "",
+    "hidden": false,
+    "area": ""
+  },
+  "caps505": {
+    "item": "caps",
+    "x": 505,
+    "y": 1100,
+    "quantity": 3,
+    "minutes": 7,
+    "renew": 1440,
+    "tool": "",
+    "hidden": false,
+    "area": ""
+  },
+  "timber950": {
+    "item": "timber",
+    "x": 950,
+    "y": 720,
+    "quantity": 2,
+    "minutes": 15,
+    "renew": 2880,
+    "tool": "hatchet",
+    "hidden": false,
+    "area": ""
+  },
+  "stone1300": {
+    "item": "stone",
+    "x": 1300,
+    "y": 620,
+    "quantity": 2,
+    "minutes": 8,
+    "renew": 0,
+    "tool": "",
+    "hidden": false,
+    "area": ""
+  },
+  "bone1510": {
+    "item": "bone",
+    "x": 1510,
+    "y": 290,
+    "quantity": 1,
+    "minutes": 5,
+    "renew": 0,
+    "tool": "",
+    "hidden": false,
+    "area": ""
+  },
+  "yarrow735": {
+    "item": "yarrow",
+    "x": 735,
+    "y": 900,
+    "quantity": 2,
+    "minutes": 8,
+    "renew": 2880,
+    "tool": "",
+    "hidden": true,
+    "area": ""
+  },
+  "scrap1640": {
+    "item": "scrap",
+    "x": 1640,
+    "y": 1620,
+    "quantity": 2,
+    "minutes": 10,
+    "renew": 0,
+    "tool": "",
+    "hidden": false,
+    "area": ""
+  },
+  "flax1670": {
+    "item": "flax",
+    "x": 1670,
+    "y": 2020,
+    "quantity": 4,
+    "minutes": 7,
+    "renew": 1440,
+    "tool": "",
+    "hidden": false,
+    "area": ""
+  },
+  "twigs1170": {
+    "item": "twigs",
+    "x": 1170,
+    "y": 980,
+    "quantity": 4,
+    "minutes": 7,
+    "renew": 1440,
+    "tool": "",
+    "hidden": false,
+    "area": ""
+  },
+  "scrap430": {
+    "item": "scrap",
+    "x": 430,
+    "y": 610,
+    "quantity": 3,
+    "minutes": 8,
+    "renew": 0,
+    "tool": "",
+    "hidden": false,
+    "area": "logging_camp"
+  },
+  "hide830": {
+    "item": "hide",
+    "x": 830,
+    "y": 520,
+    "quantity": 1,
+    "minutes": 12,
+    "renew": 0,
+    "tool": "road_knife",
+    "hidden": false,
+    "area": "logging_camp"
+  },
+  "bone535": {
+    "item": "bone",
+    "x": 535,
+    "y": 680,
+    "quantity": 1,
+    "minutes": 4,
+    "renew": 0,
+    "tool": "",
+    "hidden": false,
+    "area": "logging_camp"
+  }
+}
