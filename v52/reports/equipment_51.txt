@@ -1,0 +1,77 @@
+PASS: normal state starts without test gear
+PASS: all seven supported slots
+PASS: copy
+PASS: dishes
+PASS: axe
+PASS: root
+PASS: cloth
+PASS: handle
+PASS: diary
+PASS: tincture
+PASS: valerian
+PASS: thyme
+PASS: poison
+PASS: toy
+PASS: wheel
+PASS: fixed_toy
+PASS: logs
+PASS: mug
+PASS: dry
+PASS: bait
+PASS: key
+PASS: no automatic bonus
+PASS: unknown or absent
+PASS: Miron clue stays in bag
+PASS: story transfer
+PASS: road_knife
+PASS: preview matches road_knife
+PASS: reserved road_knife
+PASS: remove road_knife
+PASS: missing road_knife
+PASS: awl
+PASS: preview matches awl
+PASS: reserved awl
+PASS: remove awl
+PASS: missing awl
+PASS: quilted_coat
+PASS: preview matches quilted_coat
+PASS: reserved quilted_coat
+PASS: remove quilted_coat
+PASS: missing quilted_coat
+PASS: traveller_cloak
+PASS: preview matches traveller_cloak
+PASS: reserved traveller_cloak
+PASS: remove traveller_cloak
+PASS: missing traveller_cloak
+PASS: lantern
+PASS: preview matches lantern
+PASS: reserved lantern
+PASS: remove lantern
+PASS: missing lantern
+PASS: hood
+PASS: preview matches hood
+PASS: reserved hood
+PASS: remove hood
+PASS: missing hood
+PASS: leggings
+PASS: preview matches leggings
+PASS: reserved leggings
+PASS: remove leggings
+PASS: missing leggings
+PASS: boots
+PASS: preview matches boots
+PASS: reserved boots
+PASS: remove boots
+PASS: missing boots
+PASS: charm
+PASS: preview matches charm
+PASS: reserved charm
+PASS: remove charm
+PASS: missing charm
+PASS: no stacking after 400 changes
+PASS: temporary effects isolated
+PASS: restore
+PASS: exact round trip
+PASS: spare in stack
+PASS: negative spend
+RESULT: 76 equipment checks passed, 0 failed

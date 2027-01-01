@@ -67,7 +67,9 @@ func start_new(test:bool=false,index:int=0) -> void:
     if busy:return
     busy=true;reset_session();active=true;test_mode=test;state=STATE.new()
     state.gained.connect(_gained)
-    if test:state.prepare(index if index<6 else 5)
+    if test:
+        state.items.merge(state.CATALOG.test_items())
+        state.prepare(index if index<6 else 5)
     state.journal.append("Поздний осенний вечер. Нужно найти работу и ночлег. J — журнал, I — сумка.")
     get_tree().paused=false
     var error:=get_tree().change_scene_to_file(travel.VILLAGE)

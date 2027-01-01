@@ -19,19 +19,19 @@ func _ready() -> void:
     var checkpoint:=STYLE.button(self,"Контрольное сохранение",Vector2(480,340),Vector2(330,48),func():chapter.load_game(false,"checkpoint"))
     checkpoint.disabled=not chapter.SAVE.exists(false,"checkpoint")
     STYLE.button(self,"Тест главы I",Vector2(480,400),Vector2(330,40),func():chapter.ui.test_menu(),"Отдельный тестовый прогресс: шесть заданий и финал")
-    STYLE.label(self,"Глава I · Тени Кривой Сосны    /    V5.1",Vector2(84,484),Vector2(700,24),12)
+    STYLE.label(self,"Глава I · Тени Кривой Сосны    /    V5.2",Vector2(84,484),Vector2(700,24),12)
     error_label=STYLE.label(self,"",Vector2(84,450),Vector2(780,30),13)
     var ambient:Node=get_node("/root/AmbientDirector")
     var quality_button:=STYLE.button(self,"",Vector2(480,218),Vector2(330,40),ambient.cycle_quality)
     var refresh:=func():quality_button.text="Атмосфера · "+ambient.QUALITY_NAMES[ambient.quality]
     quality_button.pressed.connect(refresh)
     refresh.call()
-    for version in [1,2]:
+    for version in chapter.SAVE.SOURCES:
         for slot in chapter.SAVE.SLOTS:
-            var target:String=("import_" if version==1 else "v41_")+slot
+            var target:String=chapter.SAVE.PREFIX[version]+slot
             if FileAccess.file_exists(chapter.SAVE.legacy_path(false,slot,version)) or chapter.SAVE.exists(false,target):
-                var label:String=("Reborn" if version==1 else "V4.1")+" · "+("вручную" if slot=="manual" else "точка")
-                STYLE.button(self,label,Vector2(480 if slot=="manual" else 652,94 if version==1 else 146),Vector2(158,40),_import.bind(slot,version,target),"Импортировать копию. Для записи в V5.1 нажмите F5.")
+                var label:String=["","Reborn","V4.1","V5.1"][version]+" · "+("вручную" if slot=="manual" else "точка")
+                STYLE.button(self,label,Vector2(480 if slot=="manual" else 652,16+version*48),Vector2(158,40),_import.bind(slot,version,target),"Импортировать копию. Для записи в V5.2 нажмите F5.")
     get_tree().paused=false
 
 func _import(slot:String,version:int,target:String) -> void:

@@ -1,0 +1,9 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+LEGACY manual and checkpoint true
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+V4.1 fixture true { &"axe": 1, &"tincture": 2, &"root": 1 } stage 4
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+V5.1 fixture true { "road_knife": 1, "awl": 1, "quilted_coat": 1, "traveller_cloak": 1, &"axe": 1, &"tincture": 2, &"root": 1 } { "main_hand": "road_knife", "body": "quilted_coat" } stage 4

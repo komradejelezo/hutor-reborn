@@ -3,7 +3,8 @@ extends RefCounted
 const CONTENT = preload("res://scripts/chapter/chapter_content.gd")
 const SHEET = "res://assets/npc/stage2/Npc/Путник.png"
 const SLOTS = ["main_hand", "off_hand", "head", "body", "legs", "feet", "accessory"]
-const ACTIVE = {"main_hand":"Основная рука", "body":"Тело"}
+const ACTIVE = {"main_hand":"Основная рука", "off_hand":"Вторая рука", "head":"Голова",
+    "body":"Тело", "legs":"Ноги", "feet":"Обувь", "accessory":"Аксессуар"}
 const GEAR = {
     "road_knife": {
         "name":"Дорожный нож", "description":"Однолезвийный нож из тёмной стали. Ганс носит его за голенищем.",
@@ -16,10 +17,25 @@ const GEAR = {
         "slot":"body", "bonus":{"armor":1}, "value":5, "region":Rect2(1173,118,117,160)},
     "traveller_cloak": {
         "name":"Плащ путника", "description":"Короткий шерстяной плащ. Подхваченные ремнём полы не мешают сделать первый выпад.",
-        "slot":"body", "bonus":{"initiative":1}, "value":4, "region":Rect2(1340,83,133,206)}
+        "slot":"body", "bonus":{"initiative":1}, "value":4, "region":Rect2(1340,83,133,206)},
+    "lantern": {
+        "name":"Масляный фонарь", "description":"Медный светильник на короткой дужке. В тусклом свете проще рассмотреть цель.",
+        "slot":"off_hand", "bonus":{"accuracy":1}, "value":3, "region":Rect2(1410,572,50,84)},
+    "hood": {
+        "name":"Капюшон", "description":"Вощёное сукно с узким козырьком. Дождь больше не заливает глаза.",
+        "slot":"head", "bonus":{"accuracy":1}, "value":2, "region":Rect2(1172,330,93,96)},
+    "leggings": {
+        "name":"Кожаные поножи", "description":"Полосы дублёной кожи на голенях принимают скользящий удар.",
+        "slot":"legs", "bonus":{"armor":1}, "value":4, "region":Rect2(1206,232,75,71)},
+    "boots": {
+        "name":"Высокие сапоги", "description":"Подбитые гвоздями подошвы прочно держат на скользкой тропе.",
+        "slot":"feet", "bonus":{"initiative":1}, "value":3, "region":Rect2(1373,704,115,105)},
+    "charm": {
+        "name":"Зуб на шнурке", "description":"Потемневший клык со старой зарубкой. Придаёт решимости при ударе.",
+        "slot":"accessory", "bonus":{"damage":1}, "value":1, "region":Rect2(1026,875,62,115)}
 }
 
-static func starter() -> Dictionary:
+static func test_items() -> Dictionary:
     var result := {}
     for id in GEAR:
         result[id] = 1
@@ -30,7 +46,7 @@ static func describe(id:String, quantity:int) -> Dictionary:
         "story":false, "usable":false, "equippable":false}
     if GEAR.has(id):
         result.merge(GEAR[id].duplicate(true), true)
-        result.category = "Оружие" if result.slot == "main_hand" else "Одежда"
+        result.category = {"main_hand":"Оружие", "off_hand":"Снаряжение", "accessory":"Оберег"}.get(result.slot,"Одежда")
         result.equippable = ACTIVE.has(result.slot)
         result.icon = SHEET
     elif CONTENT.ITEMS.has(id):

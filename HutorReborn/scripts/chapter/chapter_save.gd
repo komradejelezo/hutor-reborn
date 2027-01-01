@@ -1,14 +1,15 @@
 extends RefCounted
 ## Versioned Variant data only (no object deserialization), atomic replacement.
-const VERSION := 3
-const CATALOG = preload("res://scripts/rpg/item_catalog.gd")
-const ROOT := "user://hutor_v51/chapter_i/"
+const VERSION := 4
+const SOURCES = {1:"user://chapter_i/",2:"user://hutor_v41/chapter_i/",3:"user://hutor_v51/chapter_i/"}
+const PREFIX = {1:"import_",2:"v41_",3:"v51_"}
+const ROOT := "user://hutor_v52/chapter_i/"
 const SLOTS := ["manual","checkpoint"]
 const FIELDS=["scene","desired_scene","position","mode","activity","index","until","updated","travel_end","hop","goal","block","block_stamp","snapshot_stamp","parked_at","portal_direction","portal_target","portal_blocked","pending_entry","event_counts"]
 static func digest(bytes:PackedByteArray) -> PackedByteArray:
     var hash:=HashingContext.new();hash.start(HashingContext.HASH_SHA256);hash.update(bytes);return hash.finish()
 static func path(test:bool,slot:String) -> String:
-    if slot not in SLOTS and slot not in ["import_manual","import_checkpoint","v41_manual","v41_checkpoint"]:return ""
+    if slot not in SLOTS and slot not in ["import_manual","import_checkpoint","v41_manual","v41_checkpoint","v51_manual","v51_checkpoint"]:return ""
     return ROOT+("test/" if test else "normal/")+slot+".save"
 static func exists(test:bool,slot:String="manual") -> bool:return FileAccess.file_exists(path(test,slot))
 static func write(chapter:Node,slot:String) -> Error:
@@ -53,14 +54,14 @@ static func read(test:bool,slot:String) -> Dictionary:
 
 static func legacy_path(test:bool,slot:String,version:int=1) -> String:
     if slot not in SLOTS:return ""
-    if version not in [1,2]:return ""
-    return ("user://chapter_i/" if version==1 else "user://hutor_v41/chapter_i/")+("test/" if test else "normal/")+slot+".save"
+    if not SOURCES.has(version):return ""
+    return SOURCES[version]+("test/" if test else "normal/")+slot+".save"
 
 # Read-only source. Content-addressed backups and separate destination slots
 # keep manual/checkpoint untouched even when importing multiple times.
 static func import_legacy(test:bool,slot:String,version:int=1) -> Error:
     if slot not in SLOTS:return ERR_INVALID_PARAMETER
-    if version not in [1,2]:return ERR_INVALID_PARAMETER
+    if not SOURCES.has(version):return ERR_INVALID_PARAMETER
     var source:=legacy_path(test,slot,version)
     var value:=_decode(source,version)
     if value.is_empty():return ERR_FILE_CORRUPT
@@ -77,9 +78,9 @@ static func import_legacy(test:bool,slot:String,version:int=1) -> Error:
     value=_decode(backup,version)
     if value.is_empty():return ERR_FILE_CORRUPT
     value.version=VERSION
-    value.chapter.equipment={}
-    value.chapter.items.merge(CATALOG.starter(),false)
-    return _store(path(test,("import_" if version==1 else "v41_")+slot),value)
+    if version<3:value.chapter.equipment={}
+    value.chapter.development={}
+    return _store(path(test,PREFIX[version]+slot),value)
 
 static func _decode(file_path:String,version:int) -> Dictionary:
     var f:=FileAccess.open(file_path,FileAccess.READ)
@@ -109,6 +110,9 @@ static func _decode(file_path:String,version:int) -> Dictionary:
         for key in state[k]:
             if typeof(key) not in [TYPE_STRING,TYPE_STRING_NAME] or typeof(state[k][key])!=types[k]:return {}
     if version==VERSION:
+        if not state.get("development") is Dictionary:return {}
+    elif state.has("development"):return {}
+    if version>=3:
         if not state.get("equipment") is Dictionary:return {}
     elif state.has("equipment"):return {}
     var probe:RefCounted=preload("res://scripts/chapter/chapter_state.gd").new()

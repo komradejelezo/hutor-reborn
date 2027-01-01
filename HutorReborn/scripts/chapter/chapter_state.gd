@@ -4,7 +4,7 @@ signal changed
 var flags:Dictionary={}
 const CATALOG = preload("res://scripts/rpg/item_catalog.gd")
 const STATS = preload("res://scripts/rpg/hans_stats.gd")
-var items:Dictionary = CATALOG.starter()
+var items:Dictionary = {}
 var equipment:Dictionary = {}
 var clues:Dictionary={}
 var trust:Dictionary={}

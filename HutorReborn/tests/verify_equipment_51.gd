@@ -11,7 +11,9 @@ func check(ok:bool, label:String) -> void:
 
 func _initialize() -> void:
     var s := STATE.new()
-    check(ITEMS.SLOTS.size()==7 and ITEMS.ACTIVE.size()==2,"supported slots")
+    check(s.items.is_empty(),"normal state starts without test gear")
+    s.items.merge(ITEMS.test_items())
+    check(ITEMS.SLOTS.size()==7 and ITEMS.ACTIVE.size()==7 and ITEMS.SLOTS.all(func(k):return ITEMS.ACTIVE.has(k)),"all seven supported slots")
     for id in ITEMS.CONTENT.ITEMS:
         var data := s.item(id)
         check(data.id==id and not data.equippable and data.quantity==0 and ResourceLoader.exists(data.icon),id)
