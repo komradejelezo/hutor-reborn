@@ -16,6 +16,15 @@ var lamps := {}
 var hero: CharacterBody2D
 var last_tick := -1.0
 var enabled := true
+@onready var ambient:Node = get_node("/root/AmbientDirector")
+var quality := -1
+var refresh_time := 0.0
+
+func _unhandled_key_input(event:InputEvent) -> void:
+    if event.pressed and not event.echo and event.keycode == KEY_F4 and not event.alt_pressed:
+        ambient.cycle_quality()
+        get_node("/root/ChapterI").ui.notice("Атмосфера · " + ambient.QUALITY_NAMES[ambient.quality])
+        get_viewport().set_input_as_handled()
 
 static func attach(location: Node2D) -> void:
     if "--classic" in OS.get_cmdline_user_args():return
@@ -100,7 +109,11 @@ func _exit_tree() -> void:
 func _process(delta:float) -> void:
     if not is_instance_valid(hero) or not hero.is_inside_tree():return
     t += delta
-    var h := clock.minute_of_day()/60.0
+    # Sub-second light updates are indistinguishable within a game minute.
+    var h := floorf(clock.minute_of_day()*4.0)/240.0
+    if quality != ambient.quality:
+        quality = ambient.quality
+        refresh_time = 0.0
     var effects:bool = world.atmosphere.effects_enabled
     if last_tick != h or effects != enabled:
         enabled = effects
@@ -117,7 +130,10 @@ func _process(delta:float) -> void:
         for light in lamps:
             light.color = lamps[light]*Color(.66+night+.5*dusk,.61+.84*night+.41*dusk,.56+.55*night+.22*dusk,1)
     visible = enabled
-    if enabled:queue_redraw()
+    refresh_time -= delta
+    if enabled and refresh_time <= 0:
+        refresh_time = [1.0/20,1.0/30,0.0][quality]
+        queue_redraw()
 
 func _draw() -> void:
     var cam:Camera2D = hero.get_node("Camera2D")
@@ -127,15 +143,16 @@ func _draw() -> void:
         var q:Vector2 = view*p
         if q.x < -70 or q.x > 1030 or q.y < -70 or q.y > 610:continue
         draw_texture_rect(HALO,Rect2(q-Vector2(47,42),Vector2(94,84)),false,Color(1,.61,.24,.05+.21*night))
-    for j in 13:
+    for j in [5,9,13][quality]:
         var x := fposmod(j*241.7+t*(6+j*.31)-shift.x*.68,1580)-310
         var y := fposmod(103*j+sin(t*.24+j)*16-shift.y*.57,710)-85
+        if x < -322 or x > 1282 or y < -70 or y > 610:continue
         draw_texture_rect(MIST,Rect2(x-322,y-70,644,140),false,Color(.6,.73,.84,.127+.11*night+.04*wet))
-    for j in 21:
+    for j in [8,15,21][quality]:
         var p := Vector2(fposmod(179*j+t*12+sin(j+t*1.14)*16-shift.x,997),fposmod(59*j+t*19-shift.y,555))
         var a := .31+.22*sin(t+j)
         draw_line(p.round(),p.round()+Vector2(2,signf(cos(j+t*3))),Color(.79,.47,.19,a))
     if wet > .01:
-        for j in 290:
+        for j in [96,180,290][quality]:
             var p := Vector2(fposmod(137.2*j+t*66-shift.x,975),fposmod(79*j+t*(285+j%7*14)-shift.y,556)).round()
             draw_line(p,p+Vector2(2,6+j%5),Color(.72,.83,.91,.25*wet))

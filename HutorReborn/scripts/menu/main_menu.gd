@@ -12,7 +12,7 @@ func _ready() -> void:
     STYLE.label(self,"За лесом всё ещё горят окна",Vector2(84,214),Vector2(620,28),15)
     STYLE.button(self,"Начать путь",Vector2(84,280),Vector2(330,48),func():get_node("/root/ChapterI").start_new(),"Новая игра · Глава I: Тени Кривой Сосны")
     STYLE.button(self,"Испытание боем",Vector2(84,340),Vector2(330,48),func():open_scene(ARENA),"Шесть отдельных столкновений. У каждого — свои бойцы и припасы")
-    STYLE.button(self,"Выйти из игры",Vector2(84,400),Vector2(330,40),func():get_tree().quit())
+    STYLE.button(self,"Выйти из игры",Vector2(84,400),Vector2(330,40),func():get_node("/root/AmbientDirector").request_shutdown())
     var chapter:Node=get_node("/root/ChapterI")
     var resume:=STYLE.button(self,"Продолжить главу",Vector2(480,280),Vector2(330,48),func():chapter.load_game(false))
     resume.disabled=not chapter.SAVE.exists(false)
@@ -21,7 +21,31 @@ func _ready() -> void:
     STYLE.button(self,"Тест главы I",Vector2(480,400),Vector2(330,40),func():chapter.ui.test_menu(),"Отдельный тестовый прогресс: шесть заданий и финал")
     STYLE.label(self,"Глава I · Тени Кривой Сосны",Vector2(84,484),Vector2(700,24),12)
     error_label=STYLE.label(self,"",Vector2(84,450),Vector2(780,30),13)
+    var ambient:Node=get_node("/root/AmbientDirector")
+    var quality_button:=STYLE.button(self,"",Vector2(480,218),Vector2(330,40),ambient.cycle_quality)
+    var refresh:=func():quality_button.text="Атмосфера · "+ambient.QUALITY_NAMES[ambient.quality]
+    quality_button.pressed.connect(refresh)
+    refresh.call()
+    for slot in chapter.SAVE.SLOTS:
+        if FileAccess.file_exists(chapter.SAVE.legacy_path(false,slot)) or chapter.SAVE.exists(false,"import_"+slot):
+            var manual:bool=slot=="manual"
+            STYLE.button(self,"Импорт · "+("ручное" if manual else "контрольное"),Vector2(480,92 if manual else 144),Vector2(330,40),_import.bind(slot),"Открыть копию из Reborn. После загрузки нажмите F5 для сохранения в V4.1")
     get_tree().paused=false
+
+func _import(slot:String) -> void:
+    if opening:return
+    var chapter:Node=get_node("/root/ChapterI")
+    var source:String=chapter.SAVE.legacy_path(false,slot)
+    if FileAccess.file_exists(source):
+        var status:int=chapter.SAVE.import_legacy(false,slot)
+        if status!=OK:
+            error_label.text="Импорт отменён. Проверьте версию, целостность файла и место на диске."
+            return
+    opening=true
+    if not await chapter.load_game(false,"import_"+slot):
+        opening=false
+        error_label.text="Не удалось загрузить копию. Исходное сохранение не изменено."
+
 func open_scene(path:String) -> void:
     if opening:return
     if not ResourceLoader.exists(path,"PackedScene"):error_label.text="Не удалось открыть сцену. Проверьте ресурсы проекта.";return

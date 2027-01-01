@@ -8,7 +8,7 @@ func _ready() -> void:
     player.interaction_requested.connect(_show_description)
     player.sensor.focus_changed.connect(hud.set_focus)
     hud.resume_requested.connect(func():_set_paused(false))
-    hud.quit_requested.connect(func():get_tree().quit())
+    hud.quit_requested.connect(func():get_node("/root/AmbientDirector").request_shutdown())
     var camera:Camera2D=player.get_node("Camera2D")
     camera.position=Vector2.ZERO;camera.zoom=Vector2.ONE*(1.3 if building_id==&"abandoned" else 1)
     camera.limit_left=0;camera.limit_top=0;camera.limit_right=map_size.x;camera.limit_bottom=map_size.y

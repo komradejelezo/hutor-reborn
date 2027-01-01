@@ -73,6 +73,10 @@ func _physics_process(delta:float) -> void:
     if state==State.TALKING or motion_paused:return # Ball and action cursor pause too.
     var step:=current_step()
     var eligible:=state==State.WAITING and record.mode==&"local" and step and step.label in ["home_play","play_stick","return_yard","kneel_toy","inspect_well"]
+    # Restored / newly entered goals must not spawn a toy away from the yard.
+    if eligible and _play_key.is_empty() and position.distance_to(step.position) >= 12:
+        _request_path()
+        return
     if not eligible:
         if not _play_key.is_empty():_clear_game()
         return

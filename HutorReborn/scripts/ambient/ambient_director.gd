@@ -23,7 +23,39 @@ var _muted:=false
 var _glances: Dictionary={}
 var _effects_by_world: Dictionary={}
 
+var closing := false
+var quality := 2
+const QUALITY_NAMES := ["низкое", "среднее", "высокое"]
+const QUALITY_PATH := "user://v41_quality.cfg"
+
+func cycle_quality() -> void:
+    quality = (quality + 1) % QUALITY_NAMES.size()
+    var cfg := ConfigFile.new()
+    cfg.set_value("graphics", "atmosphere", quality)
+    if cfg.save(QUALITY_PATH) != OK:push_warning("Не удалось сохранить качество атмосферы")
+
+func _notification(what:int) -> void:
+    if what == NOTIFICATION_WM_CLOSE_REQUEST and is_inside_tree():request_shutdown()
+
+func request_shutdown() -> void:
+    if closing:return
+    closing = true
+    mixer.silence()
+    # Room tone, story and combat sounds are outside the ambient pool.
+    for kind in ["AudioStreamPlayer","AudioStreamPlayer2D"]:
+        for source in get_tree().root.find_children("*",kind,true,false):
+            source.stop()
+    # Movie Maker mixes synchronously. Stopping on EXIT_TREE alone leaves
+    # Ogg packets queued forever, even if the main thread sleeps.
+    for i in 8:await get_tree().process_frame
+    get_tree().quit()
+
 func _ready() -> void:
+    get_tree().auto_accept_quit = false
+    var cfg := ConfigFile.new()
+    if cfg.load(QUALITY_PATH) == OK:
+        var value:Variant = cfg.get_value("graphics", "atmosphere", 2)
+        if value is int:quality = clampi(value,0,2)
     process_mode=Node.PROCESS_MODE_PAUSABLE
     settings=_json("settings");sounds=_json("sounds");profiles=_json("profiles")
     _load_preferences();_validate_settings();_rng.randomize()
@@ -67,6 +99,7 @@ func _load_preferences() -> void:
         if preferences.has_section_key("volume",key):settings[key]=preferences.get_value("volume",key)
 
 func _process(delta: float) -> void:
+    if closing:return
     _elapsed+=delta
     if _elapsed<.2:return
     var step:=_elapsed;_elapsed=0
@@ -120,7 +153,7 @@ func _sync_world(force: bool=false) -> void:
     _refresh_audio();effects.step(0);_record("scene",id)
 
 func _audio_allowed() -> bool:
-    return settings.audio_enabled and is_instance_valid(world) and world.is_inside_tree() and (not settings.follow_f3 or world.atmosphere.effects_enabled) and not _travel.busy
+    return not closing and settings.audio_enabled and is_instance_valid(world) and world.is_inside_tree() and (not settings.follow_f3 or world.atmosphere.effects_enabled) and not _travel.busy
 
 func _refresh_audio() -> void:
     if not is_instance_valid(mixer) or not is_instance_valid(_life):return

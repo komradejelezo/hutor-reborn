@@ -102,10 +102,11 @@ func present(actor:HutorResident,record:HutorDailyResidentState,look:StringName,
     _clip={"kitchen":&"work_cook","cut_food":&"work_cut","take_tray":&"work_pickup","serve_food":&"work_place","clean_tables":&"work_wipe","polish_dishes":&"work_dishes","sweep_floor":&"work_sweep","pause_kitchen":&"work_rest","rest_night":&"work_rest"}.get(step.label,&"")
     if _clip==&"":_neutral(actor,"turn" if look!=&"" else "idle",look if look!=&"" else step.facing);return true
     var surface:Node2D
-    if step.label=="kitchen":surface=_world.get_node("Actors/Props/Fireplace/WifeCrock547")
-    elif step.label in ["cut_food","take_tray","polish_dishes"]:surface=_world.get_node("Actors/Props/TableC")
-    elif step.label in ["serve_food","clean_tables"]:surface=_world.get_node("Actors/Props/TableA")
-    if is_instance_valid(surface) and actor.position.distance_to(surface.global_position)>(34 if step.label=="kitchen" else 48):
+    if step.label=="kitchen":surface=_world.get_node_or_null("Actors/Props/Fireplace/WifeCrock547")
+    elif step.label in ["cut_food","take_tray","polish_dishes"]:surface=_world.get_node_or_null("Actors/Props/TableC")
+    elif step.label in ["serve_food","clean_tables"]:surface=_world.get_node_or_null("Actors/Props/TableA")
+    if step.label in ["kitchen","cut_food","take_tray","polish_dishes","serve_food","clean_tables"] and (not is_instance_valid(surface) or actor.position.distance_to(surface.global_position)>(34 if step.label=="kitchen" else 48)):
+        _active=false;last_work=""
         rejected_work+=1;_neutral(actor,"idle",step.facing);return true
     var direction:StringName=&"left" if step.label=="kitchen" else &"right" if step.label in ["cut_food","take_tray","serve_food","sweep_floor"] else &"down"
     var rate:=minf(2.5,sqrt(actor.activity_controller.manager.clock.speed))

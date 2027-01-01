@@ -27,7 +27,7 @@ static func specification(id:StringName, scene:StringName, action:String) -> Dic
         if action=="arrange_dishes":return {"clip":"work_serve","object":"Actors/Props/Counter","reach":92,"overlay":true,"offset":[0,18]}
     if id==&"innkeeper_wife" and scene==&"inn":
         if action=="clean_tables":return {"clip":"work_wipe","object":"Actors/Props/TableA","reach":64,"overlay":true,"offset":[0,0]}
-        if action=="kitchen":return {"clip":"work_cook","object":"Actors/Props/TableC","reach":64,"overlay":true,"offset":[0,16]}
+        if action=="kitchen":return {"clip":"work_cook","object":"Actors/Props/Fireplace","reach":64,"overlay":true,"offset":[0,16]}
         if action=="sweep_floor":return {"clip":"work_sweep"}
     if id==&"woodcutter_wife":
         if action=="cook" and scene==&"woodcutter":return {"clip":"work_cook","object":"Actors/Props/KitchenPot","reach":74}
@@ -47,7 +47,7 @@ static func specification(id:StringName, scene:StringName, action:String) -> Dic
     if id==&"herbalist":
         if action in ["gather","inspect_plants"] and scene==&"village":return {"clip":"work_gather","prop":"herbs"}
         if action in ["sort_herbs","brew"] and scene==&"herbalist":return {"clip":"work_grind","object":"Actors/Props/Table","reach":64}
-    if id==&"herbalist_brother" and scene==&"herbalist" and action=="household":return {"clip":"work_mend","prop":"workblock"}
+    if id==&"herbalist_brother" and scene==&"herbalist" and action=="household":return {"clip":"chop_wood","object":"Actors/Props/BrotherWorkBlock5411"}
     if id==&"woodcutter_son":
         if action in ["home_play","play_stick","return_yard"]:return {"clip":"work_play"}
         if action in ["kneel_toy","inspect_well"]:return {"clip":"work_kneel","prop":"toy"}

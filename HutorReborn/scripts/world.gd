@@ -19,7 +19,7 @@ func _ready() -> void:
     player.interaction_requested.connect(_show_description)
     player.sensor.focus_changed.connect(hud.set_focus)
     hud.resume_requested.connect(func(): _set_paused(false))
-    hud.quit_requested.connect(func(): get_tree().quit())
+    hud.quit_requested.connect(func(): get_node("/root/AmbientDirector").request_shutdown())
     player.get_node("Camera2D").reset_smoothing()
 
 func _unhandled_input(event: InputEvent) -> void:

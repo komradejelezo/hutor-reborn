@@ -7,7 +7,7 @@
 [sub_resource type="Resource" id="Resource_eq06s"]
 script = ExtResource("2_yu6em")
 label = "Хозяйственная зона"
-position = Vector2(760, 312)
+position = Vector2(680, 312)
 duration = 4.0
 
 [sub_resource type="Resource" id="Resource_yu6em"]

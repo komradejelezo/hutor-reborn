@@ -17,10 +17,11 @@ func configure(actor: HutorResident, start: Vector2, goal: Vector2) -> void:
     actor.wait_time_scale=1
 
 func watch(actors: Array, seconds: float, label: String) -> void:
-    var end:=Time.get_ticks_msec()+int(seconds*1000)
+    # Same timebase as NPC backoff. Wall time with --fixed-fps can simulate hours.
+    var end:=Engine.get_physics_frames()+ceili(seconds*Engine.physics_ticks_per_second)
     var previous: Dictionary={}
     for actor in actors:previous[actor.get_instance_id()]=actor.position
-    while Time.get_ticks_msec()<end:
+    while Engine.get_physics_frames()<end:
         await physics_frame
         for actor: HutorResident in actors:
             var before:Vector2=previous[actor.get_instance_id()]
@@ -45,7 +46,7 @@ func barrier(point: Vector2, size: Vector2) -> StaticBody2D:
 
 func run() -> void:
     root.get_node("VillageLife").enabled=false
-    change_scene_to_file(ProjectSettings.get_setting("application/run/main_scene"));await frames(12)
+    change_scene_to_file(root.get_node("InteriorTravel").VILLAGE);await frames(12)
     world=current_scene;population=world.get_node("Actors/Residents")
     for other in population.residents.values():other.set_motion_paused(true)
     first=population.resident(&"innkeeper");second=population.resident(&"woodcutter")
@@ -90,6 +91,7 @@ func run() -> void:
     var solves_before:int=population.navigation.solve_count
     await watch([first],7,"occupied_goal")
     check(first.state!=HutorResident.State.WAITING and first.step_index==0,"blocked destination is not falsely completed or silently skipped")
+    print("CLOSED GOAL solves/7s ", population.navigation.solve_count-solves_before)
     check(population.navigation.solve_count-solves_before<=12,"closed goal uses bounded backoff rather than continuous search")
     wall.free();await frames(3)
     await watch([first],9,"barrier_removed")

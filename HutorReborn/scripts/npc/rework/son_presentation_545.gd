@@ -7,6 +7,11 @@ func present(actor:HutorResident, record:HutorDailyResidentState, look:StringNam
         sprite.position=Vector2.ZERO
         return true
     var phase:String=actor.get("play_phase")
+    var step:=actor.current_step()
+    # The kick travels up to 43 px. Allow the pickup and the detour home
+    # inside the local play area, but never carry a stale pose across the yard.
+    if step and actor.position.distance_to(step.position)>80:
+        phase=""
     if actor.state==actor.State.WAITING and record.mode==&"local" and not phase.is_empty():
         actor.get_node("Interaction").position=Vector2.ZERO
         if phase in ["chase","return"] and not actor.velocity.is_zero_approx():

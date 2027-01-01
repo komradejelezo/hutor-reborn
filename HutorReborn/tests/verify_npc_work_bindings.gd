@@ -1,6 +1,25 @@
 extends "res://tests/verify_interiors.gd"
 ## Diagnostic placement at real scheduled goals, not evidence of native travel.
 var life:Node
+# Wait for actual one-shot transitions. Every work case names its authored clips.
+const ACTIONS={
+    "read_documents":["work_read"],"write_journal":["work_write"],"prepare_inn":["work_wipe"],
+    "clean_tables":["work_wipe"],"kitchen":["work_cook"],"sweep_floor":["work_sweep"],
+    "cook":["work_cook"],"sweep_yard":["work_sweep"],"household":["work_laundry"],
+    "play_stick":["work_ball","work_jump","work_kneel_down"],"kneel_toy":["work_kneel"],
+    "sit_and_smoke":["sit_smoke"],"gather":["gather_herbs"],
+    "sort_herbs":["sort_herbs","grind_herbs","read_herbal"]}
+func observe(npc:HutorResident,r:HutorDailyResidentState,clips:Array) -> String:
+    var sprite:AnimatedSprite2D=npc.get_node("AnimatedSprite2D")
+    for i in 300:
+        if r.id==&"woodcutter_son" and npc.state==npc.State.WAITING:
+            npc.set_physics_process(true)
+        await physics_frame
+        npc.set_physics_process(false)
+        npc.activity_controller.visual54.present(npc,r,&"",1.0/60)
+        if String(sprite.animation) in clips and sprite.frame>0:return String(sprite.animation)
+    return "timeout/"+String(sprite.animation)
+
 func run() -> void:
     travel=root.get_node("InteriorTravel")
     var village:Node2D=load(travel.VILLAGE).instantiate()
@@ -8,6 +27,7 @@ func run() -> void:
     life=root.get_node("VillageLife");life.clock.running=false
     var cases:Array=[
         ["elder","elder",425,"read_documents"],
+        ["elder","elder",425,"write_journal"],
         ["innkeeper","inn",425,"prepare_inn"],
         ["innkeeper_wife","inn",625,"clean_tables"],
         ["innkeeper_wife","inn",625,"kitchen"],
@@ -47,12 +67,21 @@ func run() -> void:
             var nav:HutorNpcNavigation=room.get_node("Actors/Residents/Navigation")
             var grid:=nav.grid_for(Rect2())
             check(not grid.get_point_path(nav.cell(room.get_node("Entry").position),nav.cell(step.position)).is_empty(),"work goal connected to room entrance: "+str(row))
-        npc.position=step.position;npc.state=npc.State.WAITING
+        # Let the real path callback resolve the final swept approach to the station.
+        npc.position=step.position
+        npc._request_path()
+        await frames(5)
+        check(npc.state==npc.State.MOVING,"approach accepted: "+str(row))
+        npc.position=step.position
+        npc._arrive()
+        npc.velocity=Vector2.ZERO
+        var expected:Array=ACTIONS[step.label]
+        if row[0]=="herbalist_brother":expected=["chop_wood","split_logs"]
+        check(free_at(room,npc.position,npc.definition.foot_radius),"final contact clear: "+str(row))
         var pos:=npc.position
         var renderer:RefCounted=npc.activity_controller.visual54
-        renderer.present(npc,r,&"",.25)
-        var clip:String=npc.get_node("AnimatedSprite2D").animation
-        check(clip.begins_with("work_"),"bound work starts at real goal: "+str(row)+" -> "+clip)
+        var clip:=await observe(npc,r,expected)
+        check(clip in expected,"bound work starts at real goal: "+str(row)+" -> "+clip)
         check(npc.position==pos,"presentation never teleports body: "+str(row))
         if DisplayServer.get_name()!="headless" and not OS.get_cmdline_user_args().is_empty():
             var prefix:String=OS.get_cmdline_user_args()[0]
@@ -66,14 +95,27 @@ func run() -> void:
             await create_timer(1.0).timeout
             camera.set_as_top_level(false)
         if row[0]=="old_man":
-            var original_facing:StringName=npc.facing;npc.facing=&"left"
-            renderer.present(npc,r,&"",.1)
-            check(npc.get_node("PipeSmoke").position.x<0,"pipe smoke follows reflected seated pose")
-            npc.facing=original_facing
+            # 5.4.9 has a fixed right-handed pipe, including when facing left.
+            var smoke:CPUParticles2D=npc.get_node("PipeSmoke")
+            var sprite:AnimatedSprite2D=npc.get_node("AnimatedSprite2D")
+            var previous:=npc.facing
+            npc.facing=&"left"
+            for i in 100:
+                renderer.present(npc,r,&"",1.0/60)
+                if smoke.emitting:break
+                await physics_frame
+            check(smoke.emitting and sprite.frame in [4,5] and not sprite.flip_h and smoke.position==Vector2(10,-24),"pipe smoke follows authored seated exhale")
+            npc.facing=previous
         if row[0]=="elder":
-            renderer.work_clock=8;renderer.present(npc,r,&"",.1)
-            check(npc.get_node("AnimatedSprite2D").animation==&"work_write","elder alternates reading and writing only at Desk")
+            check(clip==("work_write" if row[3]=="write_journal" else "work_read") and npc.position.distance_to(room.get_node("Actors/Props/Desk").position)<50,"scheduled writing and reading only at Desk")
+        npc.begin_conversation()
+        var talk:=await observe(npc,r,["talk_up","talk_down","talk_left","talk_right"])
+        check(talk.begins_with("talk_") and npc.state==npc.State.TALKING,"dialogue overrides work: "+str(row))
+        npc.end_conversation()
+        var resumed:=await observe(npc,r,expected)
+        check(resumed in expected and npc.step_index==index,"same work resumes after dialogue: "+str(row)+" -> "+resumed)
         var spec:Dictionary=HutorNpcWorkBindings54.specification(r.id,r.scene,step.label)
+        if step.label=="write_journal":spec={"object":"Actors/Props/Desk"}
         if spec.has("object"):
             var surface:Node2D=room.get_node(spec.object)
             var saved:=surface.position;surface.position+=Vector2(500,0)
@@ -86,9 +128,6 @@ func run() -> void:
         check(props==null or props.get_child_count()==count,"work prop is reused: "+str(row))
         npc.position+=Vector2(150,0);renderer.present(npc,r,&"",.1)
         check(String(npc.get_node("AnimatedSprite2D").animation).begins_with("idle_"),"work stops outside goal: "+str(row))
-        npc.position=pos;npc.state=npc.State.TALKING;renderer.present(npc,r,&"",.1)
-        check(String(npc.get_node("AnimatedSprite2D").animation).begins_with("talk_"),"dialogue overrides work: "+str(row))
-        npc.state=npc.State.WAITING;renderer.present(npc,r,&"",.1)
-        check(String(npc.get_node("AnimatedSprite2D").animation).begins_with("work_"),"same work resumes after dialogue: "+str(row))
+        npc.position=pos
     print("RESULT: ",passed," work binding checks passed, ",failed," failed")
     quit(0 if failed==0 else 1)
