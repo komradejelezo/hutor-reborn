@@ -19,30 +19,32 @@ func _ready() -> void:
     var checkpoint:=STYLE.button(self,"Контрольное сохранение",Vector2(480,340),Vector2(330,48),func():chapter.load_game(false,"checkpoint"))
     checkpoint.disabled=not chapter.SAVE.exists(false,"checkpoint")
     STYLE.button(self,"Тест главы I",Vector2(480,400),Vector2(330,40),func():chapter.ui.test_menu(),"Отдельный тестовый прогресс: шесть заданий и финал")
-    STYLE.label(self,"Глава I · Тени Кривой Сосны",Vector2(84,484),Vector2(700,24),12)
+    STYLE.label(self,"Глава I · Тени Кривой Сосны    /    V5.1",Vector2(84,484),Vector2(700,24),12)
     error_label=STYLE.label(self,"",Vector2(84,450),Vector2(780,30),13)
     var ambient:Node=get_node("/root/AmbientDirector")
     var quality_button:=STYLE.button(self,"",Vector2(480,218),Vector2(330,40),ambient.cycle_quality)
     var refresh:=func():quality_button.text="Атмосфера · "+ambient.QUALITY_NAMES[ambient.quality]
     quality_button.pressed.connect(refresh)
     refresh.call()
-    for slot in chapter.SAVE.SLOTS:
-        if FileAccess.file_exists(chapter.SAVE.legacy_path(false,slot)) or chapter.SAVE.exists(false,"import_"+slot):
-            var manual:bool=slot=="manual"
-            STYLE.button(self,"Импорт · "+("ручное" if manual else "контрольное"),Vector2(480,92 if manual else 144),Vector2(330,40),_import.bind(slot),"Открыть копию из Reborn. После загрузки нажмите F5 для сохранения в V4.1")
+    for version in [1,2]:
+        for slot in chapter.SAVE.SLOTS:
+            var target:String=("import_" if version==1 else "v41_")+slot
+            if FileAccess.file_exists(chapter.SAVE.legacy_path(false,slot,version)) or chapter.SAVE.exists(false,target):
+                var label:String=("Reborn" if version==1 else "V4.1")+" · "+("вручную" if slot=="manual" else "точка")
+                STYLE.button(self,label,Vector2(480 if slot=="manual" else 652,94 if version==1 else 146),Vector2(158,40),_import.bind(slot,version,target),"Импортировать копию. Для записи в V5.1 нажмите F5.")
     get_tree().paused=false
 
-func _import(slot:String) -> void:
+func _import(slot:String,version:int,target:String) -> void:
     if opening:return
     var chapter:Node=get_node("/root/ChapterI")
-    var source:String=chapter.SAVE.legacy_path(false,slot)
+    var source:String=chapter.SAVE.legacy_path(false,slot,version)
     if FileAccess.file_exists(source):
-        var status:int=chapter.SAVE.import_legacy(false,slot)
+        var status:int=chapter.SAVE.import_legacy(false,slot,version)
         if status!=OK:
             error_label.text="Импорт отменён. Проверьте версию, целостность файла и место на диске."
             return
     opening=true
-    if not await chapter.load_game(false,"import_"+slot):
+    if not await chapter.load_game(false,target):
         opening=false
         error_label.text="Не удалось загрузить копию. Исходное сохранение не изменено."
 

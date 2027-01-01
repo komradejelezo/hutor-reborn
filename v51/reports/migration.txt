@@ -1,0 +1,53 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS separate manual
+PASS import manual
+PASS repeat manual
+PASS backup manual
+PASS non destructive
+PASS empty loadout
+PASS single road_knife
+PASS single awl
+PASS single quilted_coat
+PASS single traveller_cloak
+PASS original progress
+PASS wear both
+PASS save
+PASS native unchanged by reimport
+PASS load equipped
+PASS reject absent
+PASS reject bad_slot
+PASS reject missing
+PASS reject unknown
+PASS reject axe
+PASS reject twice
+PASS reject version
+PASS reject wrong_type
+PASS restore fixture
+PASS separate checkpoint
+PASS import checkpoint
+PASS repeat checkpoint
+PASS backup checkpoint
+PASS non destructive
+PASS empty loadout
+PASS single road_knife
+PASS single awl
+PASS single quilted_coat
+PASS single traveller_cloak
+PASS original progress
+PASS wear both
+PASS save
+PASS native unchanged by reimport
+PASS load equipped
+PASS reject absent
+PASS reject bad_slot
+PASS reject missing
+PASS reject unknown
+PASS reject axe
+PASS reject twice
+PASS reject version
+PASS reject wrong_type
+PASS restore fixture
+PASS source untouched
+PASS source untouched
+MIGRATION 50 checks 0 failed
