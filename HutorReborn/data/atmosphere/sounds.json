@@ -59,28 +59,46 @@
     "distance": 550
   },
   "crickets": {
-    "files": [],
-    "needed": "Натуральная тихая запись сверчков без птиц и транспорта, 30–90 сек."
+    "files": [
+      "living_crickets"
+    ],
+    "db": -32,
+    "distance": 650
   },
   "night_animal": {
-    "files": [],
-    "needed": "Редкий крик совы/ночной лесной птицы средней полосы, без музыки."
+    "files": [
+      "living_night_animal"
+    ],
+    "db": -24,
+    "distance": 1300
   },
   "dishes": {
-    "files": [],
-    "needed": "Мягкий звон глиняных кружек и деревянной посуды; не стеклянный бой."
+    "files": [
+      "living_dishes"
+    ],
+    "db": -22,
+    "distance": 650
   },
   "paper": {
-    "files": [],
-    "needed": "Негромкий шелест бумаги/пергамента, 1–3 сек."
+    "files": [
+      "living_paper"
+    ],
+    "db": -22,
+    "distance": 650
   },
   "brew": {
-    "files": [],
-    "needed": "Тихое бульканье небольшого котла/отвара без гула техники."
+    "files": [
+      "living_brew"
+    ],
+    "db": -22,
+    "distance": 650
   },
   "dry_herbs": {
-    "files": [],
-    "needed": "Короткий шелест сухих трав в руках, без сильного ветра."
+    "files": [
+      "living_dry_herbs"
+    ],
+    "db": -22,
+    "distance": 650
   },
   "floor_creak": {
     "files": [],
@@ -89,5 +107,43 @@
   "tree_creak": {
     "files": [],
     "needed": "Натуральный скрип старого дерева на ветру; не скрип сундука или двери."
+  },
+  "board": {
+    "files": [
+      "living_board0",
+      "living_board1"
+    ],
+    "db": -16,
+    "distance": 400
+  },
+  "trail": {
+    "files": [
+      "living_trail0",
+      "living_trail1"
+    ],
+    "db": -16,
+    "distance": 400
+  },
+  "mud": {
+    "files": [
+      "living_mud0",
+      "living_mud1"
+    ],
+    "db": -16,
+    "distance": 400
+  },
+  "rain": {
+    "files": [
+      "living_rain"
+    ],
+    "db": -17,
+    "distance": 530
+  },
+  "water": {
+    "files": [
+      "living_water"
+    ],
+    "db": -22,
+    "distance": 650
   }
 }

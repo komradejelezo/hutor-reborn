@@ -79,7 +79,7 @@ func tick(minute:float) -> void:
         for key in events:
             var e=events[key]
             var at:=day*1440+int(e.minute)
-            if at<=start or at>t or day%7 not in e.days:continue
+            if at<=start or at>t or float(day%7) not in e.days:continue
             if w.events.get(key,-1)>=at or (e.condition=="once" and w.events.has(key)):continue
             if not condition(s,e.condition,at):continue
             w.events[key]=at
@@ -92,6 +92,9 @@ func tick(minute:float) -> void:
                         row.stock[item]=maxi(0,row.stock.get(item,0)+int(e.stock[shop][item]))
             if at==t and not c.busy and e.scene==String(c.life.active_scene()):
                 announce(e.text)
+                var audio=get_node("/root/AmbientDirector")
+                if key in ["knocks","owl"] and audio._audio_allowed():
+                    audio.mixer.play_detail("wood_creak" if key=="knocks" else "night_animal",c.travel.active_world.player.global_position+Vector2(140,0),"outdoor")
                 speaker_until=t+6
     if t%4==0 and t-start<=4 and not c.travel.busy and not c.busy:meet(t)
 

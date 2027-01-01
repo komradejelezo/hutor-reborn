@@ -16,7 +16,7 @@ static func valid(w:Variant) -> bool:
     for k in ["facts","known","events","objects","pairs","requests"]:
         if not w.get(k) is Dictionary:return false
         for id in w[k]:
-            if not id is String:return false
+            if typeof(id) not in [TYPE_STRING,TYPE_STRING_NAME]:return false
             var value=w[k][id]
             if k=="known":
                 if not voices.has(id) or not value is Dictionary:return false
@@ -75,6 +75,8 @@ static func attitude(s:RefCounted,id:String) -> int:
     var report:=0
     for key in known:
         if news[key][0]!=id:report+=int(news[key][2])
+    # A public reputation only amplifies reports this person actually heard.
+    if report!=0 and signi(report)*reputation(s.living)>=2:report+=signi(report)
     return value+clampi(report,-2,2)
 
 static func greeting(s:RefCounted,id:String) -> String:

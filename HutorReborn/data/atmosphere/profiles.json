@@ -85,5 +85,19 @@
       "floor_creak"
     ],
     "fire": false
+  },
+  "logging_camp": {
+    "bed": "",
+    "events": [
+      "leaves",
+      "tree_creak"
+    ]
+  },
+  "abandoned": {
+    "bed": "",
+    "events": [
+      "floor_creak",
+      "wood_creak"
+    ]
   }
 }

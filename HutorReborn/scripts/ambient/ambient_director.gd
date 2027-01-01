@@ -19,6 +19,9 @@ var _elapsed:=0.0
 var _audio_left:=10.0
 var _visual_left:=12.0
 var _last_event:=""
+var _rain:=false
+var _stride:=0.0
+var _door:=false
 var _muted:=false
 var _glances: Dictionary={}
 var _effects_by_world: Dictionary={}
@@ -108,6 +111,23 @@ func _process(delta: float) -> void:
     if _travel.busy:return
     var muted:=not _audio_allowed()
     if muted!=_muted:_muted=muted;_refresh_audio()
+    var memory=get_node("/root/ChapterI").state.living
+    var front=preload("res://scripts/living/village.gd").weather(_life.clock.absolute_minutes,memory.seed)
+    effects.wind=front.wind
+    var outside=scene_id in ["village","logging_camp"]
+    var wet:bool=outside and front.wet>.22
+    if wet!=_rain:
+        _rain=wet
+        _refresh_audio()
+    if not muted:
+        var bus="outdoor" if outside else "interior"
+        if _door:
+            mixer.play_detail("wood_creak",world.player.global_position,bus)
+            _door=false
+        _stride-=step
+        if _stride<=0 and world.player.get_real_velocity().length()>10 and not get_node("/root/DialogueManager").is_active():
+            mixer.play_detail(("mud" if wet else "trail") if outside else "board",world.player.global_position,bus)
+            _stride=.37
     effects.step(step)
     _refresh_hearth()
     _audio_left-=step;_visual_left-=step
@@ -133,6 +153,7 @@ func _sync_world(force: bool=false) -> void:
         if force:_refresh_audio()
         return
     if is_instance_valid(world):mixer.silence()
+    _door=not scene_id.is_empty()
     world=candidate;scene_id=id
     var atmosphere: Node2D=world.get_node("Atmosphere")
     effects=atmosphere.get_node_or_null("LivingAtmosphere")
@@ -161,7 +182,7 @@ func _refresh_audio() -> void:
     if not _audio_allowed():mixer.fade_out();return
     var profile: Dictionary=profiles[scene_id][phase] if scene_id=="village" else profiles[scene_id]
     mixer.retain_details(profile.events)
-    mixer.set_bed(profile.get("bed",""),"outdoor" if scene_id=="village" else "interior")
+    mixer.set_bed("rain" if _rain and scene_id in ["village","logging_camp"] else profile.get("bed",""),"outdoor" if scene_id in ["village","logging_camp"] else "interior")
 
 func _refresh_hearth() -> void:
     if not _audio_allowed():mixer.set_hearth(Vector2.ZERO,false,"interior");return
@@ -172,6 +193,11 @@ func _refresh_hearth() -> void:
             for chimney in effects.chimneys:
                 var gap: float=chimney.global_position.distance_squared_to(world.player.global_position)
                 if gap<distance:point=chimney.global_position+Vector2(0,110);distance=gap;active=true
+    elif scene_id=="logging_camp" and world.has_node("ChapterWorld"):
+        var ring=world.get_node("ChapterWorld").markers.get("home_campfire")
+        if ring:
+            point=ring.global_position
+            active=ring.get_node("Flame").visible
     elif profiles[scene_id].get("fire",false):
         for prop in world.get_node("Actors/Props").get_children():
             if prop.get_meta("interior_asset","")=="fireplace":point=prop.global_position-Vector2(0,24);active=true;break

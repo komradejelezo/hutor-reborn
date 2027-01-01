@@ -6,6 +6,7 @@ var settings: Dictionary
 var dust: CPUParticles2D
 var motes: CPUParticles2D
 var puff: CPUParticles2D
+var wind:=1.0
 var wind_materials: Array[ShaderMaterial]=[]
 var wind_strengths: Array[float]=[]
 var vegetation_points: Array[Vector2]=[]
@@ -64,6 +65,9 @@ func step(delta: float) -> void:
     var allowed:=enabled_here()
     _gust_left=maxf(0,_gust_left-delta);_pulse_left=maxf(0,_pulse_left-delta)
     var multiplier:=1.0+.65*sin((_gust_left/3.2)*PI) if _gust_left>0 else 1.0
+    multiplier*=wind
+    for plume in chimneys:
+        plume.gravity.x=3.5*multiplier
     for i in wind_materials.size():
         wind_materials[i].set_shader_parameter("strength",wind_strengths[i]*multiplier if allowed and settings.wind_enabled else 0.0)
     var indoor:bool=world.get("building_id")!=null

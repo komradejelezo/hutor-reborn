@@ -103,6 +103,8 @@ func run():
         s.erase("instance")
         if s.arrived.size()!=s.required.size():issue(str(id," incomplete blocks"))
         if s.max_delay>180:issue(str(id," delay"))
+    if c.state.living.events.size()<12:issue("missing calendar")
+    if not stats.elder.arrived.has("1085.0"):issue("missing weekly visit")
     print("PERF ",JSON.stringify({"frames":measured,"wall_ms":Time.get_ticks_msec()-wall,"static_start":initial,"static_end":OS.get_static_memory_usage(),"peak":peak,"objects":max_objects,"conversations":c.village.conversations,"events":c.state.living.events}))
     print("LIFE ",JSON.stringify({"residents":stats,"issues":issues,"phases":phases,"rain":wet_minutes,"minutes":clock.absolute_minutes-start}))
     quit(int(not issues.is_empty()))

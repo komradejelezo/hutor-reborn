@@ -9,6 +9,9 @@ var world: Node2D
 var clock: HutorGameClock
 var sky: CanvasModulate
 var t := 0.0
+var watch:=false
+var haunt:=false
+var mist:=0.0
 var wet := 0.0
 var night := 0.0
 var window_points: Array[Vector2] = []
@@ -121,11 +124,15 @@ func _process(delta:float) -> void:
         var day := smoothstep(5.4,8.2,h)*(1.0-smoothstep(17.0,21.0,h))
         night = 1.0-day
         var dusk := exp(-pow((h-18.4)/1.4,2.0))+.47*exp(-pow((h-6.8)/1.1,2.0))
-        wet = (smoothstep(13.4,14.7,h)*(1.0-smoothstep(16.2,17.45,h))+
-               smoothstep(1.5,2.1,h)*(1.0-smoothstep(3.1,4.1,h))) if enabled else 0.0
+        var memory=get_node("/root/ChapterI").state.living
+        var front=preload("res://scripts/living/village.gd").weather(clock.absolute_minutes,memory.seed)
+        wet=front.wet if enabled else 0.0
+        mist=front.mist
+        watch=memory.requests.get("watch",0)>clock.absolute_minutes
+        haunt=memory.requests.get("knocks",0)>clock.absolute_minutes
         var colour := Color(.97,1.01,1.05).lerp(Color(.48,.61,.83),night)
         colour = colour.lerp(Color(1.02,.73,.6),.66*dusk)
-        sky.color = colour.lerp(Color(.67,.78,.92),wet*.42*day)
+        sky.color = colour.lerp(Color(.67,.78,.92),(.13*front.cloud+wet*.42)*day)
         hero.sprite.self_modulate = Color(1.04+.58*night,1.02+.42*night,1.0+.19*night)
         for light in lamps:
             light.color = lamps[light]*Color(.66+night+.5*dusk,.61+.84*night+.41*dusk,.56+.55*night+.22*dusk,1)
@@ -139,15 +146,18 @@ func _draw() -> void:
     var cam:Camera2D = hero.get_node("Camera2D")
     var shift := cam.get_screen_center_position()
     var view := world.get_canvas_transform()
+    if haunt:
+        var ghost:Vector2=view*Vector2(2700,1018)
+        draw_texture_rect(HALO,Rect2(ghost-Vector2(41,34),Vector2(82,68)),false,Color(.8,.91,1,.24+.12*sin(t*4)))
     for p in window_points:
         var q:Vector2 = view*p
         if q.x < -70 or q.x > 1030 or q.y < -70 or q.y > 610:continue
-        draw_texture_rect(HALO,Rect2(q-Vector2(47,42),Vector2(94,84)),false,Color(1,.61,.24,.05+.21*night))
+        draw_texture_rect(HALO,Rect2(q-Vector2(47,42),Vector2(94,84)),false,Color(1,.61,.24,.05+.21*night+(.12 if watch else 0.0)))
     for j in [5,9,13][quality]:
         var x := fposmod(j*241.7+t*(6+j*.31)-shift.x*.68,1580)-310
         var y := fposmod(103*j+sin(t*.24+j)*16-shift.y*.57,710)-85
         if x < -322 or x > 1282 or y < -70 or y > 610:continue
-        draw_texture_rect(MIST,Rect2(x-322,y-70,644,140),false,Color(.6,.73,.84,.127+.11*night+.04*wet))
+        draw_texture_rect(MIST,Rect2(x-322,y-70,644,140),false,Color(.6,.73,.84,.09+.08*mist+.11*night+.04*wet))
     for j in [8,15,21][quality]:
         var p := Vector2(fposmod(179*j+t*12+sin(j+t*1.14)*16-shift.x,997),fposmod(59*j+t*19-shift.y,555))
         var a := .31+.22*sin(t+j)

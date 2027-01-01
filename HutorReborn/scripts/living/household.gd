@@ -104,6 +104,9 @@ static func apply(c:Node,id:String) -> void:
             if not TIMES.has(id):return
             if objects.get(id,0)>t:c.ui.notice("Ещё рано. Вернитесь через %d мин." % (objects[id]-t));return
             if id in ["campfire","stove"] and not s.take("twigs"):c.ui.notice("Нужна связка хвороста.");return
+            var audio=c.get_node("/root/AmbientDirector")
+            if audio._audio_allowed():
+                audio.mixer.play_detail("water" if id in ["water","barrel"] else "wood",c.travel.active_world.player.global_position,"outdoor" if c.travel.active_id==&"" else "interior")
             objects[id]=t+TIMES[id]+90
             var hp:int=s.health
             s.health=mini(s.max_health,hp+RECOVERY[id])

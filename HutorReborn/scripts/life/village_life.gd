@@ -41,6 +41,8 @@ func _ready() -> void:
         for definition in definitions:gateways[StringName(definition.virtual_destination)]=definition
         gateway=definitions[0]
     clock.minute_changed.connect(_tick)
+    # A block can change during the second half of a door fade.
+    travel.transition_finished.connect(func(_id,_exit):_tick(clock.absolute_minutes))
     clock.speed_changed.connect(_speed_changed)
     clock.sought.connect(_scrub)
     get_node("/root/DialogueManager").dialogue_finished.connect(func(_id: String,_reason: String):_tick.call_deferred(clock.absolute_minutes))
@@ -159,7 +161,7 @@ func _block_index(profile: Dictionary) -> int:
         if b.start>t:continue
         if not b.has("days"):
             index=i
-        elif day in b.days and t<b.end:
+        elif float(day) in b.days and t<b.end:
             var chapter=get_node_or_null("/root/ChapterI")
             if chapter and chapter.active and WORLD_RULES.condition(chapter.state,b.condition,int(clock.absolute_minutes)):
                 return i
@@ -530,6 +532,7 @@ func _speed_changed(_value: float) -> void:
 func _scrub() -> void:
     if not initialized:return
     for record:HutorDailyResidentState in states.values():
+        if record.actor.has_meta("chapter_reserved"):continue
         if _active(record) and record.actor.state==HutorResident.State.TALKING:continue
         _park(record);_choose(record);record.block=_requested(record);record.block_stamp=_block_start(record.block)
         record.scene=record.desired_scene;_set_virtual_phase(record,true)
