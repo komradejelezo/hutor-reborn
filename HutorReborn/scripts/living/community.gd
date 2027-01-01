@@ -92,9 +92,9 @@ static func offer(s:RefCounted,id:String,t:int) -> Array:
     var w=s.living
     var choices=[]
     var known=w.known.get(id,{})
-    for key in ["diary_found","house_open","wolves_fight","wolves_bait","wolves_bypass","axe_keep"]:
+    for key in ["diary_found","house_open","camp_done","wolves_fight","wolves_bait","wolves_bypass","axe_keep"]:
         if w.facts.has(key) and not known.has(key):
-            choices.append(["tell:"+id+":"+key,"Рассказать о случившемся.","Вот как… "+news[key][1]+" Надо будет сказать своим."])
+            choices.append(["tell:"+id+":"+key,"Рассказать · "+news[key][1],"Вот как… "+news[key][1]+" Надо будет сказать своим."])
             break
     if id=="herbalist_brother" and attitude(s,id)>0 and w.requests.get("repair",0)>t and w.objects.get("mended",-1)<w.events.get("break",0) and s.count("scrap")>0:
         choices.append(["repair_order:"+id,"Отдать лом на скобу за три монеты.","С таким железом до зимы хватит."])

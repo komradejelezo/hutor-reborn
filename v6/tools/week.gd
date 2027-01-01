@@ -87,6 +87,7 @@ func run():
                 s.delay=0
             else:
                 s.delay+=1
+                if s.delay in [90,175]:print("DELAY ",id," ",clock.absolute_minutes," ",r.scene," ",r.mode," ",r.desired_scene," ",r.position," ",r.pending_entry," ",a.position)
                 s.max_delay=maxi(s.delay,s.max_delay)
             s.tasks[r.activity]=1
             if a.is_inside_tree():s.physical+=1

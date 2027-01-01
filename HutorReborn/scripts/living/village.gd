@@ -3,6 +3,7 @@ extends Node
 const C=preload("res://scripts/living/community.gd")
 static var events:=C.read("events")
 static var visits:=C.read("visits")
+static var help:=C.read("cooperation")
 static var talk:=C.read("talk")
 var c:Node
 var previous:=-1
@@ -27,6 +28,8 @@ static func condition(s:RefCounted,key:String,t:int) -> bool:
     match key:
         "rain":return weather(t,s.living.seed).wet>.17
         "wolves":return s.living.known.get("herbalist_brother",{}).keys().any(func(k):return k.begins_with("wolves_"))
+        "camp_done":return s.living.known.get("elder",{}).has("camp_done")
+        "wolves_clear":return s.has("wolves_clear") and s.living.known.get("elder",{}).keys().any(func(k):return k.begins_with("wolves_"))
         "wolves_near":return not s.has("wolves_clear")
         "","once":return true
         _:return s.has(key)
@@ -132,6 +135,7 @@ func meet(t:int) -> void:
                     second=swap
             if heard!="":handoffs+=1
             w.pairs[pair]=t
+            var work:String=cooperate(pair,a,b,t)
             conversations+=1
             history.append([t,pair,String(a.scene),heard])
             if history.size()>128:history.pop_front()
@@ -143,6 +147,8 @@ func meet(t:int) -> void:
             var index:int=w.pairs.get("next_"+kind,0)%lines.size()
             var words=lines[index]
             if heard!="":words=[C.news[heard][1],"Вот оно как… Буду знать."]
+            elif work!="":
+                words=["Вдвоём до темноты управимся.","Спасибо. "+work]
             elif kind=="elder|innkeeper" and w.requests.get("argument",0)>t:
                 words=["Кто распорядился поднять цену на крупу?","Сперва отмерь, что осталось в мешке."]
             else:w.pairs["next_"+kind]=index+1
@@ -152,3 +158,16 @@ func meet(t:int) -> void:
             a.actor.face_point(pb)
             b.actor.face_point(pa)
             announce(first.original.display_name+"  ·  "+words[0]+"\n"+second.original.display_name+"  ·  "+words[1])
+
+func cooperate(pair:String,a:RefCounted,b:RefCounted,t:int) -> String:
+    if not help.has(pair):return ""
+    var job=help[pair]
+    if String(a.scene) not in [job[0],job[1]]:return ""
+    if a.activity!=&"lend_hand" and b.activity!=&"lend_hand" and a.scene!=&"logging":return ""
+    var stamp="help_"+pair
+    var objects=c.state.living.objects
+    if objects.get(stamp,-1440)>=t-t%1440:return ""
+    var row=c.EXCHANGE.new(c).ledger(job[2])
+    row.stock[job[3]]=row.stock.get(job[3],0)+1
+    objects[stamp]=t
+    return job[4]

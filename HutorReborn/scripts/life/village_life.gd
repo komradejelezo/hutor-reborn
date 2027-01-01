@@ -331,8 +331,18 @@ func _materialize(record: HutorDailyResidentState) -> void:
     var population:Node2D=world.get_node("Actors/Residents")
     var position:Vector2=record.position if record.mode in [&"boundary_in",&"boundary_out"] else _safe(record,record.position)
     if not _entry_clear(record,world,population,position):
+        # Hans may remain at the exact spawn throughout the visit. Keep the
+        # arrival inside the doorway and use a free lane on the same side.
         record.pending_entry=true
-        return
+        if record.scene==&"village" or position.distance_to(_point(record.scene,"Entry"))>16:return
+        for offset in [Vector2(-18,0),Vector2(18,0),Vector2(0,-18),Vector2(-18,-18),Vector2(18,-18)]:
+            var candidate:=_safe(record,position+offset)
+            if candidate.distance_to(position)>26 or not _entry_clear(record,world,population,candidate):continue
+            position=candidate
+            record.position=position
+            record.pending_entry=false
+            break
+        if record.pending_entry:return
     record.pending_entry=false
     if record.mode in [&"boundary_in",&"boundary_out"]:
         # A first appearance after virtual work still owns the source resource.

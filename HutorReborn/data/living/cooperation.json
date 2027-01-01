@@ -1,0 +1,6 @@
+{
+ "herbalist|innkeeper_wife":["herbalist","inn","herbalist","balm","Хозяйка помогла травнице разлить мазь."],
+ "innkeeper_wife|woodcutter_wife":["inn","inn","innkeeper","ration","Женщины завернули ещё один ужин в дорогу."],
+ "herbalist_brother|woodcutter":["logging","logging","woodcutter","twigs","Лесорубы связали обрезки в охапку."],
+ "elder|innkeeper":["inn","inn","innkeeper","grain","Нашлась ещё мера зерна в кладовой."]
+}
