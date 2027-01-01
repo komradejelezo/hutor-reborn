@@ -81,7 +81,7 @@ func journal(category:String="Основные") -> void:
     text(list,"Последние записи:\n"+"\n".join(s.journal.slice(maxi(0,s.journal.size()-5))))
     footer(box)
 func inventory() -> void:
-    var box:=shell("Дорожная сумка · "+str(c.state.money)+" монет · "+str(c.state.health)+" / 108 HP")
+    var box:=shell("Дорожная сумка · "+str(c.state.money)+" монет · "+str(c.state.health)+" / "+str(c.state.max_health)+" HP")
     var list:=scroll(box)
     if c.state.items.is_empty():text(list,"В сумке пока нет находок. Улики остаются также в журнале.")
     for id in c.state.items:
@@ -93,7 +93,7 @@ func inventory() -> void:
 func inspect(id:String) -> void:
     close();var item:Array=CONTENT.ITEMS[id];var options:Array=[]
     if id=="axe" and not c.state.decisions.has("axe"):options.append(["axe_keep","Сохранить находку у себя.","Топор останется у Ганса. Его можно описать травнице, даже не показывая старосте."])
-    if id=="tincture" and c.state.health<108:options.append(["tincture","Выпить настойку.","Горечь обжигает язык. Сил становится больше."])
+    if id=="tincture" and c.state.health<c.state.max_health:options.append(["tincture","Выпить настойку.","Горечь обжигает язык. Сил становится больше."])
     if id=="poison":options.append(["discard_poison","Выбросить опасное растение.","Нужные кусты всё ещё на опушке."])
     c.talk(item[0],item[2],options)
 func footer(box:VBoxContainer) -> void:

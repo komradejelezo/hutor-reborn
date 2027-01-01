@@ -2,7 +2,12 @@ extends "res://scripts/combat/combat_arena.gd"
 ## Adapter only: shared battle rules and the original six-scenario arena are unchanged.
 var story_ready:=false
 func _ready() -> void:
-    super._ready();story_ready=true;_clear_modal();_start_scenario("ambush")
+    super._ready();story_ready=true;_clear_modal()
+    # Local catalog only. Apply before constructing units and rolling initiative.
+    var stats:Dictionary=get_node("/root/ChapterI").state.stats().total
+    catalog.data.units.hans.merge(stats,true)
+    _start_scenario("ambush")
+    STYLE.label(self,"Ганс    Урон  %d     Броня  %d     Точность  %d%%" % [stats.damage,stats.armor,stats.accuracy],Vector2(605,19),Vector2(350,26),13)
     var c:Node=get_node("/root/ChapterI");battle.units.hans.hp=c.state.health;battle.potions=c.state.count("tincture")
     _render()
     for b in find_children("*","Button",true,false):

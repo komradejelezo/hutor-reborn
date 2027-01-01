@@ -1,0 +1,53 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS: supported slots
+PASS: copy
+PASS: dishes
+PASS: axe
+PASS: root
+PASS: cloth
+PASS: handle
+PASS: diary
+PASS: tincture
+PASS: valerian
+PASS: thyme
+PASS: poison
+PASS: toy
+PASS: wheel
+PASS: fixed_toy
+PASS: logs
+PASS: mug
+PASS: dry
+PASS: bait
+PASS: key
+PASS: no automatic bonus
+PASS: unknown or absent
+PASS: Miron clue stays in bag
+PASS: story transfer
+PASS: road_knife
+PASS: preview matches road_knife
+PASS: reserved road_knife
+PASS: remove road_knife
+PASS: missing road_knife
+PASS: awl
+PASS: preview matches awl
+PASS: reserved awl
+PASS: remove awl
+PASS: missing awl
+PASS: quilted_coat
+PASS: preview matches quilted_coat
+PASS: reserved quilted_coat
+PASS: remove quilted_coat
+PASS: missing quilted_coat
+PASS: traveller_cloak
+PASS: preview matches traveller_cloak
+PASS: reserved traveller_cloak
+PASS: remove traveller_cloak
+PASS: missing traveller_cloak
+PASS: no stacking after 400 changes
+PASS: temporary effects isolated
+PASS: restore
+PASS: exact round trip
+PASS: spare in stack
+PASS: negative spend
+RESULT: 50 equipment checks passed, 0 failed

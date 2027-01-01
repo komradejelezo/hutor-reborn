@@ -215,7 +215,7 @@ func apply(a:String) -> void:
                 state.mark("night","Ночью из леса донеслись три удара топора. Дровосек может знать, кто работает в темноте.")
             var morning:float=floor(life.clock.absolute_minutes/1440)*1440+420
             if morning<=life.clock.absolute_minutes:morning+=1440
-            life.clock.seek(morning);state.health=108;busy=false
+            life.clock.seek(morning);state.health=state.max_health;busy=false
         "wait_evening","wait_night":
             var target:=1050 if a=="wait_evening" else 1335
             var day:float=floor(life.clock.absolute_minutes/1440)*1440
@@ -305,7 +305,7 @@ func finish_encounter(result:String,hp:int,potions:int) -> void:
     if result=="victory":state.mark("wolves_clear","Волки прогнаны в бою.");state.choose("wolves","fight")
     state.health=maxi(1,hp);state.items.erase("tincture")
     if potions>0:state.give("tincture",potions)
-    if result=="defeat":state.health=54;state.money=maxi(0,state.money-2);ui.notice("Ганс очнулся у края тропы: потеряны две монеты. Есть обход на западе.")
+    if result=="defeat":state.health=state.max_health >> 1;state.money=maxi(0,state.money-2);ui.notice("Ганс очнулся у края тропы: потеряны две монеты. Есть обход на западе.")
     _battle_world.player.position=Vector2(590,970) if result!="victory" else Vector2(600,580)
     _battle_world.player.controls_locked=false;_battle_world.player.get_node("Camera2D").reset_smoothing();busy=false;state.changed.emit()
 func _input(event:InputEvent) -> void:

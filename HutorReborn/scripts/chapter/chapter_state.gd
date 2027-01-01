@@ -2,12 +2,16 @@ extends RefCounted
 ## Serializable chapter rules. No nodes, scene travel, UI or persistent side effects.
 signal changed
 var flags:Dictionary={}
-var items:Dictionary={}
+const CATALOG = preload("res://scripts/rpg/item_catalog.gd")
+const STATS = preload("res://scripts/rpg/hans_stats.gd")
+var items:Dictionary = CATALOG.starter()
+var equipment:Dictionary = {}
 var clues:Dictionary={}
 var trust:Dictionary={}
 var decisions:Dictionary={}
 var money:=6
-var health:=108
+var max_health:int = STATS.base().health
+var health:int = max_health
 var journal:Array=[]
 const QUESTS=[
     ["lodging","Ночлег для чужака","Найти ночлег в трактире и пережить первую ночь.","Доберитесь до трактира. Дровосек может подсказать дорогу.","night"],
@@ -31,10 +35,38 @@ func mark(key:String,text:String="") -> bool:
 func clue(id:String,text:String) -> void:
     if clues.has(id):return
     clues[id]=text;journal.append(text);changed.emit()
+func item(id:String) -> Dictionary:
+    return CATALOG.describe(id,count(id))
+
+func equip(id:String) -> bool:
+    if count(id)<1 or not CATALOG.GEAR.has(id):return false
+    var slot:String = CATALOG.GEAR[id].slot
+    if not CATALOG.ACTIVE.has(slot) or equipment.get(slot)==id:return false
+    equipment[slot] = id
+    changed.emit()
+    return true
+
+func unequip(slot:String) -> bool:
+    if not equipment.erase(slot):return false
+    changed.emit()
+    return true
+
+func stats() -> Dictionary:
+    return STATS.calculate(equipment)
+
+func preview(id:String) -> Dictionary:
+    if count(id)<1 or not CATALOG.GEAR.has(id):return {}
+    var next := equipment.duplicate()
+    var slot:String = CATALOG.GEAR[id].slot
+    if next.get(slot)==id:next.erase(slot)
+    else:next[slot]=id
+    return STATS.calculate(next)
+
 func give(id:String,n:int=1) -> void:
+    if n<=0 or CATALOG.describe(id,n).is_empty():return
     items[id]=count(id)+n;changed.emit()
 func take(id:String,n:int=1) -> bool:
-    if count(id)<n:return false
+    if n<=0 or count(id)-int(equipment.values().has(id))<n:return false
     items[id]=count(id)-n
     if items[id]==0:items.erase(id)
     changed.emit();return true
@@ -57,14 +89,17 @@ func reward(key:String,id:String="",n:int=1,npc:String="") -> bool:
     if npc!="":relate(npc,1)
     return true
 func pack() -> Dictionary:
-    return {"flags":flags.duplicate(true),"items":items.duplicate(true),"clues":clues.duplicate(true),"trust":trust.duplicate(true),"decisions":decisions.duplicate(true),"money":money,"health":health,"journal":journal.duplicate()}
+    return {"equipment":equipment.duplicate(),"flags":flags.duplicate(true),"items":items.duplicate(true),"clues":clues.duplicate(true),"trust":trust.duplicate(true),"decisions":decisions.duplicate(true),"money":money,"health":health,"journal":journal.duplicate()}
 func unpack(value:Dictionary) -> bool:
     if not value.has_all(["flags","items","clues","trust","decisions","money","health","journal"]):return false
     for k in ["flags","items","clues","trust","decisions"]:
         if not value[k] is Dictionary:return false
-    if not value.journal is Array or int(value.money)<0 or int(value.health)<1 or int(value.health)>108:return false
+    if not value.journal is Array or int(value.money)<0 or int(value.health)<1 or int(value.health)>max_health:return false
     for id in value.items:
         if not value.items[id] is int or value.items[id]<1:return false
+    var worn:Variant=value.get("equipment",{})
+    if not worn is Dictionary or not CATALOG.valid_loadout(value.items,worn):return false
+    equipment=worn.duplicate()
     flags=value.flags.duplicate(true);items=value.items.duplicate(true);clues=value.clues.duplicate(true)
     trust=value.trust.duplicate(true);decisions=value.decisions.duplicate(true)
     money=int(value.money);health=int(value.health);journal=value.journal.duplicate();_reconcile();changed.emit();return true

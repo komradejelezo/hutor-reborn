@@ -107,7 +107,7 @@ static func apply(s:RefCounted,a:String) -> Dictionary:
                 if s.count("key")==0:return {"ok":false}
                 if s.reward("diary_found","diary"):s.clue("diary","«Мы думали, что оно живёт в лесу. Но лес лишь держит его снаружи».")
             "tincture":
-                if s.health>=108 or not s.take("tincture"):return {"ok":false}
-                s.health=mini(108,s.health+30)
+                if s.health>=s.max_health or not s.take("tincture"):return {"ok":false}
+                s.health=mini(s.max_health,s.health+30)
             _:s.mark(a)
     s._reconcile();s.changed.emit();return result
