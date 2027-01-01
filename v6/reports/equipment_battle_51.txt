@@ -1,0 +1,23 @@
+PASS: base live unit
+PASS: base chapter is locked
+METRICS: base { "dealt": 30, "taken": 18, "accuracy": 90, "initiative": 12 }
+PASS: base return without inventory changes
+PASS: knife+coat live unit
+PASS: knife+coat chapter is locked
+METRICS: knife+coat { "dealt": 32, "taken": 16, "accuracy": 90, "initiative": 12 }
+PASS: knife+coat return without inventory changes
+PASS: knife deals more damage
+PASS: jacket reduces damage
+PASS: awl+cloak live unit
+PASS: awl+cloak chapter is locked
+METRICS: awl+cloak { "dealt": 30, "taken": 18, "accuracy": 93, "initiative": 13 }
+PASS: awl+cloak return without inventory changes
+PASS: replacement affects both new stats
+PASS: old bonuses absent
+PASS: empty live unit
+PASS: empty chapter is locked
+METRICS: empty { "dealt": 30, "taken": 18, "accuracy": 90, "initiative": 12 }
+PASS: empty return without inventory changes
+PASS: return to same rolls and stats
+PASS: standalone arena unaffected
+RESULT: 18 battle equipment checks passed, 0 failed

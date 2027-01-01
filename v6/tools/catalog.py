@@ -9,6 +9,67 @@ def days(b):return 'ежедневно' if len(b['days'])==7 else ', '.join(str(
 who=dict(elder='Староста',old_man='Старик с трубкой',herbalist='Травница',herbalist_brother='Брат травницы',woodcutter='Дровосек',woodcutter_son='Сын дровосека',woodcutter_wife='Жена дровосека',innkeeper='Трактирщик',innkeeper_wife='Хозяйка трактира')
 places=dict(elder='Дом старосты',old_man='Дом старика',herbalist='Дом травницы',woodcutter='Дом дровосека',inn='Трактир',village='Деревня',logging='Вырубка',storehouse='Склад')
 req={'':'по календарю','once':'один раз','wolves_near':'волки на тропе','wolves_clear':'староста знает о решении','rain':'дождь','camp_done':'староста знает о вырубке','wolves':'брат слышал весть о волках'}
+labels={
+  "arrange_dishes": "расставляет посуду",
+  "brew": "варит отвар",
+  "carry_wood": "носит дрова",
+  "check_hearth": "проверяет огонь",
+  "check_supplies": "считает запасы",
+  "chop": "рубит лес",
+  "clean": "убирает",
+  "clean_tables": "убирает со столов",
+  "common_store": "проверяет склад",
+  "cook": "готовит еду",
+  "cut_food": "режет продукты",
+  "dry_plants": "сушит сбор",
+  "family_meal": "семейный ужин",
+  "garden_work": "работает в огороде",
+  "gather": "собирает травы",
+  "home_play": "играет дома",
+  "home_rest": "отдыхает",
+  "household": "хлопочет по дому",
+  "inspect_plants": "осматривает растения",
+  "inspect_square": "обходит площадь",
+  "inspect_well": "проверяет колодец",
+  "kitchen": "работает на кухне",
+  "kneel_toy": "играет на земле",
+  "look_at_hans": "смотрит на Ганса",
+  "meet_worker": "встречает напарника",
+  "near_mother": "рядом с матерью",
+  "pause_counter": "отдыхает за стойкой",
+  "pause_kitchen": "делает перерыв",
+  "play_stick": "играет с палкой",
+  "polish_dishes": "натирает посуду",
+  "ponder": "размышляет",
+  "prepare_inn": "открывает трактир",
+  "prepare_work": "готовится к работе",
+  "read_documents": "читает бумаги",
+  "read_old_papers": "разбирает старые записи",
+  "rest_after_work": "отдыхает с работы",
+  "rest_by_hearth": "греется у огня",
+  "rest_night": "ночной отдых",
+  "return_yard": "возвращается во двор",
+  "run_path": "бежит по тропе",
+  "run_to_tree": "бежит к дереву",
+  "run_yard": "бегает во дворе",
+  "serve": "накрывает на стол",
+  "serve_food": "подаёт еду",
+  "sit_and_smoke": "курит трубку",
+  "slow_walk": "прогуливается",
+  "sort_herbs": "сортирует травы",
+  "sweep_floor": "подметает пол",
+  "sweep_yard": "подметает двор",
+  "take_tool": "берёт инструмент",
+  "take_tray": "берёт поднос",
+  "visit_mother": "идёт к матери",
+  "visit_tables": "обходит столы",
+  "watch_child": "следит за сыном",
+  "watch_hans": "наблюдает за Гансом",
+  "watch_village": "наблюдает за двором",
+  "wipe_mug": "протирает кружку",
+  "work_break": "обеденный перерыв",
+  "write_journal": "ведёт записи"
+}
 visits=read('living/visits')
 notes=['''# Расписание Кривой Сосны
 
@@ -18,7 +79,7 @@ notes=['''# Расписание Кривой Сосны
 |---|---|'''.rstrip().replace('| \n','|\n')]
 for id,name in who.items():
  blocks=read('life/residents/'+id)['blocks']
- notes.append('| '+name+' | '+'<br>'.join(hm(b['start'])+' · '+places[b['scene']]+' · '+', '.join(dict.fromkeys(a['id'] for a in b['activities'])) for b in blocks)+' |')
+ notes.append('| '+name+' | '+'<br>'.join(hm(b['start'])+' · '+places[b['scene']]+' · '+', '.join(dict.fromkeys(labels.get(a['id'],a['id']) for a in b['activities'])) for b in blocks)+' |')
 notes.append('''
 ## Визиты и перерывы
 

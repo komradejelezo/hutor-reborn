@@ -1,0 +1,54 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS secret absent at base perception
+PASS cancel armed craft
+PASS six immediate presses commit exactly once
+PASS craft save restore
+PASS resident available Innkeeper
+PASS open evening innkeeper
+PASS pay conservation innkeeper
+PASS duration innkeeper
+PASS resident available Innkeeper
+PASS daily cap innkeeper
+PASS resident available Innkeeper
+PASS sleep innkeeper
+PASS resident available Innkeeper
+PASS new day innkeeper
+PASS resident available Herbalist
+PASS open evening herbalist
+PASS no free work herbalist
+PASS pay conservation herbalist
+PASS duration herbalist
+PASS materials herbalist
+PASS resident available Herbalist
+PASS daily cap herbalist
+PASS resident available Herbalist
+PASS sleep herbalist
+PASS resident available Herbalist
+PASS new day herbalist
+PASS resident available HerbalistBrother
+PASS open evening herbalist_brother
+PASS no free work herbalist_brother
+PASS pay conservation herbalist_brother
+PASS duration herbalist_brother
+PASS materials herbalist_brother
+PASS resident available HerbalistBrother
+PASS daily cap herbalist_brother
+PASS resident available HerbalistBrother
+PASS sleep herbalist_brother
+PASS resident available HerbalistBrother
+PASS new day herbalist_brother
+PASS resident available Woodcutter
+PASS open evening woodcutter
+PASS no free work woodcutter
+PASS pay conservation woodcutter
+PASS duration woodcutter
+PASS materials woodcutter
+PASS resident available Woodcutter
+PASS daily cap woodcutter
+PASS resident available Woodcutter
+PASS sleep woodcutter
+PASS resident available Woodcutter
+PASS new day woodcutter
+PASS work and crafting cannot farm progression
+ORDERS 51 checks 0 failed
