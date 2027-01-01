@@ -1,0 +1,14 @@
+PASS menu imports V4.1
+PASS C opens paused character
+PASS mouse equip
+PASS I opens bag
+PASS bag passes selected ID
+PASS keyboard equip
+PASS replace from comparison
+PASS Esc restores game
+PASS new manual slot
+PASS unequip
+PASS F9 restores both slots and clue
+PASS V4.1 untouched
+PACK 12 checks 0 failed
+XR: Clearing primary interface

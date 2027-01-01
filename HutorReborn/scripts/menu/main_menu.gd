@@ -44,9 +44,11 @@ func _import(slot:String,version:int,target:String) -> void:
             error_label.text="Импорт отменён. Проверьте версию, целостность файла и место на диске."
             return
     opening=true
-    if not await chapter.load_game(false,target):
-        opening=false
-        error_label.text="Не удалось загрузить копию. Исходное сохранение не изменено."
+    chapter.load_imported(target, _import_failed)
+
+func _import_failed() -> void:
+    opening=false
+    error_label.text="Не удалось загрузить копию. Исходное сохранение не изменено."
 
 func open_scene(path:String) -> void:
     if opening:return

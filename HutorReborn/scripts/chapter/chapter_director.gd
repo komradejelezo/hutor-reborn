@@ -276,6 +276,11 @@ func release_all() -> void:
 func save_game(slot:String="manual") -> bool:
     if busy or not active or dialogue.is_active() or travel.busy:return false
     var ok:bool=SAVE.write(self,slot)==OK;ui.notice("Игра сохранена." if ok else "Не удалось сохранить игру.");return ok
+# A successful load frees the menu. Keep the coroutine on this autoload.
+func load_imported(slot:String, on_failure:Callable) -> void:
+    if not await load_game(false,slot) and on_failure.is_valid():
+        on_failure.call()
+
 func load_game(test:bool=false,slot:String="manual") -> bool:
     if busy:return false
     var value:Dictionary=SAVE.read(test,slot)

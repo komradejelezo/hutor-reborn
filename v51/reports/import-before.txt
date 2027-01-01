@@ -1,0 +1,5 @@
+PACK 12 checks 0 failed
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+Leaked instance: GDScriptFunctionState:9223372349951192650 - Reference count: 1
+Hint: Leaked instances typically happen when nodes are removed from the scene tree (with `remove_child()`) but not freed (with `free()` or `queue_free()`).
+Orphan StringName: load_game (static: 0, total: 1)
