@@ -134,6 +134,7 @@ static func _decode(file_path:String,version:int) -> Dictionary:
     for resource in registry.residents:
         var profile:Dictionary=JSON.parse_string(FileAccess.get_file_as_string(resource))
         var row:Variant=value.people.get(profile.id)
+        profile.blocks.append_array(preload("res://scripts/living/village.gd").visits.get(profile.id,[]))
         if not _resident_valid(row,profile.blocks):return {}
     return value
 

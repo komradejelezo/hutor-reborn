@@ -6,6 +6,7 @@ const CONTENT=preload("res://scripts/chapter/chapter_content.gd")
 const ACTIONS=preload("res://scripts/chapter/chapter_actions.gd")
 const SAVE=preload("res://scripts/chapter/chapter_save.gd")
 const WORLD=preload("res://scripts/chapter/chapter_world.gd")
+var village=preload("res://scripts/living/village.gd").new()
 var state:RefCounted=STATE.new()
 var active:=false
 var test_mode:=false
@@ -28,6 +29,8 @@ func _ready() -> void:
     process_mode=Node.PROCESS_MODE_ALWAYS
     life=get_node("/root/VillageLife");travel=get_node("/root/InteriorTravel");dialogue=get_node("/root/DialogueManager")
     ui=preload("res://scripts/chapter/chapter_journal.gd").new();ui.name="ChapterJournal";add_child(ui)
+    add_child(village)
+    village.setup(self)
     dialogue.choice_selected.connect(_choice);dialogue.dialogue_finished.connect(_finished)
     travel.transition_finished.connect(_transition_finished)
     travel.transition_started.connect(func(_id:StringName,_exiting:bool):release_all())
@@ -46,12 +49,14 @@ func _attach(world:Node2D) -> void:
     _register_locations()
     var additions:=WORLD.new();additions.name="ChapterWorld";world.add_child(additions)
 func _transition_finished(id:StringName,exiting:bool) -> void:
+    village.ttl=0
     if not active:return
     _attach(travel.active_world)
     if id==&"abandoned" and not exiting and state.decisions.get("approach")=="herbalist":
         reserve("herbalist",travel.active_world.get_node("Actors/Residents"),travel.active_world.player.position+Vector2(-30,-35))
         if state.mark("herbalist_involved","Травница вошла в запертый дом. Староста узнает о её участии."):state.relate("elder",-1)
 func reset_session() -> void:
+    village.reset(-1)
     ui.close();release_all()
     if dialogue.is_active():dialogue._context_exiting()
     life._release_session();life.switching=false
@@ -85,6 +90,7 @@ func start_new(test:bool=false,index:int=0) -> void:
         state.choose("approach","alone");state.mark("house_open");state.mark("diary_found");state.give("diary")
         life.clock.seek(22*60+30);travel.active_world.player.position=Vector2(560,952)
     state.COMMUNITY.observe(state,int(life.clock.absolute_minutes))
+    village.reset(int(life.clock.absolute_minutes))
     busy=false;ui.notice("Глава I — Тени Кривой Сосны"+(" · тестовый прогресс" if test else ""))
 func _gained(amount:int,level_up:bool) -> void:
     var note:="Опыт +%d" % amount
@@ -318,6 +324,7 @@ func load_game(test:bool=false,slot:String="manual") -> bool:
     for id in value.people:
         if not life._profiles.has(StringName(id)):return false
     await start_new(test,0)
+    village.reset(int(value.minute))
     busy=true;release_all();life.clock.running=false;life.clock.seek(value.minute);life.before_scene_change()
     state.unpack(value.chapter)
     for id in value.people:

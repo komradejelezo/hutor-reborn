@@ -1,0 +1,724 @@
+{
+  "elder": [
+    {
+      "start": 1085,
+      "end": 1215,
+      "days": [
+        0,
+        3,
+        6
+      ],
+      "scene": "inn",
+      "label": "Сверить долги и послушать вести",
+      "condition": "",
+      "activities": [
+        {
+          "id": "share_meal",
+          "point": [
+            432,
+            328
+          ],
+          "minutes": 17,
+          "clip": "",
+          "facing": "right",
+          "partner": "innkeeper"
+        },
+        {
+          "id": "lend_hand",
+          "point": [
+            400,
+            376
+          ],
+          "minutes": 11,
+          "clip": "",
+          "facing": "left",
+          "partner": "innkeeper"
+        }
+      ]
+    },
+    {
+      "start": 780,
+      "end": 965,
+      "days": [
+        1,
+        5
+      ],
+      "scene": "storehouse",
+      "label": "Проверить запасы после вырубки",
+      "condition": "camp_done",
+      "activities": [
+        {
+          "id": "visit_neighbor",
+          "point": [
+            480,
+            376
+          ],
+          "minutes": 17,
+          "clip": "",
+          "facing": "right",
+          "partner": ""
+        },
+        {
+          "id": "lend_hand",
+          "point": [
+            536,
+            344
+          ],
+          "minutes": 11,
+          "clip": "",
+          "facing": "left",
+          "partner": ""
+        }
+      ]
+    },
+    {
+      "start": 398,
+      "end": 425,
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "scene": "elder",
+      "label": "Утренний хлеб перед работой",
+      "condition": "",
+      "activities": [
+        {
+          "id": "breakfast",
+          "point": [
+            456,
+            344
+          ],
+          "minutes": 17,
+          "clip": "",
+          "facing": "right",
+          "partner": ""
+        },
+        {
+          "id": "wash_cup",
+          "point": [
+            480,
+            368
+          ],
+          "minutes": 11,
+          "clip": "",
+          "facing": "left",
+          "partner": ""
+        }
+      ]
+    }
+  ],
+  "old_man": [
+    {
+      "start": 1085,
+      "end": 1215,
+      "days": [
+        0,
+        3,
+        6
+      ],
+      "scene": "inn",
+      "label": "Вечер у печи со старостой",
+      "condition": "",
+      "activities": [
+        {
+          "id": "share_meal",
+          "point": [
+            472,
+            328
+          ],
+          "minutes": 17,
+          "clip": "",
+          "facing": "right",
+          "partner": "elder"
+        },
+        {
+          "id": "lend_hand",
+          "point": [
+            456,
+            392
+          ],
+          "minutes": 11,
+          "clip": "",
+          "facing": "left",
+          "partner": "elder"
+        }
+      ]
+    },
+    {
+      "start": 765,
+      "end": 945,
+      "days": [
+        1,
+        4
+      ],
+      "scene": "herbalist",
+      "label": "Зайти погреть руки",
+      "condition": "rain",
+      "activities": [
+        {
+          "id": "visit_neighbor",
+          "point": [
+            368,
+            344
+          ],
+          "minutes": 17,
+          "clip": "",
+          "facing": "right",
+          "partner": "herbalist"
+        },
+        {
+          "id": "lend_hand",
+          "point": [
+            408,
+            376
+          ],
+          "minutes": 11,
+          "clip": "",
+          "facing": "left",
+          "partner": "herbalist"
+        }
+      ]
+    },
+    {
+      "start": 398,
+      "end": 425,
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "scene": "old_man",
+      "label": "Утренний хлеб перед работой",
+      "condition": "",
+      "activities": [
+        {
+          "id": "breakfast",
+          "point": [
+            480,
+            360
+          ],
+          "minutes": 17,
+          "clip": "",
+          "facing": "right",
+          "partner": ""
+        },
+        {
+          "id": "wash_cup",
+          "point": [
+            504,
+            384
+          ],
+          "minutes": 11,
+          "clip": "",
+          "facing": "left",
+          "partner": ""
+        }
+      ]
+    }
+  ],
+  "herbalist": [
+    {
+      "start": 730,
+      "end": 843,
+      "days": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "scene": "woodcutter",
+      "label": "Навестить семью, поделиться сбором",
+      "condition": "",
+      "activities": [
+        {
+          "id": "visit_neighbor",
+          "point": [
+            496,
+            344
+          ],
+          "minutes": 17,
+          "clip": "",
+          "facing": "right",
+          "partner": "woodcutter_wife"
+        },
+        {
+          "id": "lend_hand",
+          "point": [
+            552,
+            392
+          ],
+          "minutes": 11,
+          "clip": "",
+          "facing": "left",
+          "partner": "woodcutter_wife"
+        }
+      ]
+    },
+    {
+      "start": 1175,
+      "end": 1295,
+      "days": [
+        1,
+        4
+      ],
+      "scene": "inn",
+      "label": "Принести настой для хозяйки",
+      "condition": "",
+      "activities": [
+        {
+          "id": "share_meal",
+          "point": [
+            592,
+            368
+          ],
+          "minutes": 17,
+          "clip": "",
+          "facing": "right",
+          "partner": "innkeeper_wife"
+        },
+        {
+          "id": "lend_hand",
+          "point": [
+            480,
+            328
+          ],
+          "minutes": 11,
+          "clip": "",
+          "facing": "left",
+          "partner": "innkeeper_wife"
+        }
+      ]
+    },
+    {
+      "start": 398,
+      "end": 425,
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "scene": "herbalist",
+      "label": "Утренний хлеб перед работой",
+      "condition": "",
+      "activities": [
+        {
+          "id": "breakfast",
+          "point": [
+            408,
+            344
+          ],
+          "minutes": 17,
+          "clip": "",
+          "facing": "right",
+          "partner": "herbalist_brother"
+        },
+        {
+          "id": "wash_cup",
+          "point": [
+            432,
+            368
+          ],
+          "minutes": 11,
+          "clip": "",
+          "facing": "left",
+          "partner": "herbalist_brother"
+        }
+      ]
+    }
+  ],
+  "herbalist_brother": [
+    {
+      "start": 1175,
+      "end": 1295,
+      "days": [
+        2,
+        5
+      ],
+      "scene": "inn",
+      "label": "Ужин и разговор о вырубке",
+      "condition": "",
+      "activities": [
+        {
+          "id": "share_meal",
+          "point": [
+            424,
+            328
+          ],
+          "minutes": 17,
+          "clip": "",
+          "facing": "right",
+          "partner": "woodcutter"
+        },
+        {
+          "id": "lend_hand",
+          "point": [
+            312,
+            376
+          ],
+          "minutes": 11,
+          "clip": "",
+          "facing": "left",
+          "partner": "woodcutter"
+        }
+      ]
+    },
+    {
+      "start": 380,
+      "end": 447,
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        0
+      ],
+      "scene": "herbalist",
+      "label": "Собрать припасы в обход волков",
+      "condition": "wolves",
+      "activities": [
+        {
+          "id": "visit_neighbor",
+          "point": [
+            416,
+            344
+          ],
+          "minutes": 17,
+          "clip": "",
+          "facing": "right",
+          "partner": "herbalist"
+        },
+        {
+          "id": "lend_hand",
+          "point": [
+            456,
+            376
+          ],
+          "minutes": 11,
+          "clip": "",
+          "facing": "left",
+          "partner": "herbalist"
+        }
+      ]
+    }
+  ],
+  "woodcutter": [
+    {
+      "start": 1175,
+      "end": 1295,
+      "days": [
+        2,
+        5
+      ],
+      "scene": "inn",
+      "label": "Разделить ужин после рубки",
+      "condition": "",
+      "activities": [
+        {
+          "id": "share_meal",
+          "point": [
+            472,
+            328
+          ],
+          "minutes": 17,
+          "clip": "",
+          "facing": "right",
+          "partner": "herbalist_brother"
+        },
+        {
+          "id": "lend_hand",
+          "point": [
+            312,
+            328
+          ],
+          "minutes": 11,
+          "clip": "",
+          "facing": "left",
+          "partner": "herbalist_brother"
+        }
+      ]
+    }
+  ],
+  "woodcutter_wife": [
+    {
+      "start": 850,
+      "end": 1035,
+      "days": [
+        1,
+        3,
+        5
+      ],
+      "scene": "inn",
+      "label": "Отнести полотно, помочь на кухне",
+      "condition": "",
+      "activities": [
+        {
+          "id": "share_meal",
+          "point": [
+            592,
+            344
+          ],
+          "minutes": 17,
+          "clip": "",
+          "facing": "right",
+          "partner": "innkeeper_wife"
+        },
+        {
+          "id": "lend_hand",
+          "point": [
+            544,
+            376
+          ],
+          "minutes": 11,
+          "clip": "",
+          "facing": "left",
+          "partner": "innkeeper_wife"
+        }
+      ]
+    }
+  ],
+  "woodcutter_son": [
+    {
+      "start": 850,
+      "end": 1035,
+      "days": [
+        1,
+        3,
+        5
+      ],
+      "scene": "inn",
+      "label": "Переждать непогоду с матерью",
+      "condition": "",
+      "activities": [
+        {
+          "id": "share_meal",
+          "point": [
+            536,
+            344
+          ],
+          "minutes": 17,
+          "clip": "",
+          "facing": "right",
+          "partner": "woodcutter_wife"
+        },
+        {
+          "id": "lend_hand",
+          "point": [
+            504,
+            392
+          ],
+          "minutes": 11,
+          "clip": "",
+          "facing": "left",
+          "partner": "woodcutter_wife"
+        }
+      ]
+    },
+    {
+      "start": 780,
+      "end": 910,
+      "days": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "scene": "woodcutter",
+      "label": "Спрятать игрушку от дождя",
+      "condition": "rain",
+      "activities": [
+        {
+          "id": "visit_neighbor",
+          "point": [
+            504,
+            360
+          ],
+          "minutes": 17,
+          "clip": "",
+          "facing": "right",
+          "partner": "woodcutter_wife"
+        },
+        {
+          "id": "lend_hand",
+          "point": [
+            560,
+            392
+          ],
+          "minutes": 11,
+          "clip": "",
+          "facing": "left",
+          "partner": "woodcutter_wife"
+        }
+      ]
+    }
+  ],
+  "innkeeper_wife": [
+    {
+      "start": 695,
+      "end": 820,
+      "days": [
+        1,
+        3,
+        5
+      ],
+      "scene": "herbalist",
+      "label": "Сходить за душистыми травами",
+      "condition": "",
+      "activities": [
+        {
+          "id": "visit_neighbor",
+          "point": [
+            432,
+            328
+          ],
+          "minutes": 17,
+          "clip": "",
+          "facing": "right",
+          "partner": "herbalist"
+        },
+        {
+          "id": "lend_hand",
+          "point": [
+            496,
+            376
+          ],
+          "minutes": 11,
+          "clip": "",
+          "facing": "left",
+          "partner": "herbalist"
+        }
+      ]
+    },
+    {
+      "start": 398,
+      "end": 425,
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "scene": "inn",
+      "label": "Утренний хлеб перед работой",
+      "condition": "",
+      "activities": [
+        {
+          "id": "breakfast",
+          "point": [
+            536,
+            328
+          ],
+          "minutes": 17,
+          "clip": "",
+          "facing": "right",
+          "partner": "innkeeper"
+        },
+        {
+          "id": "wash_cup",
+          "point": [
+            560,
+            352
+          ],
+          "minutes": 11,
+          "clip": "",
+          "facing": "left",
+          "partner": "innkeeper"
+        }
+      ]
+    }
+  ],
+  "innkeeper": [
+    {
+      "start": 450,
+      "end": 565,
+      "days": [
+        2,
+        4
+      ],
+      "scene": "elder",
+      "label": "Сверить записи ночлегов",
+      "condition": "",
+      "activities": [
+        {
+          "id": "visit_neighbor",
+          "point": [
+            424,
+            344
+          ],
+          "minutes": 17,
+          "clip": "",
+          "facing": "right",
+          "partner": "elder"
+        },
+        {
+          "id": "lend_hand",
+          "point": [
+            488,
+            376
+          ],
+          "minutes": 11,
+          "clip": "",
+          "facing": "left",
+          "partner": "elder"
+        }
+      ]
+    },
+    {
+      "start": 398,
+      "end": 425,
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "scene": "inn",
+      "label": "Утренний хлеб перед работой",
+      "condition": "",
+      "activities": [
+        {
+          "id": "breakfast",
+          "point": [
+            488,
+            328
+          ],
+          "minutes": 17,
+          "clip": "",
+          "facing": "right",
+          "partner": "innkeeper_wife"
+        },
+        {
+          "id": "wash_cup",
+          "point": [
+            512,
+            352
+          ],
+          "minutes": 11,
+          "clip": "",
+          "facing": "left",
+          "partner": "innkeeper_wife"
+        }
+      ]
+    }
+  ]
+}

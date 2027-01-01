@@ -1,0 +1,249 @@
+{
+  "purse": {
+    "minute": 1048,
+    "days": [
+      0
+    ],
+    "scene": "inn",
+    "text": "У дальней бочки обронили кошель с синей нитью.",
+    "condition": "once",
+    "stock": {},
+    "request": "purse",
+    "duration": 1440
+  },
+  "cold": {
+    "minute": 1090,
+    "days": [
+      0,
+      3
+    ],
+    "scene": "inn",
+    "text": "Растопка отсырела. Хозяйка ищет сухой хворост.",
+    "condition": "",
+    "stock": {},
+    "request": "fuel",
+    "duration": 180
+  },
+  "owl": {
+    "minute": 1325,
+    "days": [
+      0,
+      2,
+      5
+    ],
+    "scene": "village",
+    "text": "За колодцем ухнул филин. У самых ворот стихли собаки.",
+    "condition": "",
+    "stock": {},
+    "request": "owl",
+    "duration": 50
+  },
+  "break": {
+    "minute": 555,
+    "days": [
+      1,
+      4
+    ],
+    "scene": "logging",
+    "text": "На вырубке лопнула скоба. Вечером понадобится железо.",
+    "condition": "",
+    "stock": {
+      "herbalist_brother": {
+        "iron": -1
+      }
+    },
+    "request": "repair",
+    "duration": 740
+  },
+  "rain_barrel": {
+    "minute": 870,
+    "days": [
+      1,
+      2,
+      5
+    ],
+    "scene": "village",
+    "text": "Дождь наполнил бочку возле склада.",
+    "condition": "rain",
+    "stock": {},
+    "request": "water",
+    "duration": 260
+  },
+  "track": {
+    "minute": 410,
+    "days": [
+      1,
+      4,
+      6
+    ],
+    "scene": "village",
+    "text": "Под околицей заметили волчий след. Мясо прячут в погреб.",
+    "condition": "wolves_near",
+    "stock": {
+      "innkeeper": {
+        "bait": -1
+      }
+    },
+    "request": "tracks",
+    "duration": 350
+  },
+  "harvest": {
+    "minute": 678,
+    "days": [
+      1,
+      3,
+      6
+    ],
+    "scene": "herbalist",
+    "text": "Травница разобрала утренний сбор.",
+    "condition": "",
+    "stock": {
+      "herbalist": {
+        "leaf": 2
+      }
+    },
+    "request": "",
+    "duration": 120
+  },
+  "argument": {
+    "minute": 1160,
+    "days": [
+      0,
+      3,
+      6
+    ],
+    "scene": "inn",
+    "text": "За стойкой спорят о цене крупы. Часть запаса отложили.",
+    "condition": "",
+    "stock": {
+      "innkeeper": {
+        "grain": -1
+      }
+    },
+    "request": "argument",
+    "duration": 55
+  },
+  "linen": {
+    "minute": 920,
+    "days": [
+      1,
+      3,
+      5
+    ],
+    "scene": "inn",
+    "text": "В трактир принесли чистое полотно. Пора сменить повязки.",
+    "condition": "",
+    "stock": {
+      "herbalist": {
+        "linen": 1
+      }
+    },
+    "request": "",
+    "duration": 120
+  },
+  "caravan": {
+    "minute": 1120,
+    "days": [
+      2,
+      5
+    ],
+    "scene": "woodcutter",
+    "text": "С вырубки вернули телегу. На дне остался лом.",
+    "condition": "",
+    "stock": {
+      "herbalist_brother": {
+        "scrap": 2
+      }
+    },
+    "request": "scraps",
+    "duration": 260
+  },
+  "coals": {
+    "minute": 720,
+    "days": [
+      2,
+      5
+    ],
+    "scene": "storehouse",
+    "text": "Перебирают уголь у верстака. Сложите инструмент до конца работы.",
+    "condition": "",
+    "stock": {},
+    "request": "bench",
+    "duration": 32
+  },
+  "mushrooms": {
+    "minute": 975,
+    "days": [
+      2,
+      5
+    ],
+    "scene": "village",
+    "text": "Под мокрой сосной снова полезли опята.",
+    "condition": "rain",
+    "stock": {},
+    "request": "caps",
+    "duration": 120
+  },
+  "pot": {
+    "minute": 620,
+    "days": [
+      0,
+      3,
+      5
+    ],
+    "scene": "inn",
+    "text": "Разбился горшок с похлёбкой. Повариха убирает у печи.",
+    "condition": "",
+    "stock": {
+      "innkeeper": {
+        "stew": -1
+      }
+    },
+    "request": "fire",
+    "duration": 25
+  },
+  "knocks": {
+    "minute": 93,
+    "days": [
+      1,
+      4
+    ],
+    "scene": "village",
+    "text": "От пустого дома донёсся глухой стук. В окне мелькнул огонь.",
+    "condition": "",
+    "stock": {},
+    "request": "knocks",
+    "duration": 60
+  },
+  "night_watch": {
+    "minute": 1220,
+    "days": [
+      1,
+      3,
+      6
+    ],
+    "scene": "village",
+    "text": "Староста велел оставить на ночь огни у дороги.",
+    "condition": "wolves_clear",
+    "stock": {},
+    "request": "watch",
+    "duration": 480
+  },
+  "tea": {
+    "minute": 990,
+    "days": [
+      0,
+      4
+    ],
+    "scene": "herbalist",
+    "text": "На столе травницы остывает отвар. Дайте ему настояться.",
+    "condition": "",
+    "stock": {
+      "herbalist": {
+        "balm": 1
+      }
+    },
+    "request": "herbs",
+    "duration": 25
+  }
+}

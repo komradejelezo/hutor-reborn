@@ -107,7 +107,9 @@ func plan(kind:String,id:String) -> Dictionary:
             p.output=id
             var place=craft.stations[recipe.station]
             p.place=place[0]
-            if recipe.intellect>d.get("intellect",0):p.error="Требуется Интеллект +%d." % int(recipe.intellect)
+            if recipe.station!="camp" and s.living.requests.get(recipe.station,0)>now():
+                p.error="Место занято ещё %d мин." % (s.living.requests[recipe.station]-now())
+            elif recipe.intellect>d.get("intellect",0):p.error="Требуется Интеллект +%d." % int(recipe.intellect)
             elif recipe.station!="camp":
                 var w=c.travel.active_world
                 var prop=w.get_node_or_null("Actors/Props/"+place[2])

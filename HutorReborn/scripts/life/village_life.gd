@@ -2,6 +2,7 @@ extends Node
 signal activity_changed(npc_id: StringName, activity: StringName)
 signal residency_changed(npc_id: StringName, scene_id: StringName)
 ## A scene-independent residency/schedule owner; existing bodies are never cloned.
+const WORLD_RULES=preload("res://scripts/living/village.gd")
 const CLOCK = preload("res://scripts/life/game_clock.gd")
 const RECORD = preload("res://scripts/life/resident_state.gd")
 const PRESENTER = preload("res://scripts/life/activity_presenter.gd")
@@ -34,6 +35,7 @@ func _ready() -> void:
         clock.real_day_seconds=registry.real_day_seconds;clock.absolute_minutes=registry.start_minute
         for path in registry.residents:
             var profile:Dictionary=JSON.parse_string(FileAccess.get_file_as_string(path))
+            profile.blocks.append_array(WORLD_RULES.visits.get(profile.id,[]))
             _profiles[StringName(profile.id)]=profile
         var definitions:Array=JSON.parse_string(FileAccess.get_file_as_string("res://data/life/gateways.json"))
         for definition in definitions:gateways[StringName(definition.virtual_destination)]=definition
@@ -149,9 +151,18 @@ func _safe(record: HutorDailyResidentState, point: Vector2) -> Vector2:
     return grid.get_point_position(cell)
 
 func _block_index(profile: Dictionary) -> int:
-    var index:int=profile.blocks.size()-1
+    var index:=0
+    var t:=clock.minute_of_day()
+    var day:=floori(clock.absolute_minutes/1440)%7
     for i in profile.blocks.size():
-        if profile.blocks[i].start<=clock.minute_of_day():index=i
+        var b=profile.blocks[i]
+        if b.start>t:continue
+        if not b.has("days"):
+            index=i
+        elif day in b.days and t<b.end:
+            var chapter=get_node_or_null("/root/ChapterI")
+            if chapter and chapter.active and WORLD_RULES.condition(chapter.state,b.condition,int(clock.absolute_minutes)):
+                return i
     return index
 
 func _block_start(block: Dictionary) -> float:
