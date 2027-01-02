@@ -343,6 +343,8 @@ func load_game(test:bool=false,slot:String="manual") -> bool:
     if value.location!="":
         _go(StringName(value.location))
         while travel.busy:await get_tree().process_frame
+    elif not state.has("greeted") and not state.has("lodging") and state.stage()==0:
+        reserve("woodcutter",travel.active_world.get_node("Actors/Residents"),Vector2(1410,2410))
     travel.active_world.player.position=travel.active_world.get_node("ChapterWorld").saved_floor_position(value.position);travel.active_world.player.facing=value.facing
     travel.active_world.player.get_node("Camera2D").reset_smoothing();busy=false;life.clock.running=true;state.changed.emit();ui.notice("Сохранение загружено.");return true
 func start_encounter() -> void:
@@ -351,8 +353,15 @@ func start_encounter() -> void:
     _battle_world.player.controls_locked=true;get_tree().root.remove_child(_battle_world)
     var arena:Control=load("res://scenes/chapter/ForestEncounter.tscn").instantiate();get_tree().root.add_child(arena);get_tree().current_scene=arena
 func finish_encounter(result:String,hp:int,potions:int) -> void:
+    if not is_instance_valid(_battle_world):return
+    var arena:Node=get_tree().current_scene
+    if arena.battle.result==result:
+        state.items=arena.battle.bag.duplicate()
+        state.equipment=arena.battle.worn.duplicate()
+        if result=="victory" and not state.has("wolves_clear"):
+            for item in arena.battle.rules.loot:state.give(item,int(arena.battle.rules.loot[item]))
     state.economy.effect=""
-    var arena:Node=get_tree().current_scene;get_tree().root.remove_child(arena);arena.queue_free()
+    get_tree().root.remove_child(arena);arena.queue_free()
     get_tree().root.add_child(_battle_world);get_tree().current_scene=_battle_world;travel.active_world=_battle_world
     life.clock.running=_battle_clock;life.after_scene_change(&"logging_camp")
     if result=="victory":state.mark("wolves_clear","Волки прогнаны в бою.");state.choose("wolves","fight")
@@ -361,7 +370,7 @@ func finish_encounter(result:String,hp:int,potions:int) -> void:
     if result=="defeat":state.health=state.max_health >> 1;state.money=maxi(0,state.money-int(state.ECON.market.defeat));ui.notice("Ганс очнулся у края тропы: потеряны две монеты. Есть обход на западе.")
     _battle_world.player.position=Vector2(590,970) if result!="victory" else Vector2(600,580)
     state.COMMUNITY.observe(state,int(life.clock.absolute_minutes))
-    _battle_world.player.controls_locked=false;_battle_world.player.get_node("Camera2D").reset_smoothing();busy=false;state.changed.emit()
+    _battle_world.player.controls_locked=false;_battle_world.player.get_node("Camera2D").reset_smoothing();_battle_world=null;busy=false;state.changed.emit()
 func _input(event:InputEvent) -> void:
     if not active or not event is InputEventKey or not event.pressed or event.echo:return
     var key:int=event.physical_keycode if event.physical_keycode else event.keycode

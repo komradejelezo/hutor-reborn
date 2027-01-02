@@ -1,0 +1,79 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS V5.4 original
+PASS migration
+PASS backup
+PASS load converted V5.4
+PASS retained economy
+PASS retained flags
+PASS retained items
+PASS retained development
+PASS retained equipment
+PASS retained decisions
+PASS retained money
+PASS retained trust
+PASS source unchanged
+PASS profile elder
+PASS profile innkeeper
+PASS profile innkeeper_wife
+PASS profile woodcutter
+PASS profile woodcutter_wife
+PASS profile woodcutter_son
+PASS profile herbalist
+PASS profile herbalist_brother
+PASS profile old_man
+PASS lie remembered
+PASS exclusive choice
+PASS refusal
+PASS private decision
+PASS disclosure
+PASS purse appears
+PASS return reward
+PASS not instant public knowledge
+PASS first report
+PASS delay per hop
+PASS better trade
+PASS aid once
+PASS kindling delivered
+PASS argument reduces stock
+PASS no replay
+PASS bounded partnership
+PASS well time and cooldown
+PASS V6 write
+PASS decode all residents
+PASS restore
+PASS restore world, state, markets, memory
+PASS time and visit restored
+PASS no reload reward
+PASS stranger denied
+PASS paid repair
+PASS single repair
+PASS weather event
+PASS rain soundtrack
+PASS no omniscient elder
+PASS notify elder
+PASS watch after report
+PASS bench in use
+PASS fire in use
+PASS herbs in use
+PASS calendar purse
+PASS calendar cold
+PASS calendar owl
+PASS calendar break
+PASS calendar rain_barrel
+PASS calendar track
+PASS calendar harvest
+PASS calendar argument
+PASS calendar linen
+PASS calendar caravan
+PASS calendar coals
+PASS calendar mushrooms
+PASS calendar pot
+PASS calendar knocks
+PASS calendar night_watch
+PASS calendar tea
+PASS unique find
+PASS late save
+PASS chronology validation
+PASS old source intact after new saves
+LIVING 76 checks 0 failed
