@@ -1,16 +1,16 @@
 extends RefCounted
 ## Versioned Variant data only (no object deserialization), atomic replacement.
-const VERSION := 6
+const VERSION := 7
 const COMMUNITY=preload("res://scripts/living/community.gd")
-const SOURCES = {1:"user://chapter_i/",2:"user://hutor_v41/chapter_i/",3:"user://hutor_v51/chapter_i/",4:"user://hutor_v52/chapter_i/",5:"user://hutor_v54/chapter_i/"}
-const PREFIX = {1:"import_",2:"v41_",3:"v51_",4:"v52_",5:"v54_"}
-const ROOT := "user://hutor_v60/chapter_i/"
+const SOURCES = {1:"user://chapter_i/",2:"user://hutor_v41/chapter_i/",3:"user://hutor_v51/chapter_i/",4:"user://hutor_v52/chapter_i/",5:"user://hutor_v54/chapter_i/",6:"user://hutor_v60/chapter_i/"}
+const PREFIX = {1:"import_",2:"v41_",3:"v51_",4:"v52_",5:"v54_",6:"v60_"}
+const ROOT := "user://hutor_v70/chapter_i/"
 const SLOTS := ["manual","checkpoint"]
 const FIELDS=["scene","desired_scene","position","mode","activity","index","until","updated","travel_end","hop","goal","block","block_stamp","snapshot_stamp","parked_at","portal_direction","portal_target","portal_blocked","pending_entry","event_counts"]
 static func digest(bytes:PackedByteArray) -> PackedByteArray:
     var hash:=HashingContext.new();hash.start(HashingContext.HASH_SHA256);hash.update(bytes);return hash.finish()
 static func path(test:bool,slot:String) -> String:
-    if slot not in SLOTS and slot not in ["import_manual","import_checkpoint","v41_manual","v41_checkpoint","v51_manual","v51_checkpoint","v52_manual","v52_checkpoint","v54_manual","v54_checkpoint"]:return ""
+    if slot not in SLOTS and slot not in ["import_manual","import_checkpoint","v41_manual","v41_checkpoint","v51_manual","v51_checkpoint","v52_manual","v52_checkpoint","v54_manual","v54_checkpoint","v60_manual","v60_checkpoint"]:return ""
     return ROOT+("test/" if test else "normal/")+slot+".save"
 static func exists(test:bool,slot:String="manual") -> bool:return FileAccess.file_exists(path(test,slot))
 static func write(chapter:Node,slot:String) -> Error:
@@ -84,7 +84,7 @@ static func import_legacy(test:bool,slot:String,version:int=1) -> Error:
     if version<5:value.chapter.economy=preload("res://scripts/economy/data.gd").fresh()
     var old=preload("res://scripts/chapter/chapter_state.gd").new()
     if not old.unpack(value.chapter):return ERR_FILE_CORRUPT
-    COMMUNITY.observe(old,int(value.minute))
+    if version<6:COMMUNITY.observe(old,int(value.minute))
     value.chapter.living=old.living
     return _store(path(test,PREFIX[version]+slot),value)
 

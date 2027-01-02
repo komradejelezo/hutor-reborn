@@ -36,6 +36,25 @@ const GEAR = {
         "slot":"accessory", "bonus":{"damage":1}, "region":Rect2(1026,875,62,115)}
 }
 
+# Keep the original starter kit independent of the village arsenal.
+static var WEAR := wardrobe()
+static func wardrobe() -> Dictionary:
+    var entries=GEAR.duplicate(true)
+    var extra=JSON.parse_string(FileAccess.get_file_as_string("res://data/combat/armory.json"))
+    for id in extra:
+        extra[id].icon="res://assets/economy/"+id+".svg"
+        if ECON.goods.has(id):
+            extra[id].icon=ECON.goods[id].icon
+            extra[id].value=ECON.goods[id].value
+        entries[id]=extra[id]
+    return entries
+
+static func qualified(id:String,build:Dictionary) -> bool:
+    if not WEAR.has(id):return false
+    for key in WEAR[id].get("requires",{}):
+        if build.get(key,0)<WEAR[id].requires[key]:return false
+    return true
+
 static func test_items() -> Dictionary:
     var result := {}
     for id in GEAR:
@@ -45,11 +64,11 @@ static func test_items() -> Dictionary:
 static func describe(id:String, quantity:int) -> Dictionary:
     var result := {"id":id, "quantity":quantity, "slot":"", "bonus":{}, "value":0,
         "story":false, "usable":false, "equippable":false}
-    if GEAR.has(id):
-        result.merge(GEAR[id].duplicate(true), true)
+    if WEAR.has(id):
+        result.merge(WEAR[id].duplicate(true), true)
         result.category = {"main_hand":"Оружие", "off_hand":"Снаряжение", "accessory":"Аксессуар","feet":"Обувь","legs":"Защита"}.get(result.slot,"Одежда")
         result.equippable = ACTIVE.has(result.slot)
-        result.icon = SHEET
+        if not result.has("icon"):result.icon = SHEET
     elif ECON.goods.has(id):
         result.merge(ECON.goods[id],true)
     elif CONTENT.ITEMS.has(id):
@@ -69,6 +88,6 @@ static func valid_loadout(owned:Dictionary, worn:Dictionary) -> bool:
         if not slot is String or not ACTIVE.has(slot):
             return false
         var id:Variant = worn[slot]
-        if not id is String or not GEAR.has(id) or GEAR[id].slot != slot or owned.get(id,0) < 1:
+        if not id is String or not WEAR.has(id) or WEAR[id].slot != slot or owned.get(id,0) < 1:
             return false
     return true

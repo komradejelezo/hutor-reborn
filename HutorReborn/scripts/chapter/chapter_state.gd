@@ -54,8 +54,8 @@ func item(id:String) -> Dictionary:
     return CATALOG.describe(id,count(id))
 
 func equip(id:String) -> bool:
-    if count(id)<1 or not CATALOG.GEAR.has(id):return false
-    var slot:String = CATALOG.GEAR[id].slot
+    if count(id)<1 or not CATALOG.qualified(id,development):return false
+    var slot:String = CATALOG.WEAR[id].slot
     if not CATALOG.ACTIVE.has(slot) or equipment.get(slot)==id:return false
     equipment[slot] = id
     changed.emit()
@@ -93,9 +93,9 @@ func stats() -> Dictionary:
     return STATS.calculate(equipment,effects(),development)
 
 func preview(id:String) -> Dictionary:
-    if count(id)<1 or not CATALOG.GEAR.has(id):return {}
+    if count(id)<1 or not CATALOG.WEAR.has(id):return {}
     var next := equipment.duplicate()
-    var slot:String = CATALOG.GEAR[id].slot
+    var slot:String = CATALOG.WEAR[id].slot
     if next.get(slot)==id:next.erase(slot)
     else:next[slot]=id
     return STATS.calculate(next,effects(),development)
@@ -140,6 +140,8 @@ func unpack(value:Dictionary) -> bool:
         if not value.items[id] is int or value.items[id]<1:return false
     var worn:Variant=value.get("equipment",{})
     if not worn is Dictionary or not CATALOG.valid_loadout(value.items,worn):return false
+    for equipped in worn.values():
+        if not CATALOG.qualified(equipped,build):return false
     var local = value.get("economy",ECON.fresh())
     if not ECON.valid(local):return false
     var memories=value.get("living",COMMUNITY.fresh())

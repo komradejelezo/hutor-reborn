@@ -5,10 +5,10 @@ func open(owner_ui:CanvasLayer,focus_id:String) -> void:
     state = journal.c.state
     theme = STYLE.theme()
     set_anchors_and_offsets_preset(PRESET_FULL_RECT)
-    for id in ITEMS.GEAR:
+    for id in ITEMS.WEAR:
         if state.count(id)>0:ids.append(id)
     selected=focus_id if focus_id in ids else (ids[0] if ids else "")
-    if selected!="":slot=ITEMS.GEAR[selected].slot
+    if selected!="":slot=ITEMS.WEAR[selected].slot
     change_tab(2 if focus_id in ids else 0)
 
 const P=preload("res://scripts/rpg/progression.gd")
@@ -188,7 +188,7 @@ func choose_slot(key:String) -> void:
     selected=state.equipment.get(slot,"")
     if selected=="":
         for id in ids:
-            if ITEMS.GEAR[id].slot==slot:
+            if ITEMS.WEAR[id].slot==slot:
                 selected=id
                 break
     render()
@@ -196,7 +196,7 @@ func choose_slot(key:String) -> void:
 func select(id:String) -> void:
     if not id in ids:return
     selected=id
-    slot=ITEMS.GEAR[id].slot
+    slot=ITEMS.WEAR[id].slot
     render()
 
 func equipment() -> void:
@@ -205,8 +205,8 @@ func equipment() -> void:
         var worn:String=state.equipment.get(key,"")
         button("",280,y,296,47,choose_slot.bind(key),key==slot)
         label(ITEMS.ACTIVE[key].to_upper(),294,y+4,230,10,GOLD)
-        label(ITEMS.GEAR[worn].name if worn else "Свободно",294,y+21,228,14,IVORY if worn else MUTED,true)
-        if worn:image_box(ITEMS.GEAR[worn].region,532,y+4,32,39)
+        label(ITEMS.WEAR[worn].name if worn else "Свободно",294,y+21,228,14,IVORY if worn else MUTED,true)
+        if worn:image_box(ITEMS.WEAR[worn].get("region",state.item(worn).icon),532,y+4,32,39)
         y+=52
     plate(592,102,312,360,"181c18","655338")
     label(ITEMS.ACTIVE[slot],608,114,283,18,GOLD,true)
@@ -215,12 +215,17 @@ func equipment() -> void:
         empty.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
         return
     y=146
-    for id in ids:
-        if ITEMS.GEAR[id].slot!=slot:continue
+    var options=ids.filter(func(key):return ITEMS.WEAR[key].slot==slot)
+    if options.size()>2:
+        var at=options.find(selected)
+        button("‹",805,107,38,30,select.bind(options[posmod(at-1,options.size())]))
+        button("›",849,107,38,30,select.bind(options[(at+1)%options.size()]))
+        options=options.slice(at/2*2,at/2*2+2)
+    for id in options:
         var data:Dictionary=state.item(id)
         var row:=button("",608,y,280,39,select.bind(id),selected==id)
         row.tooltip_text=data.description
-        image_box(data.region,615,y+4,25,31)
+        image_box(data.get("region",data.icon),615,y+4,25,31)
         label(data.name,649,y+10,172,13)
         label("Надето" if id in state.equipment.values() else "×%d" % data.quantity,815,y+11,60,11,GREEN,false,2)
         y+=42
@@ -242,7 +247,8 @@ func equipment() -> void:
         y+=23
     var current:String=state.equipment.get(slot,"")
     var caption:="Снять" if current==selected else ("Заменить" if current else "Надеть")
-    button(caption,608,409,279,39,apply_selection,true)
+    var eligible=ITEMS.qualified(selected,state.development)
+    button(caption if eligible else "Не хватает характеристик",608,409,279,39,apply_selection,true).disabled=not eligible
 
 func apply_selection() -> void:
     if selected=="" or journal.panel!=self:return

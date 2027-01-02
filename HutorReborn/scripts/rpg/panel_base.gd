@@ -36,9 +36,9 @@ func label(value:String,x:int,y:int,w:int,size_px:int=13,ink:String=IVORY,serif:
     l.horizontal_alignment = align
     return l
 
-func image_box(region:Rect2,x:int,y:int,w:int,h:int) -> void:
+func image_box(region:Variant,x:int,y:int,w:int,h:int) -> void:
     var icon := TextureRect.new()
-    icon.texture = fragment(region)
+    icon.texture = fragment(region) if region is Rect2 else load(region)
     icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
     icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
     icon.texture_filter = TEXTURE_FILTER_NEAREST

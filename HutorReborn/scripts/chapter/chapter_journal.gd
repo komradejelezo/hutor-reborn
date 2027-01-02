@@ -114,12 +114,12 @@ func inventory() -> void:
         var item:Dictionary=c.state.item(id)
         if item.is_empty():continue
         var row:=HBoxContainer.new();list.add_child(row)
-        var icon:=TextureRect.new();icon.texture=CHARACTER.fragment(item.region) if item.equippable else load(item.icon);icon.expand_mode=TextureRect.EXPAND_IGNORE_SIZE;icon.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED;icon.custom_minimum_size=Vector2(44,44);icon.texture_filter=CanvasItem.TEXTURE_FILTER_NEAREST;row.add_child(icon)
+        var icon:=TextureRect.new();icon.texture=CHARACTER.fragment(item.region) if item.has("region") else load(item.icon);icon.expand_mode=TextureRect.EXPAND_IGNORE_SIZE;icon.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED;icon.custom_minimum_size=Vector2(44,44);icon.texture_filter=CanvasItem.TEXTURE_FILTER_NEAREST;row.add_child(icon)
         var b:=button(row,item.name+" ×"+str(item.quantity)+" · "+item.category+(" · Надето" if id in c.state.equipment.values() else ""),inspect.bind(String(id)));b.size_flags_horizontal=Control.SIZE_EXPAND_FILL
     footer(box)
 func inspect(id:String) -> void:
     if c.state.count(id)<1:return
-    if c.state.CATALOG.GEAR.has(id):
+    if c.state.CATALOG.WEAR.has(id):
         character(id)
         return
     if c.state.ECON.goods.has(id):

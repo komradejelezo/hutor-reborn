@@ -102,7 +102,12 @@
         "iron": 2,
         "leggings": 1,
         "lantern": 1,
-        "scrap": 2
+        "scrap": 2,
+        "club": 1,
+        "sword": 1,
+        "spear": 1,
+        "bow": 1,
+        "shield": 1
       },
       "accept": [
         "iron",
@@ -116,7 +121,12 @@
         "hammer",
         "hatchet",
         "leggings",
-        "lantern"
+        "lantern",
+        "club",
+        "sword",
+        "spear",
+        "bow",
+        "shield"
       ],
       "job": {
         "title": "Править железо для кузнеца",

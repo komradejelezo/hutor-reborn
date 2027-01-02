@@ -26,7 +26,7 @@ static func calculate(worn:Dictionary, temporary:Dictionary = {}, build:Dictiona
     for key in NAMES:
         gear[key] = 0
         for id in worn.values():
-            gear[key] += int(ITEMS.GEAR[id].bonus.get(key,0))
+            gear[key] += int(ITEMS.WEAR[id].bonus.get(key,0))
         total[key] += gear[key] + int(growth.get(key,0)) + int(temporary.get(key,0))
     total.accuracy = clampi(total.accuracy, 1, 100)
     return {"base":initial, "gear":gear, "growth":growth, "temporary":temporary.duplicate(),

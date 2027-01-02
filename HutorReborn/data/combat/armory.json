@@ -1,0 +1,8 @@
+{
+ "hatchet":{"name":"Топорик","slot":"main_hand","bonus":{"damage":3},"description":"Для рубки леса и щитов. Медленный удар, пробой 3.","requires":{}},
+ "club":{"name":"Дубина","slot":"main_hand","bonus":{"damage":1},"description":"Оглушает при тяжёлом ударе. Короткий замах.","value":4,"requires":{}},
+ "sword":{"name":"Сечень","slot":"main_hand","bonus":{"damage":4},"description":"Точный клинок. Требует Силу 6.","value":10,"requires":{"strength":1}},
+ "spear":{"name":"Рогатина","slot":"main_hand","bonus":{"damage":1},"description":"Бьёт через клетку. Вплотную теряет точность.","value":7,"requires":{}},
+ "bow":{"name":"Охотничий лук","slot":"main_hand","bonus":{"accuracy":2},"description":"До 7 клеток. Требует Ловкость 6. В упор не стреляет.","value":9,"requires":{"agility":1}},
+ "shield":{"name":"Круглый щит","slot":"off_hand","bonus":{"armor":2},"description":"Усиливает стойку. Требует Выносливость 6.","value":8,"requires":{"endurance":1}}
+}

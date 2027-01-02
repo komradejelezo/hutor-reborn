@@ -72,7 +72,7 @@ func confirm() -> void:
 func icon(id:String,x:int,y:int,n:int) -> void:
     var item=state.item(id)
     var tex=TextureRect.new()
-    tex.texture=fragment(item.region) if item.equippable else load(item.icon)
+    tex.texture=fragment(item.region) if item.has("region") else load(item.icon)
     tex.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
     tex.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
     tex.texture_filter=TEXTURE_FILTER_NEAREST
