@@ -39,4 +39,7 @@ assert 'PASS V6 source intact' in world
 print('V7 rules 228, world',world.count('PASS '))
 edges=report("edges")
 assert edges.count("PASS ")==27 and "EDGES 27 checks 0 failed" in edges
-print("Edges 27, total",sum(legacy.values())+76+228+27+world.count("PASS "))
+control=report("input")
+assert control.count("PASS ")==10 and "INPUT 10 checks 0 failed" in control
+print("Edges 27, input 10, total",sum(legacy.values())+76+228+27+10+world.count("PASS "))
+assert 'Identical PCK and complete MP4 decode OK' in report('readback')

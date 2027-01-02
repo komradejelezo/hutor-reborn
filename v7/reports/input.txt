@@ -1,0 +1,13 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS menu practice
+PASS keyboard swap
+PASS mouse equip
+PASS cancel item
+PASS reachable
+PASS keyboard target and attack
+PASS switch encounter
+PASS mouse action
+PASS mouse target
+PASS return
+INPUT 10 checks 0 failed
