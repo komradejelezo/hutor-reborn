@@ -1,0 +1,65 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+E 17:20  @woodcutter greeted (1379.843, 2450.783) stage=0
+GATHER { "leaf": 4 } 17:29
+E 17:31  >inn  (1630.721, 2260.017) stage=0
+E 17:32 inn @innkeeper inn_work (481.1564, 358.8443) stage=0
+E 17:34 inn take_dishes  (350.6899, 400.0) stage=0
+E 17:36 inn deliver_dishes  (399.4146, 310.5854) stage=0
+E 17:37 inn @innkeeper work_paid (437.0003, 310.0) stage=0
+E 17:39 inn @innkeeper market:innkeeper (553.7951, 275.0682) stage=0
+JOB 8 18:25
+E 18:26 inn exit  (477.6211, 427.5384) stage=0
+E 18:37  >herbalist  (1690.0, 1678.61) stage=0
+CRAFT { "leaf": 2, "tincture": 1 } 18:58
+E 18:59 herbalist @herbalist market:herbalist (490.9754, 381.4364) stage=0
+SALE { "tincture": 1 } 10
+E 19:00 herbalist @herbalist_brother market:herbalist_brother (409.4865, 358.9264) stage=0
+BOUGHT { "main_hand": "road_knife" } 5 { &"health": 108, "damage": 30, "armor": 4, "initiative": 12, "accuracy": 90 }
+E 19:01 herbalist exit  (459.9558, 384.9403) stage=0
+E 19:12  >inn  (1630.577, 2260.031) stage=0
+E 19:15 inn sleep  (720.301, 419.9995) stage=0
+E 07:00 inn wait wait_night (718.7343, 419.9996) stage=1
+E 22:17 inn exit  (531.0845, 470.0) stage=1
+E 22:34  >woodcutter  (1710.0, 806.4457) stage=1
+E 22:34 woodcutter @woodcutter_son w_woodcutter_son (466.646, 386.642) stage=1
+E 22:36 woodcutter @woodcutter_wife w_woodcutter_wife (377.8173, 340.0) stage=1
+E 22:37 woodcutter @woodcutter w_woodcutter (379.0282, 339.006) stage=1
+E 22:38 woodcutter exit  (460.9488, 390.9488) stage=1
+E 22:51  >herbalist  (1691.434, 1630.0) stage=1
+E 22:52 herbalist @herbalist_brother w_herbalist_brother (389.9915, 385.2838) stage=1
+E 22:53 herbalist exit  (416.2263, 416.2241) stage=1
+E 23:08  tools  (1480.0, 501.32) stage=1
+E 23:10  axe_found  (1430.0, 421.093) stage=1
+E 23:12  tracks  (1380.0, 240.6957) stage=1
+E 23:30  >herbalist  (1720.0, 1684.707) stage=2
+E 23:32 herbalist @herbalist herbs_started (327.3143, 340.3115) stage=2
+E 23:34 herbalist exit  (416.0729, 416.0729) stage=2
+E 23:45  thyme  (825.8251, 1285.825) stage=2
+E 23:47  valerian  (728.3397, 1188.34) stage=2
+E 23:59  >herbalist  (1720.0, 1684.741) stage=2
+E 00:01 herbalist @herbalist herbs_done (327.3143, 340.3115) stage=2
+E 00:02 herbalist exit  (416.0729, 416.0729) stage=3
+E 00:11  >old_man  (890.004, 1675.033) stage=3
+E 00:12 old_man @old_man warning (463.3958, 380.0222) stage=3
+E 00:13 old_man exit  (471.635, 391.4118) stage=3
+E 00:23  pine_symbol  (560.0, 968.3065) stage=3
+GROWTH { "strength": 1, "will": 2, "edge": 1, "guard": 1, "vigor": 1 } { &"health": 115, "damage": 33, "armor": 7, "initiative": 12, "accuracy": 90 }
+E 00:37  north go_camp (1346.019, 94.00779) stage=4
+E 00:46 logging_camp handle  (509.4749, 429.9997) stage=4
+E 00:48 logging_camp struggle  (685.6703, 324.3296) stage=4
+E 00:51 logging_camp vanishing  (859.6082, 240.0) stage=4
+E 00:53 logging_camp cloth  (880.0, 369.4072) stage=4
+E 01:00 logging_camp camp_exit exit_location (590.0, 1033.519) stage=5
+E 01:19  >herbalist  (1720.0, 1684.877) stage=5
+E 01:21 herbalist @herbalist approach_herbalist (327.3143, 340.3115) stage=5
+E 01:23 herbalist exit  (416.0729, 416.0729) stage=5
+E 01:35  abandoned go_house (2659.357, 1080.0) stage=5
+E 01:38 abandoned family  (380.9145, 390.0275) stage=5
+E 01:41 abandoned house_symbol  (599.2676, 400.0) stage=5
+E 01:42 abandoned floor_cache  (500.8729, 360.0001) stage=5
+E 01:45 abandoned cabinet  (678.8076, 270.0) stage=5
+E 01:48 abandoned house_exit exit_location (538.4421, 461.5579) stage=5
+E 02:08  finale  (611.3467, 950.0911) stage=5
+XP 540 level 5 unspent 2
+END stage=6 ending=true decisions={ "lodging": "work", "axe": "keep", "wolves": "bypass", "approach": "herbalist" } steps=55 pixels=27822.2531970739 test=false

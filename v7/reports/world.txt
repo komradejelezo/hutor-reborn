@@ -1,0 +1,29 @@
+PASS V6 import
+PASS V6 backup
+PASS V6 development
+PASS V6 equipment
+PASS V6 economy
+PASS V6 living
+PASS V6 flags
+PASS V6 items
+PASS V6 decisions
+PASS V6 money
+PASS V6 trust
+PASS V6 health
+PASS loaded V6
+PASS early roundtrip
+PASS opening post restored
+PASS release after greeting
+HEADLESS fixed60 ms 1671 actions 19 static peak 380690993
+PASS chapter victory
+PASS village time frozen
+PASS isolated until return
+PASS cached world and residents
+PASS combat writeback
+PASS loot and clue
+PASS XP and rumor
+PASS duplicate finish ignored
+PASS after battle reload
+PASS persisted outcome
+PASS V6 source intact
+WORLD 27 checks 0 failed

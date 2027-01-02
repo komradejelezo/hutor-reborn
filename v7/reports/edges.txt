@@ -1,0 +1,30 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS minimum attributes enforced
+PASS lock rend
+PASS lock snare
+PASS lock rally
+PASS unlock rend
+PASS unlock snare
+PASS unlock rally
+PASS shield with passive
+PASS discount
+PASS shield stance
+PASS counter ready
+PASS single counter
+PASS no second counter
+PASS rally clears three states
+PASS delayed
+PASS no refresh on delay
+PASS dodge
+PASS evasion
+PASS edge required
+PASS stone collision
+PASS immunity to physical states
+PASS torch
+PASS wolf flees
+PASS flank
+PASS defeat terminal
+PASS fire
+PASS crafted dressing spent
+EDGES 27 checks 0 failed

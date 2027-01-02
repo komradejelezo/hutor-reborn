@@ -1,0 +1,9 @@
+/dev/shm/hutor70/HUTOR-V7.0/HUTOR.exe:    PE32+ executable for MS Windows 5.02 (GUI), x86-64 (stripped to external PDB), 12 sections
+/dev/shm/hutor70/HUTOR-V7.0/HUTOR.x86_64: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 5.15.0, stripped
+6f4c1f8bec589bc372b4b7ef74f38d7474d3c0dc1d6a1adeff13ab2d63c02b01  /dev/shm/hutor70/HUTOR-V7.0/HUTOR.pck
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+linux_exit=0
