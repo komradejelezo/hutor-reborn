@@ -1,5 +1,5 @@
 E 17:21  @woodcutter greeted (1379.843, 2450.783) stage=0
-SHOT evening 93 17:25 
+SHOT evening 93 17:25
 E 17:31  >inn  (1644.194, 2300.0) stage=0
 E 17:34 inn home_purse home:purse (294.1088, 264.0766) stage=0
 E 17:43 inn @innkeeper_wife deed:returned (734.1609, 280.0) stage=0

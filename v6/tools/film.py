@@ -20,4 +20,4 @@ data=(home/'capture.log').read_text()
 print(data[-650:])
 if result.returncode or 'ERROR:' in data or 'END ' not in data:sys.exit(1)
 if not 'quick' in sys.argv:
- Path('v6/reports/show.txt').write_text('\n'.join(line for line in data.splitlines() if line.startswith(('SHOT','E ','JOB','SALE','CRAFT','BOUGHT','GATHER','END ')))+'\n')
+ Path('v6/reports/show.txt').write_text('\n'.join(line.rstrip() for line in data.splitlines() if line.startswith(('SHOT','E ','JOB','SALE','CRAFT','BOUGHT','GATHER','END ')))+'\n')
