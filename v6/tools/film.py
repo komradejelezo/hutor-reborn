@@ -15,7 +15,7 @@ args=['--headless'] if 'quick' in sys.argv else ['--audio-driver','Dummy','--wri
 env=dict(os.environ,HOME=str(home))
 env.pop('XDG_DATA_HOME',None)
 with (home/'capture.log').open('w') as log:
- result=subprocess.run(['godot','--path','HutorReborn','--fixed-fps','10',*args,'--script',script,'--',root/'v6/media'],env=env,stdout=log,stderr=subprocess.STDOUT,timeout=1100)
+ result=subprocess.run(['godot','--path','HutorReborn','--fixed-fps','10',*args,'--script',script,'--',Path(os.environ.get('HUTOR_MEDIA',root/'v6/media'))],env=env,stdout=log,stderr=subprocess.STDOUT,timeout=1100)
 data=(home/'capture.log').read_text()
 print(data[-650:])
 if result.returncode or 'ERROR:' in data or 'END ' not in data:sys.exit(1)
