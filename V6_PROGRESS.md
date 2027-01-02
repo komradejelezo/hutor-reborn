@@ -51,3 +51,11 @@
 ## 11 · Итоговый комплект
 
 Игра собрана из ae6d187. Все артефакты сохранены в v6, в том числе запись длительностью 212,7 с с оригинальным звуком. Проверено полное декодирование H.264 и AAC, пик после усиления −4,1 дБ. Сведения о тестах, производительности и ограничениях — v6/TESTS.md. Прямые ссылки и описание для публикации — v6/RELEASE.md. Ветка готова к выпуску под тегом v6.0.0. Если публикация прервётся, сначала проверить тег и состояние GitHub Release. Повторные рендеры и сборки не нужны.
+
+## 12 · Выпуск опубликован
+
+[GitHub Release v6.0.0](https://github.com/komradejelezo/hutor-reborn/releases/tag/v6.0.0) опубликован как предварительная сборка для ручной приёмки. Тег указывает на [4868be3](https://github.com/komradejelezo/hutor-reborn/commit/4868be3579853d2852857fc0c00f985e30e049dc). Код и архивы с момента проверки не изменялись. Контрольная ветка V5.4 осталась на 640a5f4. Слияния с main нет.
+
+Полные [Windows ZIP](https://github.com/komradejelezo/hutor-reborn/raw/refs/tags/v6.0.0/v6/download/HUTOR-V6.0-Windows.zip), [Linux ZIP](https://github.com/komradejelezo/hutor-reborn/raw/refs/tags/v6.0.0/v6/download/HUTOR-V6.0-Linux.zip) и [видео](https://github.com/komradejelezo/hutor-reborn/raw/refs/tags/v6.0.0/v6/media/HUTOR-V6.0.mp4) размещены в Git LFS. Прикрепление файлов через uploads.github.com отклонено с Forbidden. Скачивайте по ссылкам в описании выпуска. GitHub перенаправляет их на media.githubusercontent.com. Для трёх файлов проверена обратная загрузка из Git LFS и совпадение SHA-256.
+
+Остаются ручная проверка на Windows и физической GPU, наблюдение за тесными проходами, поведением после загрузки до первого разговора и восстановлением после потери дисплея. Подробности в [отчёте](v6/TESTS.md). Следующий этап разработки не начат.
