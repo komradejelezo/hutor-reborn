@@ -1,0 +1,9 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+village frames 1800 minutes 191.999999999825 navigation [0, 0, 0, 0, 0, 0] -> [30, 3, 5, 476, 2, 1] bytes 241447903 260503973 p50/p95/max us [385, 1262, 415060]
+camp frames 300 minutes 31.9999999999709 navigation [30, 3, 5, 476, 2, 1] -> [30, 3, 5, 476, 2, 1] bytes 309346409 309374621 p50/p95/max us [86, 562, 1175]
+hero_input frames 300 minutes 0.0 navigation [30, 3, 5, 476, 2, 1] -> [30, 3, 5, 476, 2, 1] bytes 394088828 394092860 p50/p95/max us [236, 323, 1724]
+500 hover previews us 413951
+outcome retreated
+resumed frames 300 minutes 31.9999999999709 navigation [30, 3, 5, 476, 2, 1] -> [30, 3, 5, 476, 2, 1] bytes 394292690 394292690 p50/p95/max us [73, 568, 449391]
+population 9

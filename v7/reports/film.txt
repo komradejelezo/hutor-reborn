@@ -1,0 +1,48 @@
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+START wolves frame 0
+wolves 59 aim wolf_a
+wolves 97 guard
+wolves 150 swap club
+wolves 171 quick wolf_a
+wolves 201 attack wolf_a
+wolves 251 quick wolf_b
+wolves 280 rend wolf_b
+wolves 324 pursue wolf_b
+wolves 364 pursue wolf_b
+END wolves 419 victory 22
+START men frame 419
+men 442 aim hunter
+men 480 brace guard
+men 527 swap road_knife
+men 548 attack guard
+men 578 attack guard
+men 607 brace guard
+men 656 attack guard
+men 685 attack guard
+men 714 attack guard
+men 754 item tincture
+men 783 pursue hunter
+men 819 attack hunter
+men 877 attack hunter
+men 912 brace hunter
+men 948 attack hunter
+men 981 quick hunter
+END men 1036 victory 28
+START forest frame 1036
+forest 1059 item torch
+forest 1097 swap hatchet
+forest 1118 pursue wisp
+forest 1179 quick root
+forest 1209 pursue wisp
+forest 1275 quick root
+forest 1304 pursue wisp
+forest 1361 quick root
+forest 1390 guard
+forest 1403 brace root
+forest 1441 rend wisp
+END forest 1490 victory 25
+END FILM 1490 elapsed ms 238462 static bytes 42410506.0
+1499 frames at 8 FPS (movie length: 00:03:07:03), recorded in 00:04:02 (77% of real-time speed).
+CPU render time: 32.71 seconds (average: 21.82 ms/frame)
+GPU render time: 124.73 seconds (average: 83.21 ms/frame)
+Encoding time: 49.41 seconds (average: 32.96 ms/frame)

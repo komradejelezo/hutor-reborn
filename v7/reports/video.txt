@@ -1,0 +1,18 @@
+[STREAM]
+codec_name=h264
+width=960
+height=540
+avg_frame_rate=8/1
+[/STREAM]
+[STREAM]
+codec_name=aac
+sample_rate=48000
+channels=2
+avg_frame_rate=0/0
+[/STREAM]
+[FORMAT]
+duration=187.375000
+size=9859262
+[/FORMAT]
+mean_volume: -29.3 dB
+max_volume: -1.9 dB
