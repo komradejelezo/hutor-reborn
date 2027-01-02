@@ -1,0 +1,25 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+wolf_a 0
+wolves travel { "victory": 10 }
+wolves road_knife { "victory": 10 }
+wolves sword { "victory": 10 }
+wolves spear { "victory": 10 }
+wolves club { "victory": 10 }
+wolves bow { "victory": 9, "defeat": 1 }
+wolves hatchet { "victory": 10 }
+men travel { "defeat": 5, "victory": 5 }
+men road_knife { "victory": 9, "defeat": 1 }
+men sword { "victory": 8, "defeat": 2 }
+men spear { "defeat": 8, "victory": 2 }
+men club { "victory": 9, "defeat": 1 }
+men bow { "defeat": 5, "victory": 5 }
+men hatchet { "victory": 6, "defeat": 4 }
+forest travel { "victory": 10 }
+forest road_knife { "victory": 10 }
+forest sword { "victory": 10 }
+forest spear { "victory": 10 }
+forest club { "victory": 10 }
+forest bow { "victory": 7, "defeat": 3 }
+forest hatchet { "victory": 7, "defeat": 3 }
+210 simulations ms 3295 checks 228 errors 0

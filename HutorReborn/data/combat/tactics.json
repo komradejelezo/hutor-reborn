@@ -1,0 +1,61 @@
+{
+ "board":["...m..#...",".#..c..v..","..c...m.c.","...m......",".v..#..c..","..c...f..."],
+ "tiles":{
+  ".":["Тропа",1,"574730"],"m":["Вязкая грязь",2,"735535"],"c":["Укрытие",1,"627872"],
+  "#":["Валун",99,"282c27"],"v":["Ядовитый бурьян",1,"68703b"],"f":["Угли",1,"ad5127"]
+ },
+ "start":[1,3],
+ "encounters":{
+  "wolves":[["wolf_a","wolf","Клыкач","fang",5,3],["wolf_b","wolf","Серый","fang",7,1]],
+  "men":[["hunter","mercenary","Ловчий","bow",8,2],["guard","mercenary","Ратник","sword",6,3]],
+  "forest":[["root","beast","Леший","branch",7,3],["wisp","spirit","Морок","whisper",8,1]]
+ },
+ "weapons":{
+  "travel":{"title":"Походный клинок","cost":3,"range":1,"hit":0,"pierce":0,"crit":5,"power":1},
+  "road_knife":{"title":"Дорожный нож","cost":2,"range":1,"hit":3,"pierce":1,"crit":15,"power":0.78,"proc":"bleed"},
+  "awl":{"title":"Шило","cost":2,"range":1,"hit":1,"pierce":5,"crit":8,"power":0.63},
+  "hatchet":{"title":"Топорик","cost":4,"range":1,"hit":-6,"pierce":3,"crit":9,"power":1.34,"proc":"bleed"},
+  "sword":{"title":"Сечень","cost":3,"range":1,"hit":5,"pierce":2,"crit":10,"power":1.08,"proc":"weak"},
+  "club":{"title":"Дубина","cost":3,"range":1,"hit":-3,"pierce":2,"crit":4,"power":1.05,"proc":"stun"},
+  "spear":{"title":"Рогатина","cost":3,"range":2,"hit":3,"pierce":2,"crit":7,"power":0.95,"proc":"slow"},
+  "bow":{"title":"Охотничий лук","cost":4,"range":7,"min":2,"hit":-2,"pierce":1,"crit":10,"power":1,"proc":"bleed"},
+  "fang":{"title":"Клыки","cost":3,"range":1,"hit":0,"pierce":0,"crit":4,"power":0.87,"proc":"bleed"},
+  "branch":{"title":"Корни","cost":4,"range":2,"hit":-3,"pierce":2,"crit":6,"power":1,"proc":"slow"},
+  "whisper":{"title":"Шёпот","cost":4,"range":5,"hit":0,"pierce":6,"crit":0,"power":0.72,"proc":"fear"}
+ },
+ "strikes":{
+  "attack":["Удар",0,1,0,0,"Обычный удар. По далёкой цели — подход по безопасному пути."],
+  "heavy":["Размах",2,1.65,-13,4,"Сильный удар. Выше пробитие и шанс состояния, затем усталость."],
+  "quick":["Выпад",-1,0.54,-10,0,"Дешевле, но слабее. Удобно добить раненого."],
+  "aim":["Прицел",1,0.96,18,2,"Выше точность и критический шанс, в том числе из лука."],
+  "rend":["Подсечь",1,1.06,0,2,"Владение оружием. Ослабляет цель при попадании.","edge","weak"],
+  "snare":["Засечка",0,0.78,6,0,"Меткий глаз. Замедляет противника.","eye","slow"]
+ },
+ "support":{
+  "move":["Идти",0,"Цена зависит от пути. Угли обжигают, бурьян отравляет."],
+  "guard":["Защита",2,"Снижает урон до начала следующего хода. Лучше со щитом."],
+  "dodge":["Уклон",2,"До следующего хода снижает точность атак врага."],
+  "counter":["Ответ",2,"Один ответ на ближний удар. Не действует с луком."],
+  "item":["Сумка",2,"Применить одну вещь из своего запаса."],
+  "swap":["Оружие",1,"Выбрать другой клинок, топор, лук или щит."],
+  "wait":["Выждать",1,"Один раз перенести остаток хода в конец очереди."],
+  "end":["Конец",0,"Завершить ход. Неизрасходованные ОД сгорают."],
+  "retreat":["Отход",2,"Уйти с левого края поля. Раны и расход сохраняются."],
+  "rally":["Собраться",2,"Стойкость. Снимает страх, слабость и усталость.","resolve"]
+ },
+ "states":{
+  "bleed":["Кровь",2,"Потеря здоровья в начале хода. Перевязь или настойка."],
+  "stun":["Оглушение",1,"Потеря части ОД. После действия есть иммунитет."],
+  "poison":["Яд",3,"Урон в начале хода. Горький сбор или настойка."],
+  "weak":["Слабость",2,"Меньше урона. Мазь или Собраться."],
+  "fear":["Испуг",2,"Ниже точность. Взвар или Собраться."],
+  "fatigue":["Усталость",1,"Меньше ОД в следующий ход. Помогает пища."],
+  "slow":["Замедление",2,"Каждый шаг дороже. Мазь."],
+  "guard":["Защита",1,"Снижение урона до своего хода."],
+  "dodge":["Уклон",1,"Труднее попасть до своего хода."],
+  "counter":["Ответ",1,"Один ответный удар вблизи."]
+ },
+ "cures":{"dressing":["bleed"],"tincture":["bleed","poison"],"balm":["weak","slow"],"tea":["poison"],"brew":["fear"],"bread":["fatigue"],"stew":["fatigue"],"porridge":["fatigue"],"ration":["fatigue"],"torch":["fear"]},
+ "ai":{"heal_at":40,"aim_below":75,"close":5,"danger":19,"escape":8,"escape_danger":14,"spacing":4,"distance_weight":4,"avoid":15,"sight_bonus":12,"cover":7,"encircle":4,"auto_danger":5},
+ "rules":{"ap":6,"enemy_ap":5,"ap_floor":2,"stun_loss":3,"immunity":3,"fatigue_loss":1,"bleed":4,"poison":3,"burn":7,"slow_cost":1,"rain_cost":1,"spread":0.12,"guard":0.5,"shield_guard":0.3,"dodge":32,"counter":0.65,"proc":26,"heavy_proc":75,"aim_crit":13,"critical":1.55,"weak":0.72,"fear":17,"min_hit":8,"max_hit":98,"cover":26,"cover_armor":2,"spear_close":16,"range_penalty":4,"pack":10,"flank":2,"wet":0.22,"rain_hit":6,"dark_hit":13,"fog_hit":6,"visibility":9,"night_visibility":5,"mist":0.74,"flee":0.24,"wolf_hunt":0.45,"spirit_physical":0.7,"magic_fire":1.45,"guard_discount":1,"step_discount":1,"resolve_resist":8,"vigor_resist":1,"hearth_extra":5,"lore_extra":3,"stamina_per_ap":3,"will_resist":3,"enemy_fear":60,"human_health":74,"human_armor":5,"wolf_proc":13,"minimum_cost":2,"max_round":60,"loot":{"hide":1,"bone":1}}
+}
